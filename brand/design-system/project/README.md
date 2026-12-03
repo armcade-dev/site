@@ -23,6 +23,11 @@ that thicken towards the base and sag in the middle, as seen through the curved 
 | `armcade-mark-on-light.svg` | On `paper` or any light ground. Play triangle in `#1d1736`. |
 | `armcade-mark-small-on-dark.svg`, `armcade-mark-small-on-light.svg` | Below 32px (favicon, tab icon). Same mark without the horizon cuts, which blur at that size. |
 
+| `armcade-mark-mono-black.svg`, `armcade-mark-mono-white.svg` | One ink, where colour is not available (print, stamps, engraving, a single-colour UI). The cuts stay as gaps. |
+| `armcade-mark-mono-small-black.svg`, `armcade-mark-mono-small-white.svg` | One ink below 32px, without the cuts. |
+
+Use the colour mark whenever colour is available; the one-ink marks are a fallback, not an alternative style.
+
 Rules:
 
 - Clear space: keep at least one stroke width of the A (about 1/6 of the mark's width) free on every side.
