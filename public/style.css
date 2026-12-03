@@ -2,7 +2,7 @@
 :root {
   color-scheme: dark;
   --ground: #17122f; --surface: #221b47; --line: #322b5c;
-  --ink: #f1eefb; --muted: #a8a2c6; --accent: #ff3d7f; --accent-ink: #17122f;
+  --ink: #f1eefb; --muted: #a8a2c6; --accent: #ff3d7f; --accent-ink: #17122f; --mark-ink: #f1eefb;
   --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-pixel: "Pixelify Sans", "Courier New", monospace;
@@ -13,7 +13,7 @@
   :root {
     color-scheme: light;
     --ground: #f5f3fa; --surface: #ffffff; --line: #dcd7ea;
-    --ink: #1d1736; --muted: #645e80; --accent: #c2185b; --accent-ink: #ffffff;
+    --ink: #1d1736; --muted: #645e80; --accent: #c2185b; --accent-ink: #ffffff; --mark-ink: #3d3663;
   }
 }
 
@@ -37,13 +37,14 @@ code { font-family: var(--font-mono); font-size: .92em; }
 
 .nav { display: flex; align-items: center; justify-content: space-between; padding-block: 20px; }
 .lockup { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; }
+.lockup svg { color: var(--mark-ink); }
 .wordmark { font: 700 28px/1 var(--font-display); letter-spacing: -.035em; }
 .nav-link { font-weight: 600; color: var(--ink); text-decoration: none; }
 .nav-link:hover { color: var(--accent); }
 
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); align-items: center; gap: 40px; padding-block: 40px 16px; width: 100%; }
 .hero-text { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
-.hero-mark { width: 100%; height: auto; color: var(--ink); }
+.hero-mark { width: 100%; height: auto; color: var(--mark-ink); }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
 .button { display: inline-block; padding: 11px 18px; border-radius: var(--radius-md); border: 1px solid var(--muted); color: var(--ink); font-weight: 600; text-decoration: none; }
 .button:hover { border-color: var(--ink); }

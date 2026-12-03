@@ -4,7 +4,7 @@ The Armcade mark: a letter A whose crossbar is a play button. The colour version
 (`#ffd23f` → `#ff7a3d` at 40% → `#ff3d7f` at 72% → `#9b3dff`).
 
 - `armcade-mark-on-dark.svg`: default, for dark grounds. Play triangle ink `#f1eefb`.
-- `armcade-mark-on-light.svg`: for light grounds. Play triangle ink `#1d1736`.
+- `armcade-mark-on-light.svg`: for light grounds. Play triangle ink `#3d3663`.
 - `armcade-mark-small-on-dark.svg`, `armcade-mark-small-on-light.svg`: below 32px, without the horizon cuts.
 
 - `armcade-mark-mono-black.svg`, `armcade-mark-mono-white.svg`: one ink (`#000000` or `#ffffff`), for where colour
