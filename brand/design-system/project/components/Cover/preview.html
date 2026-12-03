@@ -1,0 +1,45 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400&family=Space+Grotesk:wght@700&display=swap">
+<style>
+  html, body { margin: 0; }
+  body { background: var(--ground); width: 960px; height: 288px; position: relative; overflow: hidden; }
+  svg { position: absolute; inset: 0; }
+  .sun { fill: var(--sun); } .ember { fill: var(--ember); } .rose { fill: var(--rose); } .violet { fill: var(--violet); }
+  .cut { fill: var(--ground); }
+  .clip { rx: var(--radius-lg); }
+  .text { position: absolute; left: 40px; bottom: 28px; max-width: 440px; }
+  .name { font: 700 96px/.92 var(--font-display); letter-spacing: -.035em; color: var(--ink); margin: 0 0 16px; }
+  .tag { font: 400 14px/1.4 var(--font-body); color: var(--muted); margin: 0; }
+</style>
+</head>
+<body>
+<svg width="960" height="288" viewBox="0 0 960 288" aria-hidden="true">
+  <!--
+    blocks: sun 96px, ember 64px, rose 48px, violet 32px tall, each from x=496 past the right edge (heights are multiples of space-16)
+    arrangement: a strip of unequal bands, tallest on top, in the fixed sunset order, bleeding off the right edge
+    pattern: stripes (loud, poster row): five ground-coloured horizon cuts that thicken downwards, the mark's own motif
+    scales: cuts are space-4, space-4, space-8, space-8, space-12; the strip's left corners are radius-lg
+  -->
+  <defs><clipPath id="strip"><rect class="clip" x="496" y="24" width="500" height="240" rx="14"/></clipPath></defs>
+  <g clip-path="url(#strip)">
+    <rect class="sun" x="496" y="24" width="500" height="96"/>
+    <rect class="ember" x="496" y="120" width="500" height="64"/>
+    <rect class="rose" x="496" y="184" width="500" height="48"/>
+    <rect class="violet" x="496" y="232" width="500" height="32"/>
+    <rect class="cut" x="496" y="148" width="500" height="4"/>
+    <rect class="cut" x="496" y="172" width="500" height="4"/>
+    <rect class="cut" x="496" y="198" width="500" height="8"/>
+    <rect class="cut" x="496" y="218" width="500" height="8"/>
+    <rect class="cut" x="496" y="240" width="500" height="12"/>
+  </g>
+</svg>
+<div class="text">
+  <p class="name">Armcade</p>
+  <p class="tag">Your retro games in the Steam library. You never see an emulator.</p>
+</div>
+</body>
+</html>

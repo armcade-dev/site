@@ -1,0 +1,5 @@
+node_modules/
+.wrangler/
+# Local secrets: never commit. CI reads its own from GitHub Actions secrets.
+.dev.vars*
+.env*

@@ -1,0 +1,31 @@
+{
+  "v": 3,
+  "layout": "files",
+  "createdOnFiles": { "v": 1, "at": "2026-12-03T19:55:00Z" },
+  "title": "Armcade",
+  "namespace": "Armcade",
+  "libraries": [],
+  "sections": {},
+  "groups": ["Logos"],
+  "assetGroups": {
+    "Logos": {
+      "name": "Logos",
+      "tile": "l",
+      "order": [
+        "armcade-mark-on-dark.svg",
+        "armcade-mark-on-light.svg",
+        "armcade-mark-small-on-dark.svg",
+        "armcade-mark-small-on-light.svg"
+      ],
+      "files": {
+        "armcade-mark-on-dark.svg": { "name": "armcade-mark-on-dark.svg", "blob": "2ab7c4a5a5ef2d4acc67f2c4beee42b1", "size": 1314, "type": "image/svg+xml" },
+        "armcade-mark-on-light.svg": { "name": "armcade-mark-on-light.svg", "blob": "84d1350431c6b00506cbd2d1525db2c6", "size": 1314, "type": "image/svg+xml" },
+        "armcade-mark-small-on-dark.svg": { "name": "armcade-mark-small-on-dark.svg", "blob": "3f4b629a7d12527974474283de02b206", "size": 721, "type": "image/svg+xml" },
+        "armcade-mark-small-on-light.svg": { "name": "armcade-mark-small-on-light.svg", "blob": "75d33d376fe095e8a1acabe2979e6b1e", "size": 721, "type": "image/svg+xml" }
+      }
+    }
+  },
+  "blobs": {},
+  "docs": { "sections": [] },
+  "lastChange": { "by": "Claude", "at": "2026-12-03T19:55:00Z", "via": "Claude Code", "note": "First version: logo, colours, type, spacing and radius." }
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "armcade-site",
+  "compatibility_date": "2026-11-01",
+  // Static files only for now. Endpoints later: add "main" and bindings here, same Worker, same domain.
+  "assets": { "directory": "./public", "not_found_handling": "404-page" },
+  "routes": [{ "pattern": "armcade.dev", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false
+  // No account id or token here: this repo is public. CI takes both from GitHub Actions secrets.
+}

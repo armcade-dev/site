@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Armcade: retro games in the Steam library of ARM handhelds</title>
+<meta name="description" content="Armcade recognises your retro games, installs and sets up the emulators, and puts everything in the Steam library of SteamOS-like ARM handhelds. In development.">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Armcade">
+<meta property="og:description" content="Retro games in the Steam library of SteamOS-like ARM handhelds. You never see an emulator.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://armcade.dev/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Pixelify+Sans:wght@500&family=Space+Grotesk:wght@700&display=swap">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<svg class="defs" width="0" height="0" aria-hidden="true">
+  <defs>
+    <linearGradient id="sunset" gradientUnits="userSpaceOnUse" x1="0" y1="4" x2="0" y2="62">
+      <stop offset="0" stop-color="#ffd23f"/><stop offset=".4" stop-color="#ff7a3d"/>
+      <stop offset=".72" stop-color="#ff3d7f"/><stop offset="1" stop-color="#9b3dff"/>
+    </linearGradient>
+    <mask id="horizon" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+      <rect width="64" height="64" fill="#fff"/>
+      <g fill="none" stroke="#000">
+        <path d="M-2 31.1 Q32 38.6 66 31.1" stroke-width="1.2"/><path d="M-2 37.3 Q32 44.8 66 37.3" stroke-width="1.6"/>
+        <path d="M-2 43.5 Q32 51 66 43.5" stroke-width="2.1"/><path d="M-2 49.8 Q32 57.3 66 49.8" stroke-width="2.6"/>
+        <path d="M-2 55.6 Q32 63.1 66 55.6" stroke-width="3"/>
+      </g>
+    </mask>
+    <symbol id="mark" viewBox="0 0 64 64">
+      <path d="M8 56 L32 10 L56 56" fill="none" stroke="url(#sunset)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" mask="url(#horizon)"/>
+      <polygon points="26,38 26,56 42,47" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="nav wrap">
+  <a class="lockup" href="/" aria-label="Armcade, home">
+    <svg width="40" height="40" aria-hidden="true"><use href="#mark"/></svg>
+    <span class="wordmark">armcade</span>
+  </a>
+  <a class="nav-link" href="https://github.com/armcade-dev">GitHub</a>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <div class="hero-text">
+      <p class="label">In development · Coming soon</p>
+      <h1>The definitive retro game manager for ARM handhelds</h1>
+      <p class="lead">Pick your game folders. Armcade recognises every game, installs and sets up the emulators, and puts it all in your Steam library, ready to play. You never see an emulator.</p>
+      <div class="actions">
+        <a class="button primary" href="https://github.com/armcade-dev/armcade">Follow on GitHub</a>
+        <a class="button" href="https://github.com/armcade-dev/armcade/blob/main/docs/roadmap.md">See what is left</a>
+      </div>
+    </div>
+    <svg class="hero-mark" viewBox="0 0 64 64" role="img" aria-label="Armcade logo"><use href="#mark"/></svg>
+  </section>
+
+  <section class="wrap">
+    <h2>One project, two ways to use it</h2>
+    <div class="products">
+      <article class="card">
+        <p class="label">Decky plugin</p>
+        <h3>Armcade for Steam</h3>
+        <p>Everything from Steam's own interface, with the pad in your hands. For SteamOS-like systems on ARM.</p>
+        <dl class="features">
+          <dt>Library</dt>
+          <dd>Pick folders on internal or external disks. Every game gets a clean title and artwork; multi-disc games show up as one.</dd>
+          <dt>Emulators</dt>
+          <dd>Installed and updated for you. Only versions tested with Armcade, checked against a published sha256.</dd>
+          <dt>Defaults</dt>
+          <dd>Controller mapped, fullscreen, no emulator windows, language taken from Steam, resolution fitted to the screen.</dd>
+          <dt>Settings</dt>
+          <dd>In plain words, per emulator and per game: quality, widescreen, controls. No config files.</dd>
+          <dt>RetroAchievements</dt>
+          <dd>Sign in once. Every supported emulator uses the same account.</dd>
+        </dl>
+      </article>
+
+      <article class="card">
+        <p class="label">Command line</p>
+        <h3>armcade CLI</h3>
+        <p>The engine behind the plugin, and a complete tool on its own. One static binary that knows nothing about Steam. Every command can answer in JSON.</p>
+        <pre class="terminal" aria-label="Example commands"><code><span class="c"># what is in this folder, and for which system</span>
+armcade games list ~/ROMs --long
+
+<span class="c"># get an emulator, tested and checksummed</span>
+armcade emulators install dolphin
+
+<span class="c"># change a setting without opening the emulator</span>
+armcade config set render_scale 3 --emulator dolphin
+
+<span class="c"># play</span>
+armcade run ~/ROMs/gc/game.rvz</code></pre>
+        <p class="note">Steam shortcuts run <code>armcade run</code> directly, so games keep launching even without the plugin.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><h3>Pick your folders</h3><p>Point Armcade at where your games live, on the internal disk or a card.</p></li>
+      <li><h3>Armcade does the rest</h3><p>It works out each game's system, installs the right emulator and sets it up for your device.</p></li>
+      <li><h3>Play from Steam</h3><p>Your games sit in the library next to everything else. Press A.</p></li>
+    </ol>
+  </section>
+
+  <section class="wrap two-col">
+    <div>
+      <h2>Systems, first wave</h2>
+      <table>
+        <thead><tr><th>System</th><th>Emulator</th></tr></thead>
+        <tbody>
+          <tr><td>PlayStation</td><td>DuckStation</td></tr>
+          <tr><td>PlayStation 2</td><td>ARMSX2</td></tr>
+          <tr><td>PSP</td><td>PPSSPP</td></tr>
+          <tr><td>PlayStation 3</td><td>RPCS3</td></tr>
+          <tr><td>GameCube, Wii</td><td>Dolphin</td></tr>
+          <tr><td>Nintendo Switch</td><td>Eden</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h2>Devices</h2>
+      <table>
+        <thead><tr><th>Device</th><th>System</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>AYN Thor</td><td>ArmadaOS</td><td>Reference</td></tr>
+          <tr><td>AYN Odin 3</td><td>ArmadaOS</td><td>Tested</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Any aarch64 SteamOS-like system with Decky Loader should work. Device specifics are detected, not hard-coded. x86_64 comes next.</p>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>What it will not do</h2>
+    <p class="lead">Armcade never downloads games, BIOS, firmware or keys. Bring dumps of the games and consoles you own.</p>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Free software under the <a href="https://github.com/armcade-dev/armcade/blob/main/LICENSE">GNU GPL v3</a>. Source on <a href="https://github.com/armcade-dev">GitHub</a>.</p>
+  <p>Armcade is not affiliated with or endorsed by Valve, Nintendo, Sony, the emulator projects, RetroAchievements or SteamGridDB. Trademarks belong to their owners. Emulators are downloaded from their own projects and keep their own licenses.</p>
+</footer>
+
+</body>
+</html>
