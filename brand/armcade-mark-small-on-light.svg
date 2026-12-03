@@ -8,5 +8,5 @@
     </linearGradient>
   </defs>
   <path d="M8 56 L32 10 L56 56" fill="none" stroke="url(#armcade-sunset)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
-  <polygon points="26,38 26,56 42,47" fill="#1d1736" stroke="#1d1736" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="26,38 26,56 42,47" fill="#3d3663" stroke="#3d3663" stroke-width="3" stroke-linejoin="round"/>
 </svg>

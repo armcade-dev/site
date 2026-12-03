@@ -20,7 +20,7 @@ that thicken towards the base and sag in the middle, as seen through the curved 
 | File | Use |
 |---|---|
 | `armcade-mark-on-dark.svg` | Default. On `night` or any dark ground. Play triangle in `#f1eefb`. |
-| `armcade-mark-on-light.svg` | On `paper` or any light ground. Play triangle in `#1d1736`. |
+| `armcade-mark-on-light.svg` | On `paper` or any light ground. Play triangle in `#3d3663`. |
 | `armcade-mark-small-on-dark.svg`, `armcade-mark-small-on-light.svg` | Below 32px (favicon, tab icon). Same mark without the horizon cuts, which blur at that size. |
 
 | `armcade-mark-mono-black.svg`, `armcade-mark-mono-white.svg` | One ink, where colour is not available (print, stamps, engraving, a single-colour UI). The cuts stay as gaps. |
