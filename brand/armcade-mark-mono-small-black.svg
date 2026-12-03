@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Armcade">
+  <path d="M8 56 L32 10 L56 56" fill="none" stroke="#000000" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="26,38 26,56 42,47" fill="#000000" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
+</svg>

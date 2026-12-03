@@ -15,17 +15,25 @@
         "armcade-mark-on-dark.svg",
         "armcade-mark-on-light.svg",
         "armcade-mark-small-on-dark.svg",
-        "armcade-mark-small-on-light.svg"
+        "armcade-mark-small-on-light.svg",
+        "armcade-mark-mono-black.svg",
+        "armcade-mark-mono-white.svg",
+        "armcade-mark-mono-small-black.svg",
+        "armcade-mark-mono-small-white.svg"
       ],
       "files": {
         "armcade-mark-on-dark.svg": { "name": "armcade-mark-on-dark.svg", "blob": "2ab7c4a5a5ef2d4acc67f2c4beee42b1", "size": 1314, "type": "image/svg+xml" },
         "armcade-mark-on-light.svg": { "name": "armcade-mark-on-light.svg", "blob": "84d1350431c6b00506cbd2d1525db2c6", "size": 1314, "type": "image/svg+xml" },
         "armcade-mark-small-on-dark.svg": { "name": "armcade-mark-small-on-dark.svg", "blob": "3f4b629a7d12527974474283de02b206", "size": 721, "type": "image/svg+xml" },
-        "armcade-mark-small-on-light.svg": { "name": "armcade-mark-small-on-light.svg", "blob": "75d33d376fe095e8a1acabe2979e6b1e", "size": 721, "type": "image/svg+xml" }
+        "armcade-mark-small-on-light.svg": { "name": "armcade-mark-small-on-light.svg", "blob": "75d33d376fe095e8a1acabe2979e6b1e", "size": 721, "type": "image/svg+xml" },
+        "armcade-mark-mono-black.svg": { "name": "armcade-mark-mono-black.svg", "blob": "e107ff2acce41f05a95a4d02ab2ee95c", "size": 967, "type": "image/svg+xml" },
+        "armcade-mark-mono-white.svg": { "name": "armcade-mark-mono-white.svg", "blob": "1c83ecc22116ea2d5a0fcd727efb9d13", "size": 967, "type": "image/svg+xml" },
+        "armcade-mark-mono-small-black.svg": { "name": "armcade-mark-mono-small-black.svg", "blob": "40337518817dfe85f765c4cee6f69877", "size": 355, "type": "image/svg+xml" },
+        "armcade-mark-mono-small-white.svg": { "name": "armcade-mark-mono-small-white.svg", "blob": "a7039eab8fbe6ebdb8c203b6abdb0105", "size": 355, "type": "image/svg+xml" }
       }
     }
   },
   "blobs": {},
   "docs": { "sections": [] },
-  "lastChange": { "by": "Claude", "at": "2026-12-03T19:55:00Z", "via": "Claude Code", "note": "First version: logo, colours, type, spacing and radius." }
+  "lastChange": { "by": "Claude", "at": "2026-12-03T20:40:00Z", "via": "Claude Code", "note": "Add the one-ink marks, full and small, in black and white." }
 }
