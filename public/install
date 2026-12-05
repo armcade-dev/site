@@ -1,0 +1,102 @@
+#!/bin/sh
+# Installs Armcade: curl https://armcade.dev | sh
+#
+# With Decky Loader, it installs the Armcade plugin, which brings the armcade CLI the plugin was released with.
+# Without it, it installs the latest armcade CLI on its own. Every download is checked against its release's
+# SHA256SUMS. Source: https://github.com/armcade-dev/site
+
+set -eu
+
+cli_repo=https://github.com/armcade-dev/armcade
+plugin_repo=https://github.com/armcade-dev/armcade-decky
+cli_bin="$HOME/.local/share/armcade/bin/armcade"
+plugins="$HOME/homebrew/plugins"
+plugin_dir="$plugins/armcade"
+
+say() { printf '%s\n' "$*"; }
+fail() { printf 'armcade install: %s\n' "$*" >&2; exit 1; }
+
+need() {
+  for cmd in "$@"; do
+    command -v "$cmd" >/dev/null 2>&1 || fail "$cmd is required"
+  done
+}
+
+fetch() { curl -fsSL --proto '=https' --tlsv1.2 -o "$2" "$1" || fail "could not download $1"; }
+
+# check <dir> <file>: the file's sha256 matches its line in <dir>/SHA256SUMS.
+check() {
+  sum=$(awk -v f="$2" '{ n = $2; sub(/^\*/, "", n) } n == f { print $1 }' "$1/SHA256SUMS")
+  [ -n "$sum" ] || fail "$2 is not in SHA256SUMS"
+  [ "$(sha256sum "$1/$2" | cut -d' ' -f1)" = "$sum" ] || fail "$2 does not match its checksum"
+}
+
+unpack() {
+  if command -v unzip >/dev/null 2>&1; then unzip -q "$1" -d "$2"
+  elif command -v bsdtar >/dev/null 2>&1; then bsdtar -xf "$1" -C "$2"
+  elif command -v python3 >/dev/null 2>&1; then python3 -m zipfile -e "$1" "$2"
+  else fail "unzip, bsdtar or python3 is required"
+  fi
+}
+
+install_cli() {
+  asset="armcade-linux-$arch"
+  fetch "$cli_repo/releases/latest/download/SHA256SUMS" "$tmp/SHA256SUMS"
+  fetch "$cli_repo/releases/latest/download/$asset" "$tmp/$asset"
+  check "$tmp" "$asset"
+  mkdir -p "$(dirname "$cli_bin")"
+  # A new file renamed over the old one, so a game running from it keeps going.
+  cp "$tmp/$asset" "$cli_bin.new"
+  chmod 755 "$cli_bin.new"
+  mv -f "$cli_bin.new" "$cli_bin"
+  say "Installed $("$cli_bin" version) at $cli_bin"
+}
+
+install_plugin() {
+  fetch "$plugin_repo/releases/latest/download/SHA256SUMS" "$tmp/SHA256SUMS"
+  zip=$(awk '{ n = $2; sub(/^\*/, "", n) } n ~ /^armcade-decky-.*\.zip$/ { print n; exit }' "$tmp/SHA256SUMS")
+  [ -n "$zip" ] || fail "the plugin's latest release has no zip"
+  fetch "$plugin_repo/releases/latest/download/$zip" "$tmp/$zip"
+  check "$tmp" "$zip"
+  mkdir "$tmp/plugin"
+  unpack "$tmp/$zip" "$tmp/plugin"
+  [ -f "$tmp/plugin/armcade/plugin.json" ] || fail "$zip does not hold the plugin"
+
+  say "Installing the plugin in $plugin_dir, with sudo: Decky's plugins folder belongs to root."
+  sudo sh -c '
+    set -e
+    rm -rf "$2.old"
+    [ ! -e "$2" ] || mv "$2" "$2.old"
+    cp -R "$1" "$2"
+    rm -rf "$2.old"
+    systemctl restart plugin_loader
+  ' sh "$tmp/plugin/armcade" "$plugin_dir"
+  version=${zip#armcade-decky-}
+  say "Installed the Armcade plugin ${version%.zip}"
+  say "Open it from Steam's quick access menu. Decky restarted, and the plugin puts the armcade CLI at $cli_bin."
+}
+
+main() {
+  [ "$(uname -s)" = Linux ] || fail "Armcade runs on Linux"
+  arch=$(uname -m)
+  case "$arch" in
+    aarch64 | x86_64) ;;
+    *) fail "no Armcade build for $arch" ;;
+  esac
+  need curl sha256sum awk
+  tmp=$(mktemp -d)
+  trap 'rm -rf "$tmp"' EXIT
+
+  if [ -d "$plugins" ]; then
+    install_plugin
+  else
+    install_cli
+    say ""
+    say "Decky Loader is not installed, so the CLI is installed on its own. To get the Armcade plugin in Steam,"
+    say "install Decky Loader (https://decky.xyz) and run this again:"
+    say "  curl -L https://github.com/SteamDeckHomebrew/decky-installer/releases/latest/download/install_release.sh | sh"
+  fi
+}
+
+# Nothing runs until the whole script has arrived.
+main "$@"

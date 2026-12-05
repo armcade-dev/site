@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Armcade: your retro games, in Steam</title>
+<title>Armcade: retro games in Steam, made for ARM handhelds</title>
 <meta name="description" content="Armcade puts your retro games in the Steam library of SteamOS-like ARM handhelds. Pick your games: it recognises each one, installs and sets up what it needs, and adds it to Steam with artwork.">
 <meta name="color-scheme" content="dark light">
-<meta property="og:title" content="Armcade: your retro games, in Steam">
+<meta property="og:title" content="Armcade: retro games in Steam, made for ARM handhelds">
 <meta property="og:description" content="Pick your games. Armcade does the rest. You never see an emulator.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://armcade.dev/">
@@ -55,7 +55,7 @@
 <main>
   <section class="hero wrap">
     <div class="hero-text">
-      <p class="label">CLI 0.2 out · Steam plugin in development</p>
+      <p class="label">Made for ARM handhelds</p>
       <h1>Your retro games, in&nbsp;Steam</h1>
       <p class="lead">Pick your games. Armcade recognises each one, installs and sets up what it needs, and adds it to the Steam library of your ARM handheld, with artwork. Then you press A. You never see an emulator.</p>
       <div class="actions">
@@ -149,7 +149,7 @@
     <div class="split-text">
       <p class="label">armcade CLI</p>
       <h2>The engine, also on its own</h2>
-      <p>The plugin asks the CLI for everything, and you can too. One static binary, no dependencies, for aarch64 and x86_64.</p>
+      <p>The plugin asks the CLI for everything, and you can too. One static binary, no dependencies, for aarch64 first and x86_64 too.</p>
       <ul class="points">
         <li><strong>Recognises</strong> games by content: system, title, discs, updates and DLC.</li>
         <li><strong>Runs</strong> a game with one command, installing its emulator and core first when they are missing.</li>
@@ -197,8 +197,9 @@
   <section class="wrap reveal split">
     <div class="split-text">
       <p class="label">Devices</p>
-      <h2>Made on real handhelds</h2>
-      <p>Built for SteamOS-like systems: Steam in game mode, Decky Loader. Screens, controllers and memory page size are detected on the device. Dual-screen handhelds get the DS and 3DS bottom screen on the second panel, with touch.</p>
+      <h2>ARM first</h2>
+      <p>Armcade starts from aarch64 handhelds running a SteamOS-like system: Steam in game mode, Decky Loader. Each emulator comes in a build that runs on ARM and on your device: memory page size, Vulkan driver, screens and controllers are read from the device, not hard-coded. Every release is played on these handhelds before it ships; x86_64 gets the same code.</p>
+      <p>Dual-screen handhelds get the DS and 3DS bottom screen on the second panel, with touch.</p>
     </div>
     <table>
       <thead><tr><th>Device</th><th>System</th><th>Status</th></tr></thead>
@@ -212,13 +213,11 @@
 
   <section class="wrap reveal" id="start">
     <p class="label">Get started</p>
-    <h2>Install the CLI</h2>
-    <p class="lead">The plugin will bring it along. Until then, or to use it on its own:</p>
-    <pre class="snippet"><code>mkdir -p ~/.local/share/armcade/bin
-curl -fL -o ~/.local/share/armcade/bin/armcade \
-  "https://github.com/armcade-dev/armcade/releases/latest/download/armcade-linux-$(uname -m)"
-chmod +x ~/.local/share/armcade/bin/armcade</code></pre>
-    <p class="note">From then on, <code>armcade self update</code> keeps it current. Commands, output and error codes: <a href="https://github.com/armcade-dev/armcade/blob/main/docs/cli.md">docs/cli.md</a>. What is next: <a href="https://github.com/armcade-dev/armcade/blob/main/docs/roadmap.md">the roadmap</a>.</p>
+    <h2>One line on the handheld</h2>
+    <p class="lead">In desktop mode, or over SSH, run:</p>
+    <pre class="snippet"><code>curl https://armcade.dev | sh</code></pre>
+    <p>With <a href="https://decky.xyz/">Decky Loader</a>, it installs the Armcade plugin, which brings the CLI along: open it from Steam's quick access menu. Without Decky, it installs the CLI on its own. Every download is checked against its release's checksums. <a href="/install">Read the script</a>.</p>
+    <p class="note">The CLI keeps itself current with <code>armcade self update</code>. Commands, output and error codes: <a href="https://github.com/armcade-dev/armcade/blob/main/docs/cli.md">docs/cli.md</a>. What is next: <a href="https://github.com/armcade-dev/armcade/blob/main/docs/roadmap.md">the roadmap</a>.</p>
   </section>
 </main>
 
