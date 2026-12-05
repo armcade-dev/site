@@ -1,4 +1,4 @@
-// The site is static files. The only code: `curl -fsSL https://armcade.dev | sh` gets the install script at "/",
+// The site is static files. The only code: `curl https://armcade.dev | sh` gets the install script at "/",
 // since curl and wget ask for a page without saying so in any header but their User-Agent.
 const shell = /^(curl|wget)\//i;
 
