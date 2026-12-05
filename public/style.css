@@ -55,6 +55,13 @@ code { font-family: var(--font-mono); font-size: .92em; }
 .hero-text > :nth-child(3) { animation-delay: .16s; }
 .hero-text > :nth-child(4) { animation-delay: .24s; }
 .hero-mark { width: 100%; height: auto; color: var(--mark-ink); animation: rise 1.2s var(--ease) .1s both, float 6s ease-in-out 1.3s infinite; }
+.install { display: flex; flex-direction: column; gap: 8px; max-width: 100%; }
+.install-label { font-size: 14px; font-weight: 600; color: var(--muted); }
+.install-cmd { margin: 0; padding: 16px 20px; background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: var(--radius-md); overflow-x: auto; font: 400 clamp(16px, 2.2vw, 20px)/1.4 var(--font-mono); }
+.install-cmd .p { color: var(--accent); user-select: none; }
+.install-cmd .cmd { user-select: all; }
+.install-cmd .cursor { width: .5em; height: 1.1em; vertical-align: -.2em; }
+.hero-text > :nth-child(5) { animation-delay: .32s; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
 .button { display: inline-block; padding: 12px 20px; border-radius: var(--radius-md); border: 1px solid var(--muted); color: var(--ink); font-weight: 600; text-decoration: none; transition: border-color .2s, transform .2s var(--ease), filter .2s; }
 .button:hover { border-color: var(--ink); transform: translateY(-2px); }
@@ -155,7 +162,7 @@ footer p { max-width: 80ch; }
 }
 @media (max-width: 640px) {
   main { gap: 80px; }
-  .nav-links a:not(:last-child) { display: none; }
+  .nav-links a:not(:last-child, [href="#start"]) { display: none; }
   .hero { grid-template-columns: minmax(0, 1fr); padding-top: 24px; }
   .hero-mark { max-width: 160px; order: -1; }
   .ticker { margin-top: -32px; }
