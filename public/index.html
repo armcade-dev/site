@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Armcade: retro games in the Steam library of ARM handhelds</title>
-<meta name="description" content="Armcade recognises your retro games, installs and sets up the emulators, and puts everything in the Steam library of SteamOS-like ARM handhelds. In development.">
+<title>Armcade: your retro games, in Steam</title>
+<meta name="description" content="Armcade puts your retro games in the Steam library of SteamOS-like ARM handhelds. Pick your games: it recognises each one, installs and sets up what it needs, and adds it to Steam with artwork.">
 <meta name="color-scheme" content="dark light">
-<meta property="og:title" content="Armcade">
-<meta property="og:description" content="Retro games in the Steam library of SteamOS-like ARM handhelds. You never see an emulator.">
+<meta property="og:title" content="Armcade: your retro games, in Steam">
+<meta property="og:description" content="Pick your games. Armcade does the rest. You never see an emulator.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://armcade.dev/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -44,110 +44,188 @@
     <svg width="40" height="40" aria-hidden="true"><use href="#mark"/></svg>
     <span class="wordmark">armcade</span>
   </a>
-  <a class="nav-link" href="https://github.com/armcade-dev">GitHub</a>
+  <nav class="nav-links" aria-label="Sections">
+    <a href="#how">How it works</a>
+    <a href="#steam">In Steam</a>
+    <a href="#cli">CLI</a>
+    <a href="https://github.com/armcade-dev/armcade">GitHub</a>
+  </nav>
 </header>
 
 <main>
   <section class="hero wrap">
     <div class="hero-text">
-      <p class="label">In development · Coming soon</p>
-      <h1>The definitive retro game manager for ARM handhelds</h1>
-      <p class="lead">Pick your game folders. Armcade recognises every game, installs and sets up the emulators, and puts it all in your Steam library, ready to play. You never see an emulator.</p>
+      <p class="label">CLI 0.2 out · Steam plugin in development</p>
+      <h1>Your retro games, in&nbsp;Steam</h1>
+      <p class="lead">Pick your games. Armcade recognises each one, installs and sets up what it needs, and adds it to the Steam library of your ARM handheld, with artwork. Then you press A. You never see an emulator.</p>
       <div class="actions">
-        <a class="button primary" href="https://github.com/armcade-dev/armcade">Follow on GitHub</a>
-        <a class="button" href="https://github.com/armcade-dev/armcade/blob/main/docs/roadmap.md">See what is left</a>
+        <a class="button primary" href="#start">Get started</a>
+        <a class="button" href="https://github.com/armcade-dev/armcade">Source on GitHub</a>
       </div>
     </div>
     <svg class="hero-mark" viewBox="0 0 64 64" role="img" aria-label="Armcade logo"><use href="#mark"/></svg>
   </section>
 
-  <section class="wrap">
-    <h2>One project, two ways to use it</h2>
-    <div class="products">
-      <article class="card">
-        <p class="label">Decky plugin</p>
-        <h3>Armcade for Steam</h3>
-        <p>Everything from Steam's own interface, with the pad in your hands. For SteamOS-like systems on ARM.</p>
-        <dl class="features">
-          <dt>Library</dt>
-          <dd>Pick folders on internal or external disks. Every game gets a clean title and artwork; multi-disc games show up as one.</dd>
-          <dt>Emulators</dt>
-          <dd>Installed and updated for you. Only versions tested with Armcade, checked against a published sha256.</dd>
-          <dt>Defaults</dt>
-          <dd>Controller mapped, fullscreen, no emulator windows, language taken from Steam, resolution fitted to the screen.</dd>
-          <dt>Settings</dt>
-          <dd>In plain words, per emulator and per game: quality, widescreen, controls. No config files.</dd>
-          <dt>RetroAchievements</dt>
-          <dd>Sign in once. Every supported emulator uses the same account.</dd>
-        </dl>
-      </article>
-
-      <article class="card">
-        <p class="label">Command line</p>
-        <h3>armcade CLI</h3>
-        <p>The engine behind the plugin, and a complete tool on its own. One static binary that knows nothing about Steam. Every command can answer in JSON.</p>
-        <pre class="terminal" aria-label="Example commands"><code><span class="c"># what is in this folder, and for which system</span>
-armcade games list ~/ROMs --long
-
-<span class="c"># get an emulator, tested and checksummed</span>
-armcade emulators install dolphin
-
-<span class="c"># change a setting without opening the emulator</span>
-armcade config set render_scale 3 --emulator dolphin
-
-<span class="c"># play</span>
-armcade run ~/ROMs/gc/game.rvz</code></pre>
-        <p class="note">Steam shortcuts run <code>armcade run</code> directly, so games keep launching even without the plugin.</p>
-      </article>
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>PlayStation</span><span>PlayStation 2</span><span>PSP</span><span>PlayStation 3</span><span>GameCube</span><span>Wii</span><span>Switch</span><span>Nintendo DS</span><span>Nintendo 3DS</span><span>NES</span><span>SNES</span><span>Nintendo 64</span><span>Game Boy Advance</span><span>Mega Drive</span><span>Dreamcast</span><span>PC Engine</span><span>Neo Geo Pocket</span><span>WonderSwan</span>
+      <span>PlayStation</span><span>PlayStation 2</span><span>PSP</span><span>PlayStation 3</span><span>GameCube</span><span>Wii</span><span>Switch</span><span>Nintendo DS</span><span>Nintendo 3DS</span><span>NES</span><span>SNES</span><span>Nintendo 64</span><span>Game Boy Advance</span><span>Mega Drive</span><span>Dreamcast</span><span>PC Engine</span><span>Neo Geo Pocket</span><span>WonderSwan</span>
     </div>
-  </section>
+  </div>
 
-  <section class="wrap">
-    <h2>How it works</h2>
-    <ol class="steps">
-      <li><h3>Pick your folders</h3><p>Point Armcade at where your games live, on the internal disk or a card.</p></li>
-      <li><h3>Armcade does the rest</h3><p>It works out each game's system, installs the right emulator and sets it up for your device.</p></li>
-      <li><h3>Play from Steam</h3><p>Your games sit in the library next to everything else. Press A.</p></li>
+  <section class="wrap reveal" id="how">
+    <p class="label">How it works</p>
+    <h2>From a file to Press&nbsp;A</h2>
+    <p class="lead">One game, start to finish. Every step happens on its own.</p>
+    <ol class="flow">
+      <li>
+        <span class="flow-step">01 · Pick</span>
+        <h3>Choose games</h3>
+        <p class="file"><code>ActRaiser (USA).zip</code></p>
+        <p>From internal storage, an SD card or a USB drive. Copy them to the device, or leave them where they are.</p>
+      </li>
+      <li>
+        <span class="flow-step">02 · Recognise</span>
+        <h3>Super Nintendo</h3>
+        <p class="file"><code>ActRaiser</code></p>
+        <p>Each game is read by its content, not its name or folder, and gets a clean title. A multi-disc game becomes one.</p>
+      </li>
+      <li>
+        <span class="flow-step">03 · Set up</span>
+        <h3>RetroArch, Snes9x</h3>
+        <p class="file"><code>installed · checked</code></p>
+        <p>The right emulator for the game and the device, installed from its own project. Pad mapped, fullscreen, the language you use in Steam.</p>
+      </li>
+      <li>
+        <span class="flow-step">04 · Play</span>
+        <h3>In your library</h3>
+        <p class="file"><code>Press A</code></p>
+        <p>Next to the rest of your Steam games, with cover, background and logo, in a collection for its platform if you want one.</p>
+      </li>
     </ol>
   </section>
 
-  <section class="wrap two-col">
-    <div>
-      <h2>Systems, first wave</h2>
-      <table>
-        <thead><tr><th>System</th><th>Emulator</th></tr></thead>
-        <tbody>
-          <tr><td>PlayStation</td><td>DuckStation</td></tr>
-          <tr><td>PlayStation 2</td><td>ARMSX2</td></tr>
-          <tr><td>PSP</td><td>PPSSPP</td></tr>
-          <tr><td>PlayStation 3</td><td>RPCS3</td></tr>
-          <tr><td>GameCube, Wii</td><td>Dolphin</td></tr>
-          <tr><td>Nintendo Switch</td><td>Eden</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div>
-      <h2>Devices</h2>
-      <table>
-        <thead><tr><th>Device</th><th>System</th><th>Status</th></tr></thead>
-        <tbody>
-          <tr><td>AYN Thor</td><td>ArmadaOS</td><td>Reference</td></tr>
-          <tr><td>AYN Odin 3</td><td>ArmadaOS</td><td>Tested</td></tr>
-        </tbody>
-      </table>
-      <p class="note">Any aarch64 SteamOS-like system with Decky Loader should work. Device specifics are detected, not hard-coded. x86_64 comes next.</p>
+  <section class="wrap reveal" id="steam">
+    <p class="label">Armcade for Steam · Decky plugin</p>
+    <h2>Everything from Steam, with the pad in your hands</h2>
+    <p class="lead">A <a href="https://decky.xyz/">Decky</a> plugin in Steam's quick access menu. It looks and reads like Steam, in eight languages.</p>
+    <div class="tiles">
+      <article class="tile wide">
+        <h3>Add games</h3>
+        <p>Pick single games or a whole folder. Armcade lists what it found, what is new and how much space it takes, checks the drive has room, and copies with the time left on screen. New games dropped in your ROMs folders show up on their own.</p>
+      </article>
+      <article class="tile">
+        <h3>Send from a phone or PC</h3>
+        <p>Start receiving, scan the code, and drop games in a web browser on the same Wi-Fi.</p>
+      </article>
+      <article class="tile">
+        <h3>A page per game</h3>
+        <p>Play when nothing is missing. If something is, one button installs it. Change artwork, move the game to another drive, or delete it.</p>
+      </article>
+      <article class="tile">
+        <h3>Settings in plain words</h3>
+        <p>Resolution, aspect ratio, widescreen, language, region. Per emulator, and per game on top. Each screen offers what that emulator can do.</p>
+      </article>
+      <article class="tile">
+        <h3>Platforms</h3>
+        <p>For each console: its emulator and version, the system files it needs and whether they are there, and a button to add them.</p>
+      </article>
+      <article class="tile">
+        <h3>RetroArch cores</h3>
+        <p>For classic consoles, choose the core per platform or per game, each with its own settings.</p>
+      </article>
+      <article class="tile">
+        <h3>RetroAchievements</h3>
+        <p>Sign in once. Every emulator that supports achievements uses your account.</p>
+      </article>
+      <article class="tile">
+        <h3>Ready to play</h3>
+        <p>One glance says whether every platform can play, and what to fix when one cannot. Emulators update from the same screen.</p>
+      </article>
     </div>
   </section>
 
-  <section class="wrap">
-    <h2>What it will not do</h2>
-    <p class="lead">Armcade never downloads games, BIOS, firmware or keys. Bring dumps of the games and consoles you own.</p>
+  <section class="wrap reveal split" id="cli">
+    <div class="split-text">
+      <p class="label">armcade CLI</p>
+      <h2>The engine, also on its own</h2>
+      <p>The plugin asks the CLI for everything, and you can too. One static binary, no dependencies, for aarch64 and x86_64.</p>
+      <ul class="points">
+        <li><strong>Recognises</strong> games by content: system, title, discs, updates and DLC.</li>
+        <li><strong>Runs</strong> a game with one command, installing its emulator and core first when they are missing.</li>
+        <li><strong>Configures</strong> emulators by writing their own config files, per emulator and per game.</li>
+        <li><strong>Checks</strong> the device: emulators, system files, Vulkan driver, free space.</li>
+        <li><strong>Updates</strong> emulators and itself, each download checked against a published sha256.</li>
+        <li><strong>Answers in JSON</strong> with <code>--json</code>, for scripts and frontends.</li>
+      </ul>
+      <p class="note">Every Steam shortcut runs <code>armcade run &lt;game&gt;</code>, so games launch the same with or without the plugin.</p>
+    </div>
+    <div class="terminal" role="img" aria-label="A terminal session: armcade doctor, games list, run, config set and self update">
+      <div class="terminal-bar"><span></span><span></span><span></span></div>
+      <pre><code><span class="ln"><span class="p">$</span> armcade doctor</span>
+<span class="ln c"># what each system needs: emulator, files, Vulkan, space</span>
+<span class="ln"><span class="p">$</span> armcade games list ~/ROMs --long</span>
+<span class="ln c"># every game below that folder, recognised</span>
+<span class="ln"><span class="p">$</span> armcade run ~/ROMs/snes/"ActRaiser (USA).zip"</span>
+<span class="ln c"># installs RetroArch and Snes9x if missing, then plays</span>
+<span class="ln"><span class="p">$</span> armcade config set render_scale 3 --emulator dolphin</span>
+<span class="ln c"># a setting, without opening the emulator</span>
+<span class="ln"><span class="p">$</span> armcade self update</span>
+<span class="ln c"># the newest release, checked against SHA256SUMS</span><span class="cursor"></span></code></pre>
+    </div>
+  </section>
+
+  <section class="wrap reveal">
+    <p class="label">Systems</p>
+    <h2>From the NES to the Switch</h2>
+    <div class="systems">
+      <div class="system"><h3>PlayStation</h3><p>DuckStation</p></div>
+      <div class="system"><h3>PlayStation 2</h3><p>ARMSX2</p></div>
+      <div class="system"><h3>PSP</h3><p>PPSSPP</p></div>
+      <div class="system"><h3>PlayStation 3</h3><p>RPCS3</p></div>
+      <div class="system"><h3>GameCube, Wii</h3><p>Dolphin</p></div>
+      <div class="system"><h3>Nintendo DS</h3><p>melonDS</p></div>
+      <div class="system"><h3>Nintendo 3DS</h3><p>Azahar</p></div>
+      <div class="system"><h3>Nintendo Switch</h3><p>Eden</p></div>
+      <div class="system all">
+        <h3>And the classics</h3>
+        <p>NES, SNES, Game Boy, Color and Advance, N64, Virtual Boy, Mega Drive, Master System, Game Gear, SG-1000, Mega-CD, 32X, Dreamcast, PC Engine, Atari 2600, 7800 and Lynx, Neo Geo Pocket, WonderSwan. With RetroArch and the core you pick.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap reveal split">
+    <div class="split-text">
+      <p class="label">Devices</p>
+      <h2>Made on real handhelds</h2>
+      <p>Built for SteamOS-like systems: Steam in game mode, Decky Loader. Screens, controllers and memory page size are detected on the device. Dual-screen handhelds get the DS and 3DS bottom screen on the second panel, with touch.</p>
+    </div>
+    <table>
+      <thead><tr><th>Device</th><th>System</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>AYN Thor</td><td>ArmadaOS</td><td>Reference</td></tr>
+        <tr><td>AYN Odin 3</td><td>ArmadaOS</td><td>Tested</td></tr>
+        <tr><td>Retroid Pocket Duo</td><td>ArmadaOS</td><td>Tested, dual screen</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="wrap reveal" id="start">
+    <p class="label">Get started</p>
+    <h2>Install the CLI</h2>
+    <p class="lead">The plugin will bring it along. Until then, or to use it on its own:</p>
+    <pre class="snippet"><code>mkdir -p ~/.local/share/armcade/bin
+curl -fL -o ~/.local/share/armcade/bin/armcade \
+  "https://github.com/armcade-dev/armcade/releases/latest/download/armcade-linux-$(uname -m)"
+chmod +x ~/.local/share/armcade/bin/armcade</code></pre>
+    <p class="note">From then on, <code>armcade self update</code> keeps it current. Commands, output and error codes: <a href="https://github.com/armcade-dev/armcade/blob/main/docs/cli.md">docs/cli.md</a>. What is next: <a href="https://github.com/armcade-dev/armcade/blob/main/docs/roadmap.md">the roadmap</a>.</p>
   </section>
 </main>
 
 <footer class="wrap">
+  <p>Bring your own dumps of the games, BIOS and firmware you own. Emulators come from their own projects and keep their own licenses.</p>
   <p>Free software under the <a href="https://github.com/armcade-dev/armcade/blob/main/LICENSE">GNU GPL v3</a>. Source on <a href="https://github.com/armcade-dev">GitHub</a>.</p>
-  <p>Armcade is not affiliated with or endorsed by Valve, Nintendo, Sony, the emulator projects, RetroAchievements or SteamGridDB. Trademarks belong to their owners. Emulators are downloaded from their own projects and keep their own licenses.</p>
+  <p>Armcade is not affiliated with or endorsed by Valve, Nintendo, Sony, the emulator projects, RetroAchievements or SteamGridDB. Trademarks belong to their owners.</p>
 </footer>
 
 </body>
