@@ -1,12 +1,13 @@
 # armcade.dev
 
 The website of [Armcade](https://github.com/armcade-dev/armcade): a static landing page served by a Cloudflare
-Worker with static assets. No build step and no Worker code yet.
+Worker with static assets, and the install script. No build step.
 
 | Path | What |
 |---|---|
-| `public/` | The site as served: `index.html`, `style.css`, `404.html`, `favicon.svg`, `_headers` (security headers) |
-| `wrangler.jsonc` | The Worker: assets directory and the `armcade.dev` custom domain |
+| `public/` | The site as served: `index.html`, `style.css`, `404.html`, `favicon.svg`, `install`, `_headers` (headers) |
+| `src/worker.js` | Runs only at `/`: curl and wget get `install`, so `curl -fsSL https://armcade.dev \| sh` works |
+| `wrangler.jsonc` | The Worker: its code, assets directory and the `armcade.dev` custom domain |
 | `brand/` | Logo files and the style guide's source (`design-system/project/`); the page's colours and type come from it |
 | `.github/workflows/ci.yml` | Checks every pushed branch; deploys `main` |
 

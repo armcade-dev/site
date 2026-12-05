@@ -212,13 +212,11 @@
 
   <section class="wrap reveal" id="start">
     <p class="label">Get started</p>
-    <h2>Install the CLI</h2>
-    <p class="lead">The plugin will bring it along. Until then, or to use it on its own:</p>
-    <pre class="snippet"><code>mkdir -p ~/.local/share/armcade/bin
-curl -fL -o ~/.local/share/armcade/bin/armcade \
-  "https://github.com/armcade-dev/armcade/releases/latest/download/armcade-linux-$(uname -m)"
-chmod +x ~/.local/share/armcade/bin/armcade</code></pre>
-    <p class="note">From then on, <code>armcade self update</code> keeps it current. Commands, output and error codes: <a href="https://github.com/armcade-dev/armcade/blob/main/docs/cli.md">docs/cli.md</a>. What is next: <a href="https://github.com/armcade-dev/armcade/blob/main/docs/roadmap.md">the roadmap</a>.</p>
+    <h2>One line on the handheld</h2>
+    <p class="lead">In desktop mode, or over SSH, run:</p>
+    <pre class="snippet"><code>curl -fsSL https://armcade.dev | sh</code></pre>
+    <p>With <a href="https://decky.xyz/">Decky Loader</a>, it installs the Armcade plugin, which brings the CLI along: open it from Steam's quick access menu. Without Decky, it installs the CLI on its own. Every download is checked against its release's checksums. <a href="/install">Read the script</a>.</p>
+    <p class="note">The CLI keeps itself current with <code>armcade self update</code>. Commands, output and error codes: <a href="https://github.com/armcade-dev/armcade/blob/main/docs/cli.md">docs/cli.md</a>. What is next: <a href="https://github.com/armcade-dev/armcade/blob/main/docs/roadmap.md">the roadmap</a>.</p>
   </section>
 </main>
 

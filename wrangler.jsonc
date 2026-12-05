@@ -2,8 +2,14 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "armcade-site",
   "compatibility_date": "2026-11-01",
-  // Static files only for now. Endpoints later: add "main" and bindings here, same Worker, same domain.
-  "assets": { "directory": "./public", "not_found_handling": "404-page" },
+  // Static files. The Worker runs first only at "/", to give curl and wget the install script (src/worker.js).
+  "main": "src/worker.js",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/"]
+  },
   "routes": [{ "pattern": "armcade.dev", "custom_domain": true }],
   "workers_dev": false,
   "preview_urls": false
