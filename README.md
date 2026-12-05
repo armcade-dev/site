@@ -6,7 +6,7 @@ Worker with static assets, and the install script. No build step.
 | Path | What |
 |---|---|
 | `public/` | The site as served: `index.html`, `style.css`, `404.html`, `favicon.svg`, `install`, `_headers` (headers) |
-| `src/worker.js` | Runs only at `/`: curl and wget get `install`, so `curl https://armcade.dev \| sh` works |
+| `src/worker.js` | Runs only at `/`: curl and wget get `install`, so `curl -fsS https://armcade.dev \| sh` works |
 | `wrangler.jsonc` | The Worker: its code, assets directory and the `armcade.dev` custom domain |
 | `brand/` | Logo files and the style guide's source (`design-system/project/`); the page's colours and type come from it |
 | `.github/workflows/ci.yml` | Checks every pushed branch; deploys `main` |

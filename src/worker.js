@@ -1,10 +1,10 @@
-// The site is static files. The only code: `curl https://armcade.dev | sh` gets the install script at "/",
+// The site is static files. The only code: `curl -fsS https://armcade.dev | sh` gets the install script at "/",
 // since curl and wget ask for a page without saying so in any header but their User-Agent.
 const shell = /^(curl|wget)\//i;
 
 // Over plain http anyone on the network can change what is sent, so the installer goes out over https only.
 const useHttps = `#!/bin/sh
-echo "armcade install: run it over https: curl https://armcade.dev | sh" >&2
+echo "armcade install: run it over https: curl -fsS https://armcade.dev | sh" >&2
 exit 1
 `;
 
