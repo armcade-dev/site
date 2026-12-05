@@ -1,5 +1,5 @@
 #!/bin/sh
-# Installs Armcade: curl https://armcade.dev | sh
+# Installs Armcade: curl -fsS https://armcade.dev | sh
 #
 # With Decky Loader, it installs the Armcade plugin, which brings the armcade CLI the plugin was released with.
 # Without it, it installs the latest armcade CLI on its own. Every download is checked against its release's
