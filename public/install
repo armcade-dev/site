@@ -2,8 +2,11 @@
 # Installs Armcade: curl -fsS https://armcade.dev | sh
 #
 # It installs the Armcade plugin, which brings the armcade CLI the plugin was released with. With Steam but no Decky
-# Loader, it installs Decky first, with Decky's own installer. Without Steam, it installs the latest armcade CLI on
-# its own. Every Armcade download is checked against its release's SHA256SUMS.
+# Loader, it offers to install Decky first, with Decky's own installer. Without Steam, it installs the latest armcade
+# CLI on its own. Either way `armcade` is linked into ~/.local/bin. Every Armcade download is checked against its
+# release's SHA256SUMS.
+#
+# Options, after `sh -s --`: -y, --yes  answer yes to every question (to run it without a terminal)
 # Source: https://github.com/armcade-dev/site
 
 set -eu
@@ -11,19 +14,46 @@ set -eu
 cli_repo=https://github.com/armcade-dev/armcade
 plugin_repo=https://github.com/armcade-dev/armcade-decky
 cli_bin="$HOME/.local/share/armcade/bin/armcade"
+cli_link="$HOME/.local/bin/armcade"
 plugins="$HOME/homebrew/plugins"
 plugin_dir="$plugins/armcade"
 decky_installer=https://github.com/SteamDeckHomebrew/decky-installer/releases/latest/download/install_release.sh
 
-say() { printf '%s\n' "$*"; }
-fail() { printf 'armcade install: %s\n' "$*" >&2; exit 1; }
+# Colours only on a terminal, and never with NO_COLOR (https://no-color.org).
+if [ -t 1 ] && [ -z "${NO_COLOR:-}" ]; then
+  esc=$(printf '\033')
+  bold="$esc[1m" dim="$esc[2m" accent="$esc[38;5;204m" reset="$esc[0m"
+else
+  bold='' dim='' accent='' reset=''
+fi
 
+say() { printf '%s\n' "$*"; }
+step() { printf '\n%s==>%s %s%s%s\n' "$accent" "$reset" "$bold" "$*" "$reset"; }
+done_() { printf '  %s✓%s %s\n' "$accent" "$reset" "$*"; }
+note() { printf '  %s%s%s\n' "$dim" "$*" "$reset"; }
+fail() { printf '\n%sarmcade install:%s %s\n' "$accent" "$reset" "$*" >&2; exit 1; }
 has() { command -v "$1" >/dev/null 2>&1; }
 
-need() {
-  for cmd in "$@"; do
-    command -v "$cmd" >/dev/null 2>&1 || fail "$cmd is required"
-  done
+# tilde <path>: the path with $HOME written as ~, as people read it.
+tilde() {
+  case "$1" in
+    "$HOME"/*) printf '~%s' "${1#"$HOME"}" ;;
+    *) printf '%s' "$1" ;;
+  esac
+}
+
+# ask <question>: yes or no, from the terminal even when the script itself comes through a pipe. Yes with --yes;
+# no without a terminal to ask.
+ask() {
+  asked=1
+  [ "$yes" = 0 ] || return 0
+  (exec </dev/tty) 2>/dev/null || { asked=0; return 1; }
+  printf '\n%s?%s %s %s[Y/n]%s ' "$accent" "$reset" "$1" "$dim" "$reset" >/dev/tty
+  read -r answer </dev/tty || return 1
+  case "$answer" in
+    '' | [Yy] | [Yy][Ee][Ss]) return 0 ;;
+    *) return 1 ;;
+  esac
 }
 
 fetch() { curl -fsSL --proto '=https' --tlsv1.2 -o "$2" "$1" || fail "could not download $1"; }
@@ -36,37 +66,43 @@ check() {
 }
 
 unpack() {
-  if command -v unzip >/dev/null 2>&1; then unzip -q "$1" -d "$2"
-  elif command -v bsdtar >/dev/null 2>&1; then bsdtar -xf "$1" -C "$2"
-  elif command -v python3 >/dev/null 2>&1; then python3 -m zipfile -e "$1" "$2"
+  if has unzip; then unzip -q "$1" -d "$2"
+  elif has bsdtar; then bsdtar -xf "$1" -C "$2"
+  elif has python3; then python3 -m zipfile -e "$1" "$2"
   else fail "unzip, bsdtar or python3 is required"
   fi
 }
 
 install_cli() {
+  step "Installing the armcade CLI"
   asset="armcade-linux-$arch"
   fetch "$cli_repo/releases/latest/download/SHA256SUMS" "$tmp/SHA256SUMS"
   fetch "$cli_repo/releases/latest/download/$asset" "$tmp/$asset"
   check "$tmp" "$asset"
+  note "checksum matches"
   mkdir -p "$(dirname "$cli_bin")"
   # A new file renamed over the old one, so a game running from it keeps going.
   cp "$tmp/$asset" "$cli_bin.new"
   chmod 755 "$cli_bin.new"
   mv -f "$cli_bin.new" "$cli_bin"
-  say "Installed $("$cli_bin" version) at $cli_bin"
+  done_ "$("$cli_bin" version) in $(tilde "$cli_bin")"
 }
 
 install_plugin() {
+  step "Installing the Armcade plugin"
   fetch "$plugin_repo/releases/latest/download/SHA256SUMS" "$tmp/SHA256SUMS"
   zip=$(awk '{ n = $2; sub(/^\*/, "", n) } n ~ /^armcade-decky-.*\.zip$/ { print n; exit }' "$tmp/SHA256SUMS")
   [ -n "$zip" ] || fail "the plugin's latest release has no zip"
+  version=${zip#armcade-decky-}
+  version=${version%.zip}
   fetch "$plugin_repo/releases/latest/download/$zip" "$tmp/$zip"
   check "$tmp" "$zip"
+  note "$version downloaded, checksum matches"
   mkdir "$tmp/plugin"
   unpack "$tmp/$zip" "$tmp/plugin"
   [ -f "$tmp/plugin/armcade/plugin.json" ] || fail "$zip does not hold the plugin"
 
-  say "Installing the plugin in $plugin_dir, with sudo: Decky's plugins folder belongs to root."
+  note "Decky's plugins folder belongs to root: sudo may ask for your password"
   sudo sh -c '
     set -e
     rm -rf "$2.old"
@@ -75,47 +111,89 @@ install_plugin() {
     rm -rf "$2.old"
     systemctl restart plugin_loader
   ' sh "$tmp/plugin/armcade" "$plugin_dir"
-  version=${zip#armcade-decky-}
-  say "Installed the Armcade plugin ${version%.zip}"
-  say "It brings the armcade CLI, which it puts at $cli_bin."
+  done_ "plugin $version in $(tilde "$plugin_dir"), Decky restarted"
+  done_ "it brings the armcade CLI, in $(tilde "$cli_bin")"
 }
 
 # Decky's installer needs bash and jq, sets up a systemd service and makes Steam open its debugging port, which
 # Decky uses to load into Steam's interface. It checks its own download against GitHub's digest.
 install_decky() {
-  say "Decky Loader is not installed: installing it with its own installer (https://decky.xyz), with sudo."
+  step "Installing Decky Loader"
+  note "with its own installer, from https://decky.xyz; sudo may ask for your password"
   fetch "$decky_installer" "$tmp/install_decky.sh"
-  sudo bash "$tmp/install_decky.sh" || fail "Decky Loader's installer failed"
-  [ -d "$plugins" ] || fail "Decky Loader's installer did not create $plugins"
+  if ! sudo bash "$tmp/install_decky.sh" >"$tmp/decky.log" 2>&1; then
+    cat "$tmp/decky.log" >&2
+    fail "Decky Loader's installer failed"
+  fi
+  [ -d "$plugins" ] || fail "Decky Loader's installer did not create $(tilde "$plugins")"
+  decky_version=$(cat "$HOME/homebrew/services/.loader.version" 2>/dev/null || true)
+  done_ "Decky Loader ${decky_version:-installed}"
+}
+
+# link_cli: `armcade` on the PATH without sudo, through ~/.local/bin. A file there that is not our link stays.
+link_cli() {
+  if [ -e "$cli_link" ] && [ ! -L "$cli_link" ]; then
+    note "$(tilde "$cli_link") exists and is not a link: left as it is"
+    return
+  fi
+  mkdir -p "$(dirname "$cli_link")"
+  ln -sfn "$cli_bin" "$cli_link"
+  case ":$PATH:" in
+    *":$(dirname "$cli_link"):"*) done_ "armcade command, in $(tilde "$cli_link")" ;;
+    *)
+      done_ "armcade command, in $(tilde "$cli_link")"
+      note "~/.local/bin is not on your PATH: add it to your shell's profile to type armcade anywhere"
+      ;;
+  esac
 }
 
 main() {
+  yes=0
+  for arg; do
+    case "$arg" in
+      -y | --yes) yes=1 ;;
+      *) fail "unknown option $arg (only -y, --yes)" ;;
+    esac
+  done
   [ "$(uname -s)" = Linux ] || fail "Armcade runs on Linux"
   arch=$(uname -m)
   case "$arch" in
     aarch64 | x86_64) ;;
     *) fail "no Armcade build for $arch" ;;
   esac
-  need curl sha256sum awk
+  for cmd in curl sha256sum awk; do has "$cmd" || fail "$cmd is required"; done
   tmp=$(mktemp -d)
   trap 'rm -rf "$tmp"' EXIT
 
+  printf '%sarmcade%s %sinstaller · %s%s\n' "$bold" "$reset" "$dim" "$arch" "$reset"
+
   if [ -d "$plugins" ]; then
     install_plugin
-    say "Open it from Steam's quick access menu."
+    link_cli
+    printf '\n%sDone.%s Open Armcade from Steam'\''s quick access menu.\n' "$bold" "$reset"
   elif [ ! -d "$HOME/.steam/steam" ]; then
+    note "Steam is not installed: the CLI is installed on its own"
     install_cli
-    say "Steam is not installed, so the CLI is installed on its own."
+    link_cli
+    printf '\n%sDone.%s Try armcade doctor.\n' "$bold" "$reset"
   elif ! has bash || ! has jq || ! has systemctl; then
+    note "Decky Loader is missing and its installer needs bash, jq and systemd: the CLI is installed on its own"
     install_cli
-    say ""
-    say "Decky Loader is not installed and its installer needs bash, jq and systemd: the CLI is installed on its own."
-    say "To get the Armcade plugin in Steam, install Decky Loader (https://decky.xyz) and run this again."
-  else
+    link_cli
+    printf '\n%sDone.%s For the plugin in Steam, install Decky Loader (https://decky.xyz) and run this again.\n' \
+      "$bold" "$reset"
+  elif ask "Armcade's Steam plugin runs in Decky Loader, which is not installed. Install Decky Loader?"; then
     install_decky
     install_plugin
-    say "Restart Steam once, or the device, so Decky Loader starts with it. Then open Armcade from Steam's quick"
-    say "access menu."
+    link_cli
+    printf '\n%sDone.%s Restart Steam once, or the device, so Decky Loader starts with it.\n' "$bold" "$reset"
+    say "Then open Armcade from Steam's quick access menu."
+  else
+    note "without Decky Loader: the CLI is installed on its own"
+    install_cli
+    link_cli
+    printf '\n%sDone.%s For the plugin in Steam, run this again and install Decky Loader' "$bold" "$reset"
+    if [ "$asked" = 1 ]; then say "."; else say ": curl -fsS https://armcade.dev | sh -s -- -y"; fi
   fi
 }
 
