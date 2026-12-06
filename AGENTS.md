@@ -26,6 +26,8 @@ and the installer (`public/install`), served by a Cloudflare Worker with static 
 
 - `public/install` is POSIX `sh`, run as `curl -fsS https://armcade.dev | sh`. Everything sits in functions and
   `main` runs on the last line, so a half-downloaded script does nothing.
+- The plugin is installed through Decky Loader's local API (its "Install from URL" path), so no sudo is needed;
+  that API is internal and undocumented, so any failure falls back to copying the plugin with sudo.
 - Every Armcade download is checked against its release's `SHA256SUMS`. Ask before installing anything that is not
   Armcade (Decky Loader); `-y` answers yes for runs without a terminal.
 - `src/worker.js` runs only at `/`: curl and wget get the installer over https, and over plain http only a notice to
