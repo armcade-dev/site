@@ -12,7 +12,7 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const toShell = url.pathname === "/" && shell.test(request.headers.get("User-Agent") ?? "");
-    if (url.protocol === "http:") {
+    if (url.protocol === "http:" && !env.LOCAL) { // npm run dev sets LOCAL: it serves http
       if (toShell) {
         return new Response(useHttps, { headers: { "Content-Type": "text/plain; charset=utf-8", Vary: "User-Agent" } });
       }
