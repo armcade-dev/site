@@ -57,10 +57,14 @@ code { font-family: var(--font-mono); font-size: .92em; }
 .hero-mark { width: 100%; height: auto; color: var(--mark-ink); animation: rise 1.2s var(--ease) .1s both, float 6s ease-in-out 1.3s infinite; }
 .install { display: flex; flex-direction: column; gap: 8px; max-width: 100%; }
 .install-label { font-size: 14px; font-weight: 600; color: var(--muted); }
-.install-cmd { margin: 0; padding: 16px 20px; background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: var(--radius-md); overflow-x: auto; font: 400 clamp(16px, 2.2vw, 20px)/1.4 var(--font-mono); }
+.install-cmd { display: flex; align-items: center; gap: 12px; padding: 12px 12px 12px 20px; background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: var(--radius-md); }
+.install-cmd pre { flex: 1; min-width: 0; margin: 0; overflow-x: auto; font: 400 clamp(16px, 2.2vw, 20px)/1.4 var(--font-mono); }
 .install-cmd .p { color: var(--accent); user-select: none; }
 .install-cmd .cmd { user-select: all; }
 .install-cmd .cursor { width: .5em; height: 1.1em; vertical-align: -.2em; }
+.copy { flex: none; padding: 8px 14px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--ground); color: var(--ink); font: 600 14px/1 var(--font-body); cursor: pointer; transition: border-color .2s; }
+.copy:hover { border-color: var(--accent); }
+.copy:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .hero-text > :nth-child(5) { animation-delay: .32s; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
 .button { display: inline-block; padding: 12px 20px; border-radius: var(--radius-md); border: 1px solid var(--muted); color: var(--ink); font-weight: 600; text-decoration: none; transition: border-color .2s, transform .2s var(--ease), filter .2s; }
@@ -104,13 +108,20 @@ code { font-family: var(--font-mono); font-size: .92em; }
 .points li::before { content: "▸"; position: absolute; left: 0; color: var(--accent); }
 .points strong { color: var(--ink); font-weight: 600; }
 
+.cli-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: end; margin-bottom: 32px; }
+
 /* Terminal: lines appear as it scrolls into view where the browser can, all at once elsewhere. */
 .terminal { min-width: 0; background: var(--ground); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; view-timeline-name: --terminal; }
 .terminal-bar { display: flex; gap: 6px; padding: 12px 16px; border-bottom: 1px solid var(--line); background: var(--surface); }
+.terminal-bar { align-items: center; }
 .terminal-bar span { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
-.terminal pre { margin: 0; padding: 20px; overflow-x: auto; font: 400 14px/24px var(--font-mono); }
+.terminal-bar p { flex: 1; text-align: center; margin-right: 46px; font: 400 13px/1 var(--font-mono); color: var(--muted); }
+.terminal pre { margin: 0; padding: 20px 24px; overflow-x: auto; font: 400 14px/24px var(--font-mono); }
 .terminal .ln { display: inline-block; }
-.terminal .c { color: var(--muted); }
+.terminal .c, .terminal .head { color: var(--muted); }
+.terminal .ok { font-weight: 700; }
+.terminal .bad { color: var(--accent); }
+.pct::after { counter-reset: pct var(--pct); content: counter(pct) "%"; }
 .terminal .p { color: var(--accent); user-select: none; }
 .cursor { display: inline-block; width: 8px; height: 16px; margin-left: 4px; vertical-align: -3px; background: var(--accent); animation: blink 1s steps(1) infinite; }
 
@@ -126,7 +137,7 @@ table { width: 100%; border-collapse: collapse; }
 th, td { text-align: left; padding: 12px 12px 12px 0; border-bottom: 1px solid var(--line); }
 th { font: 500 12px/16px var(--font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 
-.snippet { margin: 24px 0 16px; padding: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow-x: auto; font: 400 14px/24px var(--font-mono); }
+.install-cmd.snippet { margin: 24px 0 16px; max-width: 640px; }
 
 footer { border-top: 1px solid var(--line); padding-block: 28px 48px; display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 21px; color: var(--muted); }
 footer p { max-width: 80ch; }
@@ -137,28 +148,42 @@ footer p { max-width: 80ch; }
 @keyframes blink { 50% { opacity: 0; } }
 @keyframes flow-card { 0%, 25% { border-color: var(--accent); } 28%, 100% { border-color: var(--line); } }
 @keyframes flow-bar { 0% { transform: scaleX(0); } 25% { transform: scaleX(1); opacity: 1; } 28%, 100% { transform: scaleX(1); opacity: 0; } }
+@keyframes line-in { from { opacity: 0; transform: translateY(6px); } }
 @keyframes appear { from { opacity: 0; transform: translateY(24px); } }
+@property --pct { syntax: "<integer>"; inherits: false; initial-value: 100; }
+@keyframes count { from { --pct: 0; } to { --pct: 100; } }
 @keyframes type { from { clip-path: inset(0 100% 0 0); } }
 
 @supports (animation-timeline: view()) {
   .reveal { animation: appear linear both; animation-timeline: view(); animation-range: entry 0% entry 40%; }
-  .terminal .ln { animation: type steps(24, end) both; animation-timeline: --terminal; }
-  .terminal .ln.c { animation-name: appear; animation-timing-function: linear; }
-  .terminal .ln:nth-of-type(1) { animation-range: entry 60% cover 30%; }
-  .terminal .ln:nth-of-type(2) { animation-range: cover 30% cover 33%; }
-  .terminal .ln:nth-of-type(3) { animation-range: cover 33% cover 37%; }
-  .terminal .ln:nth-of-type(4) { animation-range: cover 37% cover 40%; }
-  .terminal .ln:nth-of-type(5) { animation-range: cover 40% cover 44%; }
-  .terminal .ln:nth-of-type(6) { animation-range: cover 44% cover 47%; }
-  .terminal .ln:nth-of-type(7) { animation-range: cover 47% cover 51%; }
-  .terminal .ln:nth-of-type(8) { animation-range: cover 51% cover 54%; }
-  .terminal .ln:nth-of-type(9) { animation-range: cover 54% cover 58%; }
-  .terminal .ln:nth-of-type(10) { animation-range: cover 58% cover 61%; }
+  .terminal .ln { animation: line-in linear both; animation-timeline: --terminal; }
+  .terminal .ln.cmd { animation-name: type; animation-timing-function: steps(28, end); }
+  .terminal .pct { animation: count linear both; animation-timeline: --terminal; animation-range: inherit; }
+  .terminal .ln:nth-of-type(1) { animation-range: cover 18.0% cover 22.6%; }
+  .terminal .ln:nth-of-type(2) { animation-range: cover 20.3% cover 22.1%; }
+  .terminal .ln:nth-of-type(3) { animation-range: cover 22.6% cover 24.4%; }
+  .terminal .ln:nth-of-type(4) { animation-range: cover 24.9% cover 26.7%; }
+  .terminal .ln:nth-of-type(5) { animation-range: cover 27.2% cover 29.0%; }
+  .terminal .ln:nth-of-type(6) { animation-range: cover 29.5% cover 31.3%; }
+  .terminal .ln:nth-of-type(7) { animation-range: cover 31.8% cover 36.4%; }
+  .terminal .ln:nth-of-type(8) { animation-range: cover 34.1% cover 35.9%; }
+  .terminal .ln:nth-of-type(9) { animation-range: cover 36.4% cover 38.2%; }
+  .terminal .ln:nth-of-type(10) { animation-range: cover 38.7% cover 40.5%; }
+  .terminal .ln:nth-of-type(11) { animation-range: cover 41.0% cover 42.8%; }
+  .terminal .ln:nth-of-type(12) { animation-range: cover 43.3% cover 45.1%; }
+  .terminal .ln:nth-of-type(13) { animation-range: cover 45.6% cover 50.2%; }
+  .terminal .ln:nth-of-type(14) { animation-range: cover 47.9% cover 54.8%; }
+  .terminal .ln:nth-of-type(15) { animation-range: cover 50.2% cover 57.1%; }
+  .terminal .ln:nth-of-type(16) { animation-range: cover 52.5% cover 54.3%; }
+  .terminal .ln:nth-of-type(17) { animation-range: cover 54.8% cover 59.4%; }
+  .terminal .ln:nth-of-type(18) { animation-range: cover 57.1% cover 58.9%; }
+  .terminal .ln:nth-of-type(19) { animation-range: cover 59.4% cover 64.0%; }
+  .terminal .ln:nth-of-type(20) { animation-range: cover 61.7% cover 63.5%; }
 }
 
 @media (max-width: 900px) {
   .flow, .tiles, .systems { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .split { grid-template-columns: minmax(0, 1fr); }
+  .split, .cli-head { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 640px) {
   main { gap: 80px; }
