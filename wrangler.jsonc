@@ -2,13 +2,14 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "armcade-site",
   "compatibility_date": "2026-11-01",
-  // Static files. The Worker runs first only at "/", to give curl and wget the install script (src/worker.js).
+  // Static files. The Worker runs first only at "/", to give curl and wget the install script, and at "/media/",
+  // to serve byte ranges of the video (src/worker.js).
   "main": "src/worker.js",
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/"]
+    "run_worker_first": ["/", "/media/*"]
   },
   "routes": [{ "pattern": "armcade.dev", "custom_domain": true }],
   "workers_dev": false,

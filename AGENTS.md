@@ -30,8 +30,9 @@ and the installer (`public/install`), served by a Cloudflare Worker with static 
   that API is internal and undocumented, so any failure falls back to copying the plugin with sudo.
 - Every Armcade download is checked against its release's `SHA256SUMS`. Ask before installing anything that is not
   Armcade (Decky Loader); `-y` answers yes for runs without a terminal.
-- `src/worker.js` runs only at `/`: curl and wget get the installer over https, and over plain http only a notice to
-  use https.
+- `src/worker.js` runs only at `/` and `/media/`. At `/`, curl and wget get the installer over https, and over plain
+  http only a notice to use https. At `/media/` it serves byte ranges, which static assets do not, so videos seek.
+  Static assets cap a file at 25 MiB.
 - Test each path before merging: with Decky, Steam without Decky (yes, no, no terminal, `-y`), without Steam. Stub
   `curl`, `sudo` and Decky's installer rather than running them for real on a development machine.
 

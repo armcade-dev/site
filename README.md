@@ -14,8 +14,8 @@ A static site served by a Cloudflare Worker with static assets. No build step.
 
 | Path | What |
 |---|---|
-| `public/` | The site as served: `index.html`, `cli.html`, `style.css`, `copy.js` (copy buttons), `install` |
-| `src/worker.js` | Runs only at `/`: curl and wget get `install`, so `curl -fsS https://armcade.dev \| sh` works |
+| `public/` | The site as served: `index.html`, `cli.html`, `style.css`, `copy.js` (copy buttons), `install`, `media/` (the getting-started video and its poster) |
+| `src/worker.js` | At `/`, curl and wget get `install`, so `curl -fsS https://armcade.dev \| sh` works; at `/media/`, byte ranges |
 | `wrangler.jsonc` | The Worker: its code, assets directory and the `armcade.dev` custom domain |
 | `brand/` | Logo files and the style guide's source (`design-system/project/`); the page's colours and type come from it |
 | `.github/workflows/ci.yml` | Checks every pushed branch; deploys `main` |
