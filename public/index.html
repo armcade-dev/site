@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Pixelify+Sans:wght@500&family=Space+Grotesk:wght@700&display=swap">
 <link rel="stylesheet" href="/style.css">
+<script src="/copy.js" defer></script>
 </head>
 <body>
 
@@ -56,12 +57,15 @@
 <main>
   <section class="hero wrap">
     <div class="hero-text">
-      <p class="label">Made for ARM handhelds</p>
+      <p class="label">Made for ARM handhelds · Designed for ArmadaOS</p>
       <h1>Your retro games, in&nbsp;Steam</h1>
       <p class="lead">Pick your games. Armcade recognises each one, installs and sets up what it needs, and adds it to the Steam library of your ARM handheld, with artwork. Then you press A. You never see an emulator.</p>
       <div class="install">
         <p class="install-label">Install it on the handheld</p>
-        <pre class="install-cmd"><code><span class="p" aria-hidden="true">$</span> <span class="cmd">curl -fsS https://armcade.dev | sh</span><span class="cursor" aria-hidden="true"></span></code></pre>
+        <div class="install-cmd">
+          <pre><code><span class="p" aria-hidden="true">$</span> <span class="cmd">curl -fsS https://armcade.dev | sh</span><span class="cursor" aria-hidden="true"></span></code></pre>
+          <button class="copy" type="button" data-copy="curl -fsS https://armcade.dev | sh" hidden>Copy</button>
+        </div>
       </div>
       <div class="actions">
         <a class="button primary" href="#how">See how it works</a>
@@ -150,11 +154,14 @@
     </div>
   </section>
 
-  <section class="wrap reveal split" id="cli">
-    <div class="split-text">
-      <p class="label">armcade CLI</p>
-      <h2>The engine, also on its own</h2>
-      <p>The plugin asks the CLI for everything, and you can too. One static binary, no dependencies, for aarch64 first and x86_64 too.</p>
+  <section class="wrap reveal" id="cli">
+    <div class="cli-head">
+      <div class="split-text">
+        <p class="label">armcade CLI</p>
+        <h2>The engine, also on its own</h2>
+        <p>The plugin asks the CLI for everything, and you can too. One static binary, no dependencies, for aarch64 first and x86_64 too.</p>
+        <p class="note">Every Steam shortcut runs <code>armcade run &lt;game&gt;</code>, so games launch the same with or without the plugin.</p>
+      </div>
       <ul class="points">
         <li><strong>Recognises</strong> games by content: system, title, discs, updates and DLC.</li>
         <li><strong>Runs</strong> a game with one command, installing its emulator and core first when they are missing.</li>
@@ -163,20 +170,33 @@
         <li><strong>Updates</strong> emulators and itself, each download checked against a published sha256.</li>
         <li><strong>Answers in JSON</strong> with <code>--json</code>, for scripts and frontends.</li>
       </ul>
-      <p class="note">Every Steam shortcut runs <code>armcade run &lt;game&gt;</code>, so games launch the same with or without the plugin.</p>
     </div>
-    <div class="terminal" role="img" aria-label="A terminal session: armcade doctor, games list, run, config set and self update">
-      <div class="terminal-bar"><span></span><span></span><span></span></div>
-      <pre><code><span class="ln"><span class="p">$</span> armcade doctor</span>
-<span class="ln c"># what each system needs: emulator, files, Vulkan, space</span>
-<span class="ln"><span class="p">$</span> armcade games list ~/ROMs --long</span>
-<span class="ln c"># every game below that folder, recognised</span>
-<span class="ln"><span class="p">$</span> armcade run ~/ROMs/snes/"ActRaiser (USA).zip"</span>
-<span class="ln c"># installs RetroArch and Snes9x if missing, then plays</span>
-<span class="ln"><span class="p">$</span> armcade config set render_scale 3 --emulator dolphin</span>
-<span class="ln c"># a setting, without opening the emulator</span>
-<span class="ln"><span class="p">$</span> armcade self update</span>
-<span class="ln c"># the newest release, checked against SHA256SUMS</span><span class="cursor"></span></code></pre>
+    <div class="terminal" role="img" aria-label="A terminal session on a handheld: armcade doctor shows which systems are ready, games list recognises four games, run downloads RetroArch and its core and starts the game, config set changes a setting, self update checks for a new release">
+      <div class="terminal-bar"><span></span><span></span><span></span><p>armada@thor: ~</p></div>
+      <pre><code><span class="ln cmd"><span class="p">$</span> armcade doctor</span>
+<span class="ln head">SYSTEM  EMULATOR     STATUS</span>
+<span class="ln out">switch  eden         <span class="ok">ready</span></span>
+<span class="ln out">gc      dolphin      <span class="ok">ready</span></span>
+<span class="ln out">ps2     armsx2       <span class="ok">ready</span></span>
+<span class="ln out">psx     duckstation  <span class="bad">DuckStation needs system files: bios</span></span>
+
+<span class="ln cmd"><span class="p">$</span> armcade games list ~/ROMs --long</span>
+<span class="ln head">TITLE      SYSTEM  EXTRAS  SIZE        PATH</span>
+<span class="ln out">ActRaiser  snes            616448      /home/armada/ROMs/snes/ActRaiser (USA).zip</span>
+<span class="ln out">Celeste    switch  +1      1203765248  /home/armada/ROMs/switch/Celeste.nsp</span>
+<span class="ln out">Ikaruga    gc              812343296   /home/armada/ROMs/gc/Ikaruga.rvz</span>
+<span class="ln out">Okami      ps2             3221225472  /home/armada/ROMs/ps2/Okami.chd</span>
+
+<span class="ln cmd"><span class="p">$</span> armcade run ~/ROMs/snes/&quot;ActRaiser (USA).zip&quot;</span>
+<span class="ln out">downloading RetroArch 1.22.2: <span class="pct"></span></span>
+<span class="ln out">downloading RetroArch's core snes9x 2026-12-04: <span class="pct"></span></span>
+<span class="ln c"># the game starts: fullscreen, player 1 on Steam's pad</span>
+
+<span class="ln cmd"><span class="p">$</span> armcade config set render_scale 3 --emulator dolphin</span>
+<span class="ln out">render_scale = 3</span>
+
+<span class="ln cmd"><span class="p">$</span> armcade self update --check</span>
+<span class="ln out">armcade v0.2.0 is up to date (newest release: v0.2.0)</span><span class="cursor"></span></code></pre>
     </div>
   </section>
 
@@ -203,7 +223,7 @@
     <div class="split-text">
       <p class="label">Devices</p>
       <h2>ARM first</h2>
-      <p>Armcade starts from aarch64 handhelds running a SteamOS-like system: Steam in game mode, Decky Loader. Each emulator comes in a build that runs on ARM and on your device: memory page size, Vulkan driver, screens and controllers are read from the device, not hard-coded. Every release is played on these handhelds before it ships; x86_64 gets the same code.</p>
+      <p>Armcade is designed for <a href="https://armadaos.dev/">ArmadaOS</a> on aarch64 handhelds, and should work on any Linux with Steam in game mode and Decky Loader, x86_64 included. Each emulator comes in a build that runs on ARM and on your device: memory page size, Vulkan driver, screens and controllers are read from the device, not hard-coded. Every release is played on these handhelds before it ships.</p>
       <p>Dual-screen handhelds get the DS and 3DS bottom screen on the second panel, with touch.</p>
     </div>
     <table>
@@ -220,16 +240,17 @@
     <p class="label">Get started</p>
     <h2>One line on the handheld</h2>
     <p class="lead">In desktop mode, or over SSH, run:</p>
-    <pre class="snippet"><code>curl -fsS https://armcade.dev | sh</code></pre>
+    <div class="install-cmd snippet">
+      <pre><code><span class="p" aria-hidden="true">$</span> <span class="cmd">curl -fsS https://armcade.dev | sh</span></code></pre>
+      <button class="copy" type="button" data-copy="curl -fsS https://armcade.dev | sh" hidden>Copy</button>
+    </div>
     <p>With <a href="https://decky.xyz/">Decky Loader</a>, it installs the Armcade plugin, which brings the CLI along: open it from Steam's quick access menu. Without Decky, it installs the CLI on its own. Every download is checked against its release's checksums. <a href="/install">Read the script</a>.</p>
     <p class="note">The CLI keeps itself current with <code>armcade self update</code>. Commands, output and error codes: <a href="https://github.com/armcade-dev/armcade/blob/main/docs/cli.md">docs/cli.md</a>. What is next: <a href="https://github.com/armcade-dev/armcade/blob/main/docs/roadmap.md">the roadmap</a>.</p>
   </section>
 </main>
 
 <footer class="wrap">
-  <p>Bring your own dumps of the games, BIOS and firmware you own. Emulators come from their own projects and keep their own licenses.</p>
-  <p>Free software under the <a href="https://github.com/armcade-dev/armcade/blob/main/LICENSE">GNU GPL v3</a>. Source on <a href="https://github.com/armcade-dev">GitHub</a>.</p>
-  <p>Armcade is not affiliated with or endorsed by Valve, Nintendo, Sony, the emulator projects, RetroAchievements or SteamGridDB. Trademarks belong to their owners.</p>
+  <p>Free software under the <a href="https://github.com/armcade-dev/armcade/blob/main/LICENSE">GNU GPL v3</a> · <a href="https://github.com/armcade-dev">GitHub</a> · Not affiliated with Valve, Nintendo, Sony or the emulator projects.</p>
 </footer>
 
 </body>
