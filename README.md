@@ -1,11 +1,20 @@
 # armcade.dev
 
-The website of [Armcade](https://github.com/armcade-dev/armcade): a static landing page served by a Cloudflare
-Worker with static assets, and the install script. No build step.
+The source of [armcade.dev](https://armcade.dev), the website of [Armcade](https://github.com/armcade-dev/armcade):
+retro games in the Steam library of ARM handhelds. [Discord](https://discord.gg/xChZfWQVYz).
+
+| URL | What |
+|---|---|
+| [armcade.dev](https://armcade.dev) | What Armcade does and how it works: the Steam plugin and the CLI |
+| [armcade.dev/cli](https://armcade.dev/cli) | The CLI reference |
+| `curl -fsS https://armcade.dev \| sh` | The installer: the plugin (and Decky Loader, if you say so), or the CLI on its own |
+| [armcade.dev/install](https://armcade.dev/install) | The installer's source, to read before running it |
+
+A static site served by a Cloudflare Worker with static assets. No build step.
 
 | Path | What |
 |---|---|
-| `public/` | The site as served; `copy.js` runs the copy buttons, `install` is the install script |
+| `public/` | The site as served: `index.html`, `cli.html`, `style.css`, `copy.js` (copy buttons), `install` |
 | `src/worker.js` | Runs only at `/`: curl and wget get `install`, so `curl -fsS https://armcade.dev \| sh` works |
 | `wrangler.jsonc` | The Worker: its code, assets directory and the `armcade.dev` custom domain |
 | `brand/` | Logo files and the style guide's source (`design-system/project/`); the page's colours and type come from it |
@@ -21,6 +30,10 @@ npm run check    # what CI runs: wrangler deploy --dry-run
 
 `_headers` sets a strict Content-Security-Policy: no inline `<style>`, `style=""` or `<script>`. Styles go in
 `public/style.css`; the only script, `public/copy.js`, runs the copy buttons. The page works without it.
+
+Copy follows the [brand guide](brand/design-system/project/README.md): plain and short, about games rather than
+emulators. Fixes and ideas are welcome as issues or pull requests; CI does not run on a pull request from a fork, so a
+maintainer runs the check before merging.
 
 ## Deploy
 
