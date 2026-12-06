@@ -48,7 +48,7 @@
   <nav class="nav-links" aria-label="Sections">
     <a href="#how">How it works</a>
     <a href="#steam">In Steam</a>
-    <a href="#cli">CLI</a>
+    <a href="/cli">CLI</a>
     <a href="#start">Install</a>
     <a href="https://discord.gg/xChZfWQVYz">Discord</a>
     <a href="https://github.com/armcade-dev/armcade">GitHub</a>
@@ -166,6 +166,7 @@
         <h2>The engine, also on its own</h2>
         <p>The plugin asks the CLI for everything, and you can too. One static binary, no dependencies, for aarch64 first and x86_64 too.</p>
         <p class="note">Every Steam shortcut runs <code>armcade run &lt;game&gt;</code>, so games launch the same with or without the plugin.</p>
+        <p><a class="button" href="/cli">Command reference</a></p>
       </div>
       <ul class="points">
         <li><strong>Recognises</strong> games by content: system, title, discs, updates and DLC.</li>
@@ -250,7 +251,7 @@
       <button class="copy" type="button" data-copy="curl -fsS https://armcade.dev | sh" hidden>Copy</button>
     </div>
     <p>It installs the Armcade plugin, which brings the CLI along: open it from Steam's quick access menu. If <a href="https://decky.xyz/">Decky Loader</a> is missing, it offers to install it first, with Decky's own installer. It also puts the <code>armcade</code> command in <code>~/.local/bin</code>. Without Steam, it installs the CLI on its own. Every download is checked against its release's checksums. <a href="/install">Read the script</a>.</p>
-    <p class="note">The CLI keeps itself current with <code>armcade self update</code>. Commands, output and error codes: <a href="https://github.com/armcade-dev/armcade/blob/main/docs/cli.md">docs/cli.md</a>. What is next: <a href="https://github.com/armcade-dev/armcade/blob/main/docs/roadmap.md">the roadmap</a>.</p>
+    <p class="note">The CLI keeps itself current with <code>armcade self update</code>. Commands, output and error codes: <a href="/cli">the CLI reference</a>. What is next: <a href="https://github.com/armcade-dev/armcade/blob/main/docs/roadmap.md">the roadmap</a>.</p>
     <p>Questions, ideas, or a handheld to try it on: <a href="https://discord.gg/xChZfWQVYz">join the Discord</a>.</p>
   </section>
 </main>
