@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>armcade CLI reference</title>
+<meta name="description" content="Every armcade command: recognise games, run them, install emulators, change their settings, and the JSON output for scripts.">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="armcade CLI reference">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://armcade.dev/cli">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Pixelify+Sans:wght@500&family=Space+Grotesk:wght@700&display=swap">
+<link rel="stylesheet" href="/style.css">
+<script src="/copy.js" defer></script>
+</head>
+<body>
+
+<svg class="defs" width="0" height="0" aria-hidden="true">
+  <defs>
+    <linearGradient id="sunset" gradientUnits="userSpaceOnUse" x1="0" y1="4" x2="0" y2="62">
+      <stop offset="0" stop-color="#ffd23f"/><stop offset=".4" stop-color="#ff7a3d"/>
+      <stop offset=".72" stop-color="#ff3d7f"/><stop offset="1" stop-color="#9b3dff"/>
+    </linearGradient>
+    <mask id="horizon" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+      <rect width="64" height="64" fill="#fff"/>
+      <g fill="none" stroke="#000">
+        <path d="M-2 31.1 Q32 38.6 66 31.1" stroke-width="1.2"/><path d="M-2 37.3 Q32 44.8 66 37.3" stroke-width="1.6"/>
+        <path d="M-2 43.5 Q32 51 66 43.5" stroke-width="2.1"/><path d="M-2 49.8 Q32 57.3 66 49.8" stroke-width="2.6"/>
+        <path d="M-2 55.6 Q32 63.1 66 55.6" stroke-width="3"/>
+      </g>
+    </mask>
+    <symbol id="mark" viewBox="0 0 64 64">
+      <path d="M8 56 L32 10 L56 56" fill="none" stroke="url(#sunset)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" mask="url(#horizon)"/>
+      <polygon points="26,38 26,56 42,47" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="nav wrap">
+  <a class="lockup" href="/" aria-label="Armcade, home">
+    <svg width="40" height="40" aria-hidden="true"><use href="#mark"/></svg>
+    <span class="wordmark">armcade</span>
+  </a>
+  <nav class="nav-links" aria-label="Site">
+    <a href="/#how">How it works</a>
+    <a href="/#steam">In Steam</a>
+    <a href="/cli" aria-current="page">CLI</a>
+    <a href="/#start">Install</a>
+    <a href="https://discord.gg/xChZfWQVYz">Discord</a>
+    <a href="https://github.com/armcade-dev/armcade">GitHub</a>
+  </nav>
+</header>
+
+<main class="wrap ref">
+  <aside class="ref-toc" aria-label="On this page">
+    <p class="label">Reference</p>
+    <ol>
+      <li><a href="#start">Start</a></li>
+      <li><a href="#games">Games</a></li>
+      <li><a href="#run">Run</a></li>
+      <li><a href="#systems">Systems</a></li>
+      <li><a href="#emulators">Emulators</a></li>
+      <li><a href="#config">Settings</a></li>
+      <li><a href="#ra">RetroAchievements</a></li>
+      <li><a href="#device">Device and upkeep</a></li>
+      <li><a href="#json">JSON output</a></li>
+      <li><a href="#errors">Error codes</a></li>
+    </ol>
+  </aside>
+
+  <div class="ref-body">
+    <header class="ref-intro">
+      <p class="label">armcade CLI</p>
+      <h1>Command reference</h1>
+      <p class="lead">Every command, what it does and how to call it. A game is its file: armcade keeps no list of games, so every command takes the game's path. <code>armcade help &lt;command&gt;</code> says the same in the terminal.</p>
+    </header>
+
+    <section id="start">
+      <h2>Start</h2>
+      <p>Install it, then ask what each system needs. <code>--json</code> works on every command, for scripts and frontends.</p>
+      <div class="install-cmd snippet">
+        <pre><code><span class="p" aria-hidden="true">$</span> <span class="cmd">curl -fsS https://armcade.dev | sh</span></code></pre>
+        <button class="copy" type="button" data-copy="curl -fsS https://armcade.dev | sh" hidden>Copy</button>
+      </div>
+<pre class="ex"><code><span class="p">$</span> armcade doctor
+SYSTEM  EMULATOR     STATUS
+switch  eden         <span class="ok">ready</span>
+psx     duckstation  <span class="bad">DuckStation needs system files: bios</span>
+<span class="p">$</span> armcade games list ~/ROMs --long
+<span class="p">$</span> armcade run ~/ROMs/snes/"ActRaiser (USA).zip"</code></pre>
+    </section>
+
+    <section id="games">
+      <h2>Games</h2>
+      <article class="cmd-ref">
+        <h3><code>armcade games list &lt;dir&gt;</code> <span class="alias">ls</span></h3>
+        <p>The games in a folder and its subfolders. Without <code>--long</code> it goes by file name only, which is instant. With it, each file is read to recognise its system, its title, every file it is made of (a <code>.cue</code> and its tracks) and its updates and DLC.</p>
+        <dl class="flags">
+          <dt><code>--long</code>, <code>-l</code></dt><dd>Recognise each game by its content.</dd>
+          <dt><code>--system &lt;s&gt;</code></dt><dd>Only games of one system, such as <code>switch</code>.</dd>
+          <dt><code>--recursive=false</code></dt><dd>Only the folder itself, not its subfolders.</dd>
+          <dt><code>--all</code></dt><dd>With <code>--long</code>, also the files that are not games, and why.</dd>
+        </dl>
+<pre class="ex"><code><span class="p">$</span> armcade games list ~/ROMs --long
+TITLE      SYSTEM  EXTRAS  SIZE        PATH
+ActRaiser  snes            616448      /home/armada/ROMs/snes/ActRaiser (USA).zip
+Celeste    switch  +1      1203765248  /home/armada/ROMs/switch/Celeste.nsp</code></pre>
+      </article>
+      <article class="cmd-ref">
+        <h3><code>armcade games show &lt;path&gt;…</code></h3>
+        <p>Everything about one or more games: what <code>--long</code> says, plus the emulator (and core) it runs with and why, its settings, and what is missing before it can be played. Nothing missing means ready.</p>
+      </article>
+      <article class="cmd-ref">
+        <h3><code>armcade games use &lt;path&gt; &lt;emulator&gt;</code></h3>
+        <p>Play this game with another emulator, or with another RetroArch core. <code>run</code> installs it when missing.</p>
+        <dl class="flags">
+          <dt><code>--core &lt;c&gt;</code></dt><dd>The core RetroArch loads for this game.</dd>
+          <dt><code>--default</code></dt><dd>Forget the game's choice: it runs with its system's again.</dd>
+        </dl>
+<pre class="ex"><code><span class="p">$</span> armcade games use ~/ROMs/snes/"ActRaiser (USA).zip" retroarch --core bsnes</code></pre>
+      </article>
+      <article class="cmd-ref">
+        <h3><code>armcade games copy|move &lt;path&gt; &lt;dir&gt;</code>, <code>games remove &lt;path&gt;</code></h3>
+        <p>Copy, move or delete a game with every file it is made of, and nothing else. A copy shows up only once complete; a move across drives removes the original only after the copy checks out; a choice made with <code>games use</code> follows the game.</p>
+<pre class="ex"><code><span class="p">$</span> armcade games move ~/ROMs/gc/Ikaruga.rvz /run/media/armada/SD/ROMs/gc
+copying Ikaruga: 10%
+…
+copying Ikaruga: 100%</code></pre>
+      </article>
+    </section>
+
+    <section id="run">
+      <h2>Run</h2>
+      <article class="cmd-ref">
+        <h3><code>armcade run &lt;path&gt;</code></h3>
+        <p>Play a game. It checks the game, installs its emulator and core when they are missing, and starts it fullscreen, with player 1 on Steam's pad. This is what every Steam shortcut runs.</p>
+<pre class="ex"><code><span class="p">$</span> armcade run ~/ROMs/snes/"ActRaiser (USA).zip"
+downloading RetroArch 1.22.2: 100%
+downloading RetroArch's core snes9x 2026-12-04: 100%</code></pre>
+      </article>
+      <article class="cmd-ref">
+        <h3><code>armcade run --bios &lt;system&gt;</code></h3>
+        <p>Boot a console's own menu, where its settings live: a PS2's language is set there.</p>
+      </article>
+      <article class="cmd-ref">
+        <h3><code>armcade run --last</code></h3>
+        <p>How the last game went: started, or why it failed.</p>
+      </article>
+    </section>
+
+    <section id="systems">
+      <h2>Systems</h2>
+      <article class="cmd-ref">
+        <h3><code>armcade systems list</code></h3>
+        <p>Each system and the emulator its games run with, and for RetroArch, the core.</p>
+<pre class="ex"><code><span class="p">$</span> armcade systems list
+SYSTEM  EMULATOR   CHOICE   CORE      CORE CHOICE
+gc      dolphin    default  -         -
+snes    retroarch  default  snes9x    default</code></pre>
+      </article>
+      <article class="cmd-ref">
+        <h3><code>armcade systems use &lt;system&gt; &lt;emulator&gt;</code></h3>
+        <p>Run a system's games with another emulator or core, except games with a choice of their own.</p>
+        <dl class="flags">
+          <dt><code>--core &lt;c&gt;</code></dt><dd>The core RetroArch loads for the system.</dd>
+          <dt><code>--default</code></dt><dd>Back to the default for the device.</dd>
+        </dl>
+      </article>
+      <p class="note">Systems: <code>switch</code> <code>gc</code> <code>wii</code> <code>ps2</code> <code>ps3</code> <code>psp</code> <code>psx</code> <code>nds</code> <code>n3ds</code> <code>nes</code> <code>snes</code> <code>gb</code> <code>gbc</code> <code>gba</code> <code>n64</code> <code>virtualboy</code> <code>megadrive</code> <code>mastersystem</code> <code>gamegear</code> <code>sg-1000</code> <code>segacd</code> <code>sega32x</code> <code>dreamcast</code> <code>pcengine</code> <code>atari2600</code> <code>atari7800</code> <code>atarilynx</code> <code>ngp</code> <code>ngpc</code> <code>wonderswan</code> <code>wonderswancolor</code>.</p>
+    </section>
+
+    <section id="emulators">
+      <h2>Emulators</h2>
+      <article class="cmd-ref">
+        <h3><code>armcade emulators list</code></h3>
+        <p>Every emulator built for the device, the version installed and what it still needs. Some come in more than one build, such as <code>eden</code> and <code>eden-nightly</code>; they share their settings.</p>
+      </article>
+      <article class="cmd-ref">
+        <h3><code>armcade emulators install &lt;name&gt;</code></h3>
+        <p>Install an emulator from its own project's releases, or replace the installed one. The first install binds player 1 to Steam's pad.</p>
+        <dl class="flags">
+          <dt><code>--version &lt;v&gt;</code></dt><dd>That release instead of the latest.</dd>
+          <dt><code>--from &lt;file&gt;</code></dt><dd>A local AppImage.</dd>
+          <dt><code>--core &lt;c&gt;</code></dt><dd>RetroArch cores to install too; repeat it for several.</dd>
+        </dl>
+      </article>
+      <article class="cmd-ref">
+        <h3><code>armcade emulators update [&lt;name&gt;]</code></h3>
+        <p>Update one emulator, or all of them, from the source each came from: a nightly stays a nightly. RetroArch's cores update with it. <code>--check</code> only reports.</p>
+      </article>
+      <article class="cmd-ref">
+        <h3><code>armcade emulators show &lt;name&gt;</code>, <code>emulators remove &lt;name&gt;</code></h3>
+        <p>The installed version and the system files it needs; or uninstall it, keeping its settings and saves.</p>
+      </article>
+      <article class="cmd-ref">
+        <h3><code>armcade emulators files list|add &lt;name&gt;</code></h3>
+        <p>The BIOS, keys and firmware an emulator reads, and whether they are there. <code>add</code> copies the ones you own where it reads them.</p>
+<pre class="ex"><code><span class="p">$</span> armcade emulators files list eden
+KEY         REQUIRED  INSTALLED  ACCEPTS
+prod_keys   yes       -          prod.keys dumped from a Switch
+firmware    yes       -          Switch firmware: a folder of NCA files, or a zip of one
+<span class="p">$</span> armcade emulators files add eden prod_keys=~/prod.keys firmware=~/firmware.zip</code></pre>
+      </article>
+    </section>
+
+    <section id="config">
+      <h2>Settings</h2>
+      <article class="cmd-ref">
+        <h3><code>armcade config specs|get|set|unset --emulator &lt;e&gt;</code></h3>
+        <p>An emulator's settings, read from and written to its own config files, without opening it. <code>specs</code> lists them with the values each takes; every emulator offers its own.</p>
+        <dl class="flags">
+          <dt><code>--game &lt;path&gt;</code></dt><dd>The game's own settings, over the emulator's.</dd>
+          <dt><code>--system &lt;s&gt;</code></dt><dd>For a setting each system holds apart, such as Dolphin's GameCube and Wii languages.</dd>
+          <dt><code>--core &lt;c&gt;</code></dt><dd>A RetroArch core's own settings.</dd>
+        </dl>
+<pre class="ex"><code><span class="p">$</span> armcade config specs --emulator dolphin
+KEY            VALUE  DESCRIPTION                                                    ACCEPTS
+render_scale   -      internal resolution, as a multiple of the console's            1 2 3 … 12
+aspect_ratio   -      shape of the picture: the game's own (auto), forced 4:3 or…    auto 4:3 16:9 stretch
+language (gc)  -      language of the console's system and of games that follow it  en-US fr-FR de-DE …
+<span class="p">$</span> armcade config set render_scale 3 --emulator dolphin
+render_scale = 3</code></pre>
+      </article>
+    </section>
+
+    <section id="ra">
+      <h2>RetroAchievements</h2>
+      <article class="cmd-ref">
+        <h3><code>armcade retroachievements login --username &lt;u&gt;</code> <span class="alias">ra</span></h3>
+        <p>Sign in once: every emulator that supports achievements uses the account. The password is read from the input, never from the command line, and only the token is kept.</p>
+<pre class="ex"><code><span class="p">$</span> armcade ra login --username retrofan
+<span class="p">$</span> armcade ra status
+<span class="p">$</span> armcade ra logout</code></pre>
+      </article>
+    </section>
+
+    <section id="device">
+      <h2>Device and upkeep</h2>
+      <article class="cmd-ref">
+        <h3><code>armcade doctor</code></h3>
+        <p>What each system needs before it can play: its emulator and core, system files, a Vulkan driver, free space.</p>
+      </article>
+      <article class="cmd-ref">
+        <h3><code>armcade device show</code></h3>
+        <p>What armcade sees: architecture, memory page size, language, controllers, screens and Vulkan drivers.</p>
+      </article>
+      <article class="cmd-ref">
+        <h3><code>armcade logs [--follow]</code></h3>
+        <p>What armcade installed, changed or ran, a line when each thing starts and one when it ends.</p>
+      </article>
+      <article class="cmd-ref">
+        <h3><code>armcade self update</code></h3>
+        <p>Install the newest armcade release, checked against its <code>SHA256SUMS</code>. A game running meanwhile keeps going.</p>
+        <dl class="flags">
+          <dt><code>--check</code></dt><dd>Only say whether there is a newer release.</dd>
+          <dt><code>--version &lt;v&gt;</code></dt><dd>That release, even an older one.</dd>
+        </dl>
+      </article>
+      <article class="cmd-ref">
+        <h3><code>armcade self uninstall --yes</code>, <code>armcade version</code></h3>
+        <p>Remove armcade's data, its emulators and itself, keeping the emulators' own settings, saves and keys. <code>version</code> prints the version and architecture.</p>
+      </article>
+    </section>
+
+    <section id="json">
+      <h2>JSON output</h2>
+      <p>With <code>--json</code>, every command prints one object. Exit codes: <code>0</code> success, <code>1</code> error, <code>2</code> wrong usage.</p>
+<pre class="ex"><code>{"ok": true, "data": {…}}
+{"ok": false, "error": {"code": "game_missing",
+                        "params": {"path": "/run/media/armada/SD/ROMs/gc/F-Zero GX.rvz"},
+                        "message": "Game file not found"}}</code></pre>
+      <p>Commands that download or copy print progress lines first, one per whole percent, and the result last. Stopping one (Ctrl-C) removes what it left half done.</p>
+<pre class="ex"><code>{"type": "progress", "step": "download", "item": "eden", "progress": 0.25}
+{"ok": true, "data": {…}}</code></pre>
+      <p><code>code</code> and <code>params</code> are stable: translate those, and keep <code>message</code> as an English fallback. <code>armcade version --json</code> gives <code>api</code>, which changes when they do.</p>
+    </section>
+
+    <section id="errors">
+      <h2>Error codes</h2>
+      <div class="table-scroll">
+      <table class="errors">
+        <thead><tr><th>Code</th><th>Params</th><th>When</th></tr></thead>
+        <tbody>
+          <tr><td><code>usage</code></td><td>detail</td><td>A wrong command, flag or argument</td></tr>
+          <tr><td><code>not_found</code></td><td>kind, id</td><td>No such emulator, version, setting or file</td></tr>
+          <tr><td><code>game_missing</code></td><td>path</td><td>The game file is gone: moved, renamed, or its drive unplugged</td></tr>
+          <tr><td><code>game_unknown</code></td><td>path</td><td>Not a game of any supported system</td></tr>
+          <tr><td><code>already_exists</code></td><td>path</td><td>The destination already has a file of that name</td></tr>
+          <tr><td><code>disc_key_missing</code></td><td>path</td><td>An encrypted PS3 disc image without its key next to it</td></tr>
+          <tr><td><code>game_encrypted</code></td><td>path</td><td>A 3DS game still encrypted: it needs decrypting first</td></tr>
+          <tr><td><code>holds_games</code></td><td>path, game</td><td>A game folder with another game inside</td></tr>
+          <tr><td><code>game_unidentified</code></td><td>path</td><td>A game whose identity cannot be read: it has no settings of its own</td></tr>
+          <tr><td><code>not_a_game</code></td><td>path, kind</td><td>An update or DLC: play it through its game</td></tr>
+          <tr><td><code>emulator_missing</code></td><td>emulator</td><td>The emulator is not installed</td></tr>
+          <tr><td><code>core_missing</code></td><td>emulator, core</td><td>A RetroArch core is not installed</td></tr>
+          <tr><td><code>emulator_unmanaged</code></td><td>emulator</td><td>An emulator the system installed: its package manager handles it</td></tr>
+          <tr><td><code>emulator_unsupported</code></td><td>emulator, system or arch</td><td>No emulator runs that system on this device</td></tr>
+          <tr><td><code>arch_mismatch</code></td><td>emulator, expected, actual</td><td>A build for another processor</td></tr>
+          <tr><td><code>invalid_file</code></td><td>emulator, key and path, or file</td><td>A file that is not what it should be, or does not match its checksum</td></tr>
+          <tr><td><code>version_invalid</code></td><td>version</td><td>A version name that cannot be a file name</td></tr>
+          <tr><td><code>system_files_missing</code></td><td>emulator, keys, core</td><td>BIOS, keys or firmware needed and not there</td></tr>
+          <tr><td><code>system_file_unknown</code></td><td>emulator, key, keys</td><td>A system file the emulator does not read</td></tr>
+          <tr><td><code>firmware_outdated</code></td><td>emulator, keys_version, firmware_version</td><td>Firmware older than the keys</td></tr>
+          <tr><td><code>setting_invalid</code></td><td>key, value, kind, options</td><td>A value the setting does not take</td></tr>
+          <tr><td><code>setting_differs</code></td><td>key, values</td><td>A setting each system holds differently, read without <code>--system</code></td></tr>
+          <tr><td><code>setting_unsupported</code></td><td>key, emulator</td><td>The emulator has no such setting</td></tr>
+          <tr><td><code>setting_scope</code></td><td>key, scope</td><td>A setting not taken there, such as one only taken per game</td></tr>
+          <tr><td><code>download_failed</code></td><td>url, status</td><td>A network or HTTP error</td></tr>
+          <tr><td><code>cancelled</code></td><td>—</td><td>Stopped with Ctrl-C</td></tr>
+          <tr><td><code>vulkan_missing</code></td><td>—</td><td>No Vulkan driver</td></tr>
+          <tr><td><code>disk_low</code></td><td>path, free, needed</td><td>Not enough free space</td></tr>
+          <tr><td><code>build_unavailable</code></td><td>emulator, version, arch</td><td>The release has no build for this device</td></tr>
+          <tr><td><code>state_corrupt</code></td><td>file</td><td>One of armcade's own files cannot be read</td></tr>
+          <tr><td><code>io_failed</code></td><td>path, op</td><td>A file could not be read or written: full disk, read-only, permissions</td></tr>
+          <tr><td><code>auth_failed</code></td><td>service</td><td>RetroAchievements rejected the sign-in</td></tr>
+          <tr><td><code>exec_failed</code></td><td>emulator, errno</td><td>The emulator could not be started</td></tr>
+          <tr><td><code>internal</code></td><td>—</td><td>A bug: the details are in <code>armcade logs</code></td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="wrap">
+  <p>Free software under the <a href="https://github.com/armcade-dev/armcade/blob/main/LICENSE">GNU GPL v3</a> · <a href="https://github.com/armcade-dev">GitHub</a> · <a href="https://discord.gg/xChZfWQVYz">Discord</a> · Not affiliated with Valve, Nintendo, Sony or the emulator projects.</p>
+</footer>
+
+</body>
+</html>
