@@ -48,7 +48,7 @@
   <nav class="nav-links" aria-label="Sections">
     <a href="#how">How it works</a>
     <a href="#steam">In Steam</a>
-    <a href="/cli">CLI</a>
+    <a href="#cli">CLI</a>
     <a href="#start">Install</a>
     <a href="https://discord.gg/xChZfWQVYz">Discord</a>
     <a href="https://github.com/armcade-dev/armcade">GitHub</a>
@@ -60,7 +60,7 @@
     <div class="hero-text">
       <p class="label">Made for ARM handhelds</p>
       <h1>Your retro games, in&nbsp;Steam</h1>
-      <p class="lead">Pick your games. Armcade recognises each one, installs and sets up what it needs, and adds it to the Steam library of your ARM handheld, with artwork. Then you press A. You never see an emulator.</p>
+      <p class="lead">Pick your games. Armcade recognises each one, sets up what it needs and adds it to the Steam library of your ARM handheld, with artwork. Then you press A. You never see an emulator.</p>
       <div class="install">
         <p class="install-label">Install it on the handheld</p>
         <div class="install-cmd">
@@ -68,62 +68,40 @@
           <button class="copy" type="button" data-copy="curl -fsS https://armcade.dev | sh" hidden>Copy</button>
         </div>
       </div>
-      <div class="actions">
-        <a class="button primary" href="#how">See how it works</a>
-        <a class="button" href="https://github.com/armcade-dev/armcade">Source on GitHub</a>
-      </div>
       <a class="armada" href="https://armadaos.dev/">
         <svg viewBox="0 0 317 374" aria-hidden="true"><path d="M206.344 122.573C206.263 121.622 207.432 121.107 208.074 121.814C269.041 188.972 308.836 275.7 316.917 371.46C316.973 372.122 316.378 372.654 315.726 372.524C275.183 364.464 233.52 359.513 190.995 357.929C190.367 357.905 189.915 357.317 190.055 356.704C202.496 302.293 209.077 245.593 209.077 187.329C209.077 165.512 208.151 143.914 206.344 122.573Z"/><path d="M158.988 0.887912C159.122 -0.205554 160.667 -0.322849 160.947 0.742599C176.598 60.2523 184.945 122.8 184.945 187.33C184.945 245.635 178.129 302.319 165.271 356.607C165.164 357.06 164.759 357.378 164.294 357.376C163.242 357.371 162.189 357.368 161.136 357.368C106.343 357.368 52.8563 362.959 1.21367 373.599C0.286842 373.79 -0.367792 372.706 0.232576 371.974C84.9331 268.78 141.774 141.097 158.988 0.887912Z"/></svg>
         <span>Designed for <strong>ArmadaOS</strong></span>
       </a>
     </div>
-    <svg class="hero-mark" viewBox="0 0 64 64" role="img" aria-label="Armcade logo"><use href="#mark"/></svg>
-  </section>
-
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker-track">
-      <span>PlayStation</span><span>PlayStation 2</span><span>PSP</span><span>PlayStation 3</span><span>GameCube</span><span>Wii</span><span>Switch</span><span>Nintendo DS</span><span>Nintendo 3DS</span><span>NES</span><span>SNES</span><span>Nintendo 64</span><span>Game Boy Advance</span><span>Mega Drive</span><span>Dreamcast</span><span>PC Engine</span><span>Neo Geo Pocket</span><span>WonderSwan</span>
-      <span>PlayStation</span><span>PlayStation 2</span><span>PSP</span><span>PlayStation 3</span><span>GameCube</span><span>Wii</span><span>Switch</span><span>Nintendo DS</span><span>Nintendo 3DS</span><span>NES</span><span>SNES</span><span>Nintendo 64</span><span>Game Boy Advance</span><span>Mega Drive</span><span>Dreamcast</span><span>PC Engine</span><span>Neo Geo Pocket</span><span>WonderSwan</span>
-    </div>
-  </div>
-
-  <section class="wrap reveal" id="video">
-    <p class="label">Getting started</p>
-    <h2>Two minutes, from install to play</h2>
-    <p class="lead">Recorded on an AYN Odin 3 with ArmadaOS: install Armcade from desktop mode, back in Steam add games from a USB drive, and play.</p>
-    <video class="video" controls preload="none" playsinline width="1920" height="1080" poster="/media/getting-started.jpg">
-      <source src="/media/getting-started.mp4" type="video/mp4">
-    </video>
+    <figure class="hero-video">
+      <video controls preload="none" playsinline width="1920" height="1080" poster="/media/getting-started.jpg">
+        <source src="/media/getting-started.mp4" type="video/mp4">
+      </video>
+      <figcaption>Two minutes on an AYN Odin 3: install Armcade, add games from a USB drive, play.</figcaption>
+    </figure>
   </section>
 
   <section class="wrap reveal" id="how">
     <p class="label">How it works</p>
-    <h2>From a file to Press&nbsp;A</h2>
-    <p class="lead">One game, start to finish. Every step happens on its own.</p>
+    <h2>Three steps, then Press&nbsp;A</h2>
     <ol class="flow">
       <li>
-        <span class="flow-step">01 · Pick</span>
-        <h3>Choose games</h3>
+        <span class="flow-step">01 · Install</span>
+        <h3>One line</h3>
+        <p class="file"><code>curl -fsS https://armcade.dev | sh</code></p>
+        <p>In desktop mode. Armcade lands in Steam's quick access menu, with Decky Loader if it is missing.</p>
+      </li>
+      <li>
+        <span class="flow-step">02 · Add games</span>
+        <h3>From anywhere</h3>
         <p class="file"><code>ActRaiser (USA).zip</code></p>
-        <p>From internal storage, an SD card or a USB drive. Copy them to the device, or leave them where they are.</p>
+        <p>A folder, an SD card, a USB drive or a phone. Each game is recognised by its content, not its name, and gets its title and artwork.</p>
       </li>
       <li>
-        <span class="flow-step">02 · Recognise</span>
-        <h3>Super Nintendo</h3>
-        <p class="file"><code>ActRaiser</code></p>
-        <p>Each game is read by its content, not its name or folder, and gets a clean title. A multi-disc game becomes one.</p>
-      </li>
-      <li>
-        <span class="flow-step">03 · Set up</span>
-        <h3>RetroArch, Snes9x</h3>
-        <p class="file"><code>installed · checked</code></p>
-        <p>The right emulator for the game and the device, installed from its own project. Pad mapped, fullscreen, the language you use in Steam.</p>
-      </li>
-      <li>
-        <span class="flow-step">04 · Play</span>
+        <span class="flow-step">03 · Play</span>
         <h3>In your library</h3>
         <p class="file"><code>Press A</code></p>
-        <p>Next to the rest of your Steam games, with cover, background and logo, in a collection for its platform if you want one.</p>
+        <p>Next to your other Steam games. If one needs something first, a BIOS, keys or firmware, Armcade says what and lets you add it.</p>
       </li>
     </ol>
   </section>
@@ -132,40 +110,70 @@
     <p class="label">Armcade for Steam · Decky plugin</p>
     <h2>Everything from Steam, with the pad in your hands</h2>
     <p class="lead">A <a href="https://decky.xyz/">Decky</a> plugin in Steam's quick access menu. It looks and reads like Steam, in eight languages.</p>
-    <div class="tiles">
-      <article class="tile wide">
+    <div class="groups">
+      <article class="group">
         <h3>Add games</h3>
-        <p>Pick single games or a whole folder. Armcade lists what it found, what is new and how much space it takes, checks the drive has room, and copies with the time left on screen. New games dropped in your ROMs folders show up on their own.</p>
+        <ul class="points">
+          <li>Single games, a folder or a whole drive. Copy them with the time left on screen, or leave them where they are.</li>
+          <li>From a phone or PC: scan a code and drop games in the browser, over Wi-Fi.</li>
+          <li>Games dropped in your ROMs folders show up on their own.</li>
+          <li>Switch updates and DLC, found next to your games and added with them.</li>
+        </ul>
       </article>
-      <article class="tile">
-        <h3>Send from a phone or PC</h3>
-        <p>Start receiving, scan the code, and drop games in a web browser on the same Wi-Fi.</p>
+      <article class="group">
+        <h3>Play</h3>
+        <ul class="points">
+          <li>Cover, background and logo for each game, and a Steam collection per platform.</li>
+          <li>Settings in plain words: resolution, aspect ratio, widescreen, language, region. Per platform, and per game from its menu in Steam.</li>
+          <li>For classic consoles, the RetroArch core you prefer, per platform or per game.</li>
+          <li>RetroAchievements: sign in once, for every platform that has them.</li>
+        </ul>
       </article>
-      <article class="tile">
-        <h3>A page per game</h3>
-        <p>Play when nothing is missing. If something is, one button installs it. Change artwork, move the game to another drive, or delete it.</p>
-      </article>
-      <article class="tile">
-        <h3>Settings in plain words</h3>
-        <p>Resolution, aspect ratio, widescreen, language, region. Per emulator, and per game on top. Each screen offers what that emulator can do.</p>
-      </article>
-      <article class="tile">
-        <h3>Platforms</h3>
-        <p>For each console: its emulator and version, the system files it needs and whether they are there, and a button to add them.</p>
-      </article>
-      <article class="tile">
-        <h3>RetroArch cores</h3>
-        <p>For classic consoles, choose the core per platform or per game, each with its own settings.</p>
-      </article>
-      <article class="tile">
-        <h3>RetroAchievements</h3>
-        <p>Sign in once. Every emulator that supports achievements uses your account.</p>
-      </article>
-      <article class="tile">
-        <h3>Ready to play</h3>
-        <p>One glance says whether every platform can play, and what to fix when one cannot. Emulators update from the same screen.</p>
+      <article class="group">
+        <h3>Keep it working</h3>
+        <ul class="points">
+          <li>Each platform says whether it can play. When it cannot, it says what is missing, a BIOS, keys or firmware, and adds it.</li>
+          <li>A page per game: move it to another drive, change its artwork, or delete it.</li>
+          <li>Emulators update from the same screen, and Armcade updates itself.</li>
+        </ul>
       </article>
     </div>
+  </section>
+
+  <section class="wrap reveal">
+    <p class="label">Systems</p>
+    <h2>From the NES to the Switch</h2>
+    <div class="systems">
+      <div class="system"><h3>PlayStation</h3><p>DuckStation</p></div>
+      <div class="system"><h3>PlayStation 2</h3><p>ARMSX2</p></div>
+      <div class="system"><h3>PSP</h3><p>PPSSPP</p></div>
+      <div class="system"><h3>PlayStation 3</h3><p>RPCS3</p></div>
+      <div class="system"><h3>GameCube, Wii</h3><p>Dolphin</p></div>
+      <div class="system"><h3>Nintendo DS</h3><p>melonDS</p></div>
+      <div class="system"><h3>Nintendo 3DS</h3><p>Azahar</p></div>
+      <div class="system"><h3>Nintendo Switch</h3><p>Eden</p></div>
+      <div class="system all">
+        <h3>And the classics</h3>
+        <p>NES, SNES, Game Boy, Color and Advance, N64, Virtual Boy, Mega Drive, Master System, Game Gear, SG-1000, Mega-CD, 32X, Dreamcast, PC Engine, Atari 2600, 7800 and Lynx, Neo Geo Pocket, WonderSwan. With RetroArch and the core you pick.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap reveal split">
+    <div class="split-text">
+      <p class="label">Devices</p>
+      <h2>ARM first</h2>
+      <p>Armcade is designed for <a href="https://armadaos.dev/">ArmadaOS</a> on aarch64 handhelds, and should work on any Linux with Steam in game mode and Decky Loader, x86_64 included. Each emulator comes in a build that runs on ARM and on your device: memory page size, Vulkan driver, screens and controllers are read from the device, not hard-coded. Every release is played on these handhelds before it ships.</p>
+      <p>Dual-screen handhelds get the DS and 3DS bottom screen on the second panel, with touch.</p>
+    </div>
+    <table>
+      <thead><tr><th>Device</th><th>System</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>AYN Thor</td><td>ArmadaOS</td><td>Reference</td></tr>
+        <tr><td>AYN Odin 3</td><td>ArmadaOS</td><td>Tested</td></tr>
+        <tr><td>Retroid Pocket Duo</td><td>ArmadaOS</td><td>Tested, dual screen</td></tr>
+      </tbody>
+    </table>
   </section>
 
   <section class="wrap reveal" id="cli">
@@ -215,42 +223,6 @@
     </div>
   </section>
 
-  <section class="wrap reveal">
-    <p class="label">Systems</p>
-    <h2>From the NES to the Switch</h2>
-    <div class="systems">
-      <div class="system"><h3>PlayStation</h3><p>DuckStation</p></div>
-      <div class="system"><h3>PlayStation 2</h3><p>ARMSX2</p></div>
-      <div class="system"><h3>PSP</h3><p>PPSSPP</p></div>
-      <div class="system"><h3>PlayStation 3</h3><p>RPCS3</p></div>
-      <div class="system"><h3>GameCube, Wii</h3><p>Dolphin</p></div>
-      <div class="system"><h3>Nintendo DS</h3><p>melonDS</p></div>
-      <div class="system"><h3>Nintendo 3DS</h3><p>Azahar</p></div>
-      <div class="system"><h3>Nintendo Switch</h3><p>Eden</p></div>
-      <div class="system all">
-        <h3>And the classics</h3>
-        <p>NES, SNES, Game Boy, Color and Advance, N64, Virtual Boy, Mega Drive, Master System, Game Gear, SG-1000, Mega-CD, 32X, Dreamcast, PC Engine, Atari 2600, 7800 and Lynx, Neo Geo Pocket, WonderSwan. With RetroArch and the core you pick.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="wrap reveal split">
-    <div class="split-text">
-      <p class="label">Devices</p>
-      <h2>ARM first</h2>
-      <p>Armcade is designed for <a href="https://armadaos.dev/">ArmadaOS</a> on aarch64 handhelds, and should work on any Linux with Steam in game mode and Decky Loader, x86_64 included. Each emulator comes in a build that runs on ARM and on your device: memory page size, Vulkan driver, screens and controllers are read from the device, not hard-coded. Every release is played on these handhelds before it ships.</p>
-      <p>Dual-screen handhelds get the DS and 3DS bottom screen on the second panel, with touch.</p>
-    </div>
-    <table>
-      <thead><tr><th>Device</th><th>System</th><th>Status</th></tr></thead>
-      <tbody>
-        <tr><td>AYN Thor</td><td>ArmadaOS</td><td>Reference</td></tr>
-        <tr><td>AYN Odin 3</td><td>ArmadaOS</td><td>Tested</td></tr>
-        <tr><td>Retroid Pocket Duo</td><td>ArmadaOS</td><td>Tested, dual screen</td></tr>
-      </tbody>
-    </table>
-  </section>
-
   <section class="wrap reveal" id="start">
     <p class="label">Get started</p>
     <h2>One line on the handheld</h2>
@@ -260,7 +232,8 @@
       <button class="copy" type="button" data-copy="curl -fsS https://armcade.dev | sh" hidden>Copy</button>
     </div>
     <p>It asks Decky Loader to install the Armcade plugin, which brings the CLI along: open it from Steam's quick access menu. If <a href="https://decky.xyz/">Decky Loader</a> is missing, it offers to install it first, with Decky's own installer. It also puts the <code>armcade</code> command in <code>~/.local/bin</code>. Without Steam, it installs the CLI on its own. Every download is checked against its release's checksums. <a href="/install">Read the script</a>.</p>
-    <p class="note">The CLI keeps itself current with <code>armcade self update</code>. Commands, output and error codes: <a href="/cli">the CLI reference</a>. What is next: <a href="https://github.com/armcade-dev/armcade/blob/main/docs/roadmap.md">the roadmap</a>.</p>
+    <p><strong>Bring your own games.</strong> Armcade comes with no games, BIOS, keys or firmware: it uses the ones you own and dumped yourself.</p>
+    <p class="note">What is next: <a href="https://github.com/armcade-dev/armcade/blob/main/docs/roadmap.md">the roadmap</a>. Commands, output and error codes: <a href="/cli">the CLI reference</a>.</p>
     <p>Questions, ideas, or a handheld to try it on: <a href="https://discord.gg/xChZfWQVYz">join the Discord</a>.</p>
   </section>
 </main>
