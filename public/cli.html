@@ -89,6 +89,8 @@
 SYSTEM  EMULATOR     STATUS
 switch  eden         <span class="ok">ready</span>
 psx     duckstation  <span class="bad">DuckStation needs system files: bios</span>
+
+device: <span class="ok">ready</span>
 <span class="p">$</span> armcade games list ~/ROMs --long
 <span class="p">$</span> armcade run ~/ROMs/snes/"ActRaiser (USA).zip"</code></pre>
     </section>
@@ -96,22 +98,24 @@ psx     duckstation  <span class="bad">DuckStation needs system files: bios</spa
     <section id="games">
       <h2>Games</h2>
       <article class="cmd-ref">
-        <h3><code>armcade games list &lt;dir&gt;</code> <span class="alias">ls</span></h3>
-        <p>The games in a folder and its subfolders. Without <code>--long</code> it goes by file name only, which is instant. With it, each file is read to recognise its system, its title, every file it is made of (a <code>.cue</code> and its tracks) and its updates and DLC.</p>
+        <h3><code>armcade games list &lt;path&gt;…</code> <span class="alias">ls</span></h3>
+        <p>The games in folders and files: each path in turn, a folder with its subfolders, in the same order every run. Each game shows up as soon as it is known. Without <code>--long</code> it goes by file name only, which is instant. With it, each file is read to recognise its system, its title, whether it is a game, an update or a DLC, and every file it is made of (a <code>.cue</code> and its tracks). A path that is gone, such as an unplugged drive, is listed as missing, and the others still are.</p>
         <dl class="flags">
           <dt><code>--long</code>, <code>-l</code></dt><dd>Recognise each game by its content.</dd>
           <dt><code>--system &lt;s&gt;</code></dt><dd>Only games of one system, such as <code>switch</code>.</dd>
+          <dt><code>--kind &lt;k&gt;</code></dt><dd>Only these kinds, comma-separated: <code>game</code>, <code>update</code>, <code>dlc</code>.</dd>
           <dt><code>--recursive=false</code></dt><dd>Only the folder itself, not its subfolders.</dd>
           <dt><code>--all</code></dt><dd>With <code>--long</code>, also the files that are not games, and why.</dd>
         </dl>
 <pre class="ex"><code><span class="p">$</span> armcade games list ~/ROMs --long
-TITLE      SYSTEM  EXTRAS  SIZE        PATH
-ActRaiser  snes            616448      /home/armada/ROMs/snes/ActRaiser (USA).zip
-Celeste    switch  +1      1203765248  /home/armada/ROMs/switch/Celeste.nsp</code></pre>
+TITLE                SYSTEM  KIND    SIZE        PATH
+ActRaiser            snes    game    616448      /home/armada/ROMs/snes/ActRaiser (USA).zip
+Mario Kart 8 Deluxe  switch  game    7105150976  /home/armada/ROMs/switch/Mario Kart 8 Deluxe.nsp
+Mario Kart 8 Deluxe  switch  update  1073741824  /home/armada/ROMs/switch/Mario Kart 8 Deluxe [0100152000022800][v393216].nsp</code></pre>
       </article>
       <article class="cmd-ref">
-        <h3><code>armcade games show &lt;path&gt;…</code></h3>
-        <p>Everything about one or more games: what <code>--long</code> says, plus the emulator (and core) it runs with and why, its settings, and what is missing before it can be played. Nothing missing means ready.</p>
+        <h3><code>armcade games show &lt;path&gt;</code></h3>
+        <p>Everything about one game: what <code>--long</code> says, plus its updates and DLC, the emulator (and core) it runs with and why, its settings, and what is missing before it can be played. Nothing missing means ready. For a whole library, use <code>games list --long</code> and <code>doctor</code>.</p>
       </article>
       <article class="cmd-ref">
         <h3><code>armcade games use &lt;path&gt; &lt;emulator&gt;</code></h3>
@@ -198,6 +202,9 @@ snes    retroarch  default  snes9x    default</code></pre>
       <article class="cmd-ref">
         <h3><code>armcade emulators files list|add &lt;name&gt;</code></h3>
         <p>The BIOS, keys and firmware an emulator reads, and whether they are there. <code>add</code> copies the ones you own where it reads them.</p>
+        <dl class="flags">
+          <dt><code>--core &lt;c&gt;</code></dt><dd>With <code>list</code>, the files a RetroArch core reads.</dd>
+        </dl>
 <pre class="ex"><code><span class="p">$</span> armcade emulators files list eden
 KEY         REQUIRED  INSTALLED  ACCEPTS
 prod_keys   yes       -          prod.keys dumped from a Switch
@@ -267,14 +274,17 @@ render_scale = 3</code></pre>
 
     <section id="json">
       <h2>JSON output</h2>
-      <p>With <code>--json</code>, every command prints one object. Exit codes: <code>0</code> success, <code>1</code> error, <code>2</code> wrong usage.</p>
+      <p>With <code>--json</code>, output is JSON lines, and the last line is the result. Exit codes: <code>0</code> success, <code>1</code> error, <code>2</code> wrong usage.</p>
 <pre class="ex"><code>{"ok": true, "data": {…}}
 {"ok": false, "error": {"code": "game_missing",
                         "params": {"path": "/run/media/armada/SD/ROMs/gc/F-Zero GX.rvz"},
                         "message": "Game file not found"}}</code></pre>
-      <p>Commands that download or copy print progress lines first, one per whole percent, and the result last. Stopping one (Ctrl-C) removes what it left half done.</p>
+      <p>Commands that download or copy print progress lines before the result, one per whole percent. Stopping one (Ctrl-C) removes what it left half done.</p>
 <pre class="ex"><code>{"type": "progress", "step": "download", "item": "eden", "progress": 0.25}
 {"ok": true, "data": {…}}</code></pre>
+      <p><code>games list</code> prints each game on a line of its own as soon as it is known, a <code>scan</code> progress line now and then while it walks a big folder, and the count last. A line with <code>ok</code> is the result, one with <code>type</code> is progress, and any other is a game.</p>
+<pre class="ex"><code>{"path": "/home/armada/ROMs/snes/ActRaiser (USA).zip", "title": "ActRaiser", "systems": ["snes"], "kind": "game"}
+{"ok": true, "data": {"count": 1}}</code></pre>
       <p><code>code</code> and <code>params</code> are stable: translate those, and keep <code>message</code> as an English fallback. <code>armcade version --json</code> gives <code>api</code>, which changes when they do.</p>
     </section>
 
@@ -303,7 +313,6 @@ render_scale = 3</code></pre>
           <tr><td><code>version_invalid</code></td><td>version</td><td>A version name that cannot be a file name</td></tr>
           <tr><td><code>system_files_missing</code></td><td>emulator, keys, core</td><td>BIOS, keys or firmware needed and not there</td></tr>
           <tr><td><code>system_file_unknown</code></td><td>emulator, key, keys</td><td>A system file the emulator does not read</td></tr>
-          <tr><td><code>firmware_outdated</code></td><td>emulator, keys_version, firmware_version</td><td>Firmware older than the keys</td></tr>
           <tr><td><code>setting_invalid</code></td><td>key, value, kind, options</td><td>A value the setting does not take</td></tr>
           <tr><td><code>setting_differs</code></td><td>key, values</td><td>A setting each system holds differently, read without <code>--system</code></td></tr>
           <tr><td><code>setting_unsupported</code></td><td>key, emulator</td><td>The emulator has no such setting</td></tr>
