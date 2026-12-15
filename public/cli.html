@@ -173,7 +173,7 @@ snes    retroarch  default  snes9x    default</code></pre>
           <dt><code>--default</code></dt><dd>Back to the default for the device.</dd>
         </dl>
       </article>
-      <p class="note">Systems: <code>switch</code> <code>gc</code> <code>wii</code> <code>ps2</code> <code>ps3</code> <code>psp</code> <code>psx</code> <code>nds</code> <code>n3ds</code> <code>nes</code> <code>snes</code> <code>gb</code> <code>gbc</code> <code>gba</code> <code>n64</code> <code>virtualboy</code> <code>megadrive</code> <code>mastersystem</code> <code>gamegear</code> <code>sg-1000</code> <code>segacd</code> <code>sega32x</code> <code>dreamcast</code> <code>pcengine</code> <code>atari2600</code> <code>atari7800</code> <code>atarilynx</code> <code>ngp</code> <code>ngpc</code> <code>wonderswan</code> <code>wonderswancolor</code>.</p>
+      <p class="note">Systems: <code>switch</code> <code>gc</code> <code>wii</code> <code>ps2</code> <code>ps3</code> <code>psp</code> <code>psx</code> <code>nds</code> <code>n3ds</code> <code>xbox360</code> <code>nes</code> <code>snes</code> <code>gb</code> <code>gbc</code> <code>gba</code> <code>n64</code> <code>virtualboy</code> <code>megadrive</code> <code>mastersystem</code> <code>gamegear</code> <code>sg-1000</code> <code>segacd</code> <code>sega32x</code> <code>dreamcast</code> <code>xbox</code> <code>pcengine</code> <code>atari2600</code> <code>atari7800</code> <code>atarilynx</code> <code>ngp</code> <code>ngpc</code> <code>wonderswan</code> <code>wonderswancolor</code>.</p>
     </section>
 
     <section id="emulators">
@@ -181,6 +181,7 @@ snes    retroarch  default  snes9x    default</code></pre>
       <article class="cmd-ref">
         <h3><code>armcade emulators list</code></h3>
         <p>Every emulator built for the device, the version installed and what it still needs. Some come in more than one build, such as <code>eden</code> and <code>eden-nightly</code>; they share their settings.</p>
+        <p>Dolphin, PPSSPP, DuckStation, Eden, melonDS and Azahar installed as a Flatpak are listed too, whoever installed them, such as <code>dolphin-flatpak</code>. armcade runs games with them, each with its own settings and system files, but never installs, updates or removes them. armcade's own build, when installed, comes first.</p>
       </article>
       <article class="cmd-ref">
         <h3><code>armcade emulators install &lt;name&gt;</code></h3>
@@ -200,8 +201,12 @@ snes    retroarch  default  snes9x    default</code></pre>
         <p>The installed version and the system files it needs; or uninstall it, keeping its settings and saves.</p>
       </article>
       <article class="cmd-ref">
+        <h3><code>armcade emulators open &lt;name&gt;</code></h3>
+        <p>Start an emulator with no game, on its own menus, for what armcade has no setting for, such as a Wii Remote's buttons. It reads the same settings its games do, and is installed when missing.</p>
+      </article>
+      <article class="cmd-ref">
         <h3><code>armcade emulators files list|add &lt;name&gt;</code></h3>
-        <p>The BIOS, keys and firmware an emulator reads, and whether they are there. <code>add</code> copies the ones you own where it reads them.</p>
+        <p>The BIOS, keys and firmware an emulator reads, and whether they are there. <code>add</code> copies the ones you own where it reads them. A build's name, such as <code>eden-flatpak</code>, means that build's own folders.</p>
         <dl class="flags">
           <dt><code>--core &lt;c&gt;</code></dt><dd>With <code>list</code>, the files a RetroArch core reads.</dd>
         </dl>
@@ -217,9 +222,9 @@ firmware    yes       -          Switch firmware: a folder of NCA files, or a zi
       <h2>Settings</h2>
       <article class="cmd-ref">
         <h3><code>armcade config specs|get|set|unset --emulator &lt;e&gt;</code></h3>
-        <p>An emulator's settings, read from and written to its own config files, without opening it. <code>specs</code> lists them with the values each takes; every emulator offers its own.</p>
+        <p>An emulator's settings, read from and written to its own config files, without opening it. <code>specs</code> lists them with the values each takes; every emulator offers its own. <code>--emulator dolphin</code> means the build that runs its games; a build's name, such as <code>dolphin-flatpak</code>, that build's own settings.</p>
         <dl class="flags">
-          <dt><code>--game &lt;path&gt;</code></dt><dd>The game's own settings, over the emulator's.</dd>
+          <dt><code>--game &lt;path&gt;</code></dt><dd>The game's own settings, over the emulator's, in the build that runs it.</dd>
           <dt><code>--system &lt;s&gt;</code></dt><dd>For a setting each system holds apart, such as Dolphin's GameCube and Wii languages.</dd>
           <dt><code>--core &lt;c&gt;</code></dt><dd>A RetroArch core's own settings.</dd>
         </dl>
@@ -237,7 +242,7 @@ render_scale = 3</code></pre>
       <h2>RetroAchievements</h2>
       <article class="cmd-ref">
         <h3><code>armcade retroachievements login --username &lt;u&gt;</code> <span class="alias">ra</span></h3>
-        <p>Sign in once: every emulator that supports achievements uses the account. The password is read from the input, never from the command line, and only the token is kept.</p>
+        <p>Sign in once: every emulator that supports achievements uses the account, Flatpaks included. The password is read from the input, never from the command line, and only the token is kept.</p>
 <pre class="ex"><code><span class="p">$</span> armcade ra login --username retrofan
 <span class="p">$</span> armcade ra status
 <span class="p">$</span> armcade ra logout</code></pre>
@@ -306,10 +311,10 @@ render_scale = 3</code></pre>
           <tr><td><code>not_a_game</code></td><td>path, kind</td><td>An update or DLC: play it through its game</td></tr>
           <tr><td><code>emulator_missing</code></td><td>emulator</td><td>The emulator is not installed</td></tr>
           <tr><td><code>core_missing</code></td><td>emulator, core</td><td>A RetroArch core is not installed</td></tr>
-          <tr><td><code>emulator_unmanaged</code></td><td>emulator</td><td>An emulator the system installed: its package manager handles it</td></tr>
+          <tr><td><code>emulator_unmanaged</code></td><td>emulator, install</td><td>An emulator installed outside armcade, by the system or as a Flatpak: install, update or remove it there</td></tr>
           <tr><td><code>emulator_unsupported</code></td><td>emulator, system or arch</td><td>No emulator runs that system on this device</td></tr>
           <tr><td><code>arch_mismatch</code></td><td>emulator, expected, actual</td><td>A build for another processor</td></tr>
-          <tr><td><code>invalid_file</code></td><td>emulator, key and path, or file</td><td>A file that is not what it should be, or does not match its checksum</td></tr>
+          <tr><td><code>invalid_file</code></td><td>emulator and core, key and path, or file</td><td>A file that is not what it should be, or does not match its checksum</td></tr>
           <tr><td><code>version_invalid</code></td><td>version</td><td>A version name that cannot be a file name</td></tr>
           <tr><td><code>system_files_missing</code></td><td>emulator, keys, core</td><td>BIOS, keys or firmware needed and not there</td></tr>
           <tr><td><code>system_file_unknown</code></td><td>emulator, key, keys</td><td>A system file the emulator does not read</td></tr>
@@ -321,7 +326,7 @@ render_scale = 3</code></pre>
           <tr><td><code>cancelled</code></td><td>—</td><td>Stopped with Ctrl-C</td></tr>
           <tr><td><code>vulkan_missing</code></td><td>—</td><td>No Vulkan driver</td></tr>
           <tr><td><code>disk_low</code></td><td>path, free, needed</td><td>Not enough free space</td></tr>
-          <tr><td><code>build_unavailable</code></td><td>emulator, version, arch</td><td>The release has no build for this device</td></tr>
+          <tr><td><code>build_unavailable</code></td><td>emulator, version, arch, core</td><td>The release of an emulator or a RetroArch core has no build for this device</td></tr>
           <tr><td><code>state_corrupt</code></td><td>file</td><td>One of armcade's own files cannot be read</td></tr>
           <tr><td><code>io_failed</code></td><td>path, op</td><td>A file could not be read or written: full disk, read-only, permissions</td></tr>
           <tr><td><code>auth_failed</code></td><td>service</td><td>RetroAchievements rejected the sign-in</td></tr>
