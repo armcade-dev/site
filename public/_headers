@@ -6,3 +6,7 @@
 
 /install
   Content-Type: text/plain; charset=utf-8
+
+/install-armcade.desktop
+  Content-Type: application/x-desktop
+  Content-Disposition: attachment; filename="install-armcade.desktop"

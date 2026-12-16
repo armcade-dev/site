@@ -1,0 +1,9 @@
+#!/usr/bin/env xdg-open
+[Desktop Entry]
+Type=Application
+Name=Install Armcade
+Comment=Runs the Armcade installer from https://armcade.dev in a terminal
+Exec=sh -c "{ curl -fsS --proto =https --tlsv1.2 https://armcade.dev/install || { echo; echo exit 1; }; } | sh && { echo; echo 'Closing in 5 seconds'; timeout --foreground 5 head -n 1 >/dev/null; exit 0; }; echo; echo 'Something went wrong: read the message above, then close this window'; read -r _"
+Icon=steamdeck-gaming-return
+Terminal=true
+StartupNotify=false

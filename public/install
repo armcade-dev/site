@@ -22,17 +22,43 @@ decky_installer=https://github.com/SteamDeckHomebrew/decky-installer/releases/la
 # Colours only on a terminal, and never with NO_COLOR (https://no-color.org).
 if [ -t 1 ] && [ -z "${NO_COLOR:-}" ]; then
   esc=$(printf '\033')
-  bold="$esc[1m" dim="$esc[2m" accent="$esc[38;5;204m" reset="$esc[0m"
+  bold="$esc[1m" dim="$esc[2m" accent="$esc[38;5;204m" ok="$esc[32m" reset="$esc[0m"
 else
-  bold='' dim='' accent='' reset=''
+  bold='' dim='' accent='' ok='' reset=''
 fi
 
 say() { printf '%s\n' "$*"; }
 step() { printf '\n%s==>%s %s%s%s\n' "$accent" "$reset" "$bold" "$*" "$reset"; }
-done_() { printf '  %s✓%s %s\n' "$accent" "$reset" "$*"; }
+done_() { printf '  %s✓%s %s\n' "$ok" "$reset" "$*"; }
 note() { printf '  %s%s%s\n' "$dim" "$*" "$reset"; }
 fail() { printf '\n%sarmcade install:%s %s\n' "$accent" "$reset" "$*" >&2; exit 1; }
 has() { command -v "$1" >/dev/null 2>&1; }
+
+# logo: the mark beside the wordmark, on a colour terminal; elsewhere one line says the same. Drawn by
+# `python3 brand/terminal-mark.py 13`.
+logo() {
+  if [ -z "$reset" ]; then
+    say "armcade installer · $arch"
+    return
+  fi
+  cat <<EOF
+
+            ${esc}[38;2;255;195;63m▗${esc}[38;2;255;198;63m▟${esc}[38;2;255;200;63m█${esc}[38;2;255;200;63m█${esc}[38;2;255;198;63m▙${esc}[38;2;255;195;63m▖${esc}[0m
+           ${esc}[38;2;255;179;62m▗${esc}[38;2;255;183;62m█${esc}[38;2;255;183;62m█${esc}[38;2;255;183;62m█${esc}[38;2;255;183;62m█${esc}[38;2;255;183;62m█${esc}[38;2;255;183;62m█${esc}[38;2;255;179;62m▖${esc}[0m
+          ${esc}[38;2;255;164;62m▟${esc}[38;2;255;167;62m█${esc}[38;2;255;167;62m█${esc}[38;2;255;167;62m█${esc}[38;2;255;167;62m█${esc}[38;2;255;167;62m█${esc}[38;2;255;167;62m█${esc}[38;2;255;167;62m█${esc}[38;2;255;167;62m█${esc}[38;2;255;164;62m▙${esc}[0m
+         ${esc}[38;2;255;148;62m▟${esc}[38;2;255;150;62m█${esc}[38;2;255;150;62m█${esc}[38;2;255;150;62m█${esc}[38;2;255;150;62m█${esc}[38;2;255;150;62m█${esc}[38;2;255;150;62m█${esc}[38;2;255;150;62m█${esc}[38;2;255;150;62m█${esc}[38;2;255;150;62m█${esc}[38;2;255;150;62m█${esc}[38;2;255;148;62m▙${esc}[0m
+        ${esc}[38;2;255;132;61m▟${esc}[38;2;255;133;61m█${esc}[38;2;255;133;61m█${esc}[38;2;255;133;61m█${esc}[38;2;255;133;61m█${esc}[38;2;255;133;61m█${esc}[38;2;255;138;61m▘${esc}[38;2;255;138;61m▝${esc}[38;2;255;133;61m█${esc}[38;2;255;133;61m█${esc}[38;2;255;133;61m█${esc}[38;2;255;133;61m█${esc}[38;2;255;133;61m█${esc}[38;2;255;132;61m▙${esc}[0m
+      ${esc}[38;2;255;113;71m▗${esc}[38;2;255;117;67m█${esc}[38;2;255;117;66m█${esc}[38;2;255;117;66m█${esc}[38;2;255;117;66m█${esc}[38;2;255;117;66m█${esc}[38;2;255;118;66m█${esc}[38;2;255;121;62m▘  ${esc}[38;2;255;121;62m▝${esc}[38;2;255;118;66m█${esc}[38;2;255;117;66m█${esc}[38;2;255;117;66m█${esc}[38;2;255;117;66m█${esc}[38;2;255;117;66m█${esc}[38;2;255;117;67m█${esc}[38;2;255;113;71m▖${esc}[0m        ${bold}armcade${reset}
+      ${esc}[38;2;255;107;78m▝${esc}[38;2;255;107;78m▀${esc}[38;2;255;107;78m▀${esc}[38;2;255;107;78m▀${esc}[38;2;255;107;78m▀${esc}[38;2;255;107;78m▀${esc}[38;2;255;107;77m▘    ${esc}[38;2;255;107;77m▝${esc}[38;2;255;107;78m▀${esc}[38;2;255;107;78m▀${esc}[38;2;255;107;78m▀${esc}[38;2;255;107;78m▀${esc}[38;2;255;107;78m▀${esc}[38;2;255;107;78m▘${esc}[0m        ${dim}installer · $arch${reset}
+     ${esc}[38;2;255;90;96m█${esc}[38;2;255;89;96m█${esc}[38;2;255;89;96m█${esc}[38;2;255;88;98m█${esc}[38;2;255;88;98m█${esc}[38;2;255;88;98m▌${esc}[38;2;241;238;251m▄${esc}[38;2;241;238;251m▄${esc}[38;2;241;238;251m▄     ${esc}[38;2;255;88;98m▐${esc}[38;2;255;88;98m█${esc}[38;2;255;88;98m█${esc}[38;2;255;89;96m█${esc}[38;2;255;89;96m█${esc}[38;2;255;90;96m█${esc}[0m
+   ${esc}[38;2;255;71;117m▗${esc}[38;2;255;71;117m▄${esc}[38;2;255;71;117m▄${esc}[38;2;255;71;117m▄${esc}[38;2;255;71;117m▄${esc}[38;2;255;71;117m▄  ${esc}[38;2;241;238;251m█${esc}[38;2;241;238;251m█${esc}[38;2;241;238;251m█${esc}[38;2;241;238;251m█${esc}[38;2;241;238;251m█${esc}[38;2;241;238;251m▄${esc}[38;2;241;238;251m▄   ${esc}[38;2;255;71;117m▄${esc}[38;2;255;71;117m▄${esc}[38;2;255;71;117m▄${esc}[38;2;255;71;117m▄${esc}[38;2;255;71;117m▄${esc}[38;2;255;71;117m▖${esc}[0m
+  ${esc}[38;2;245;61;140m▄${esc}[38;2;244;61;140m▄${esc}[38;2;243;61;142m▄${esc}[38;2;249;63;133m▞${esc}[38;2;255;65;123m▀${esc}[38;2;255;65;123m▀${esc}[38;2;255;64;124m▀  ${esc}[38;2;241;238;251m█${esc}[38;2;241;238;251m█${esc}[38;2;241;238;251m█${esc}[38;2;241;238;251m█${esc}[38;2;241;238;251m█${esc}[38;2;241;238;251m█${esc}[38;2;241;238;251m█${esc}[38;2;241;238;251m█${esc}[38;2;241;238;251m█${esc}[38;2;241;238;251m▖${esc}[38;2;255;64;124m▀${esc}[38;2;255;65;123m▀${esc}[38;2;255;65;123m▀${esc}[38;2;249;63;133m▚${esc}[38;2;243;61;142m▄${esc}[38;2;244;61;140m▄${esc}[38;2;245;61;140m▄${esc}[0m
+  ${esc}[38;2;233;61;155m▀${esc}[38;2;232;61;156m▀${esc}[38;2;232;61;156m▀${esc}[38;2;232;61;156m▀${esc}[38;2;232;61;156m▀    ${esc}[38;2;241;238;251m█${esc}[38;2;241;238;251m█${esc}[38;2;241;238;251m█${esc}[38;2;241;238;251m█${esc}[38;2;241;238;251m█${esc}[38;2;241;238;251m█${esc}[38;2;241;238;251m▛${esc}[38;2;241;238;251m▀${esc}[38;2;241;238;251m▘   ${esc}[38;2;232;61;156m▀${esc}[38;2;232;61;156m▀${esc}[38;2;232;61;156m▀${esc}[38;2;232;61;156m▀${esc}[38;2;233;61;155m▀${esc}[0m
+ ${esc}[38;2;205;61;191m▀${esc}[38;2;205;61;191m▀${esc}[38;2;200;61;197m█${esc}[38;2;198;61;200m█${esc}[38;2;197;61;201m█     ${esc}[38;2;241;238;251m█${esc}[38;2;241;238;251m█${esc}[38;2;241;238;251m▛${esc}[38;2;241;238;251m▀${esc}[38;2;241;238;251m▘        ${esc}[38;2;197;61;201m█${esc}[38;2;198;61;200m█${esc}[38;2;200;61;197m█${esc}[38;2;205;61;191m▀${esc}[38;2;205;61;191m▀${esc}[0m
+ ${esc}[38;2;166;61;241m▗${esc}[38;2;165;61;242m▄${esc}[38;2;165;61;242m▄                      ${esc}[38;2;165;61;242m▄${esc}[38;2;165;61;242m▄${esc}[38;2;166;61;241m▖${esc}[0m
+
+EOF
+}
 
 # tilde <path>: the path with $HOME written as ~, as people read it.
 tilde() {
@@ -54,6 +80,13 @@ ask() {
     '' | [Yy] | [Yy][Ee][Ss]) return 0 ;;
     *) return 1 ;;
   esac
+}
+
+# sudo_works: sudo can run here, without a password or with the user's. A user with no password (SteamOS's deck,
+# out of the box) can never pass sudo's prompt, so the caller says what to do instead of letting it ask three times.
+sudo_works() {
+  sudo -n true 2>/dev/null && return 0
+  [ "$(passwd -S "$(id -un)" 2>/dev/null | awk '{ print $2 }')" != NP ]
 }
 
 fetch() { curl -fsSL --proto '=https' --tlsv1.2 -o "$2" "$1" || fail "could not download $1"; }
@@ -106,6 +139,8 @@ install_plugin() {
     done_ "plugin $version in $(tilde "$plugin_dir"), installed by Decky Loader"
     restart_steam=1
   else
+    sudo_works || fail "Decky Loader did not take the plugin, and copying it in needs sudo: set a password with \
+passwd, then run this again"
     note "Decky Loader did not take the request: copying it in with sudo, which may ask for your password"
     sudo sh -c '
       set -e
@@ -114,7 +149,7 @@ install_plugin() {
       cp -R "$1" "$2"
       rm -rf "$2.old"
       systemctl restart plugin_loader
-    ' sh "$tmp/plugin/armcade" "$plugin_dir"
+    ' sh "$tmp/plugin/armcade" "$plugin_dir" || fail "could not copy the plugin into $(tilde "$plugin_dir") with sudo"
     done_ "plugin $version in $(tilde "$plugin_dir"), Decky restarted"
   fi
   done_ "it brings the armcade CLI, in $(tilde "$cli_bin")"
@@ -256,7 +291,7 @@ main() {
   tmp=$(mktemp -d)
   trap 'rm -rf "$tmp"' EXIT
 
-  printf '%sarmcade%s %sinstaller · %s%s\n' "$bold" "$reset" "$dim" "$arch" "$reset"
+  logo
 
   restart_steam=0
   if [ -d "$plugins" ]; then
@@ -275,6 +310,14 @@ main() {
     link_cli
     printf '\n%sDone.%s For the plugin in Steam, install Decky Loader (https://decky.xyz) and run this again.\n' \
       "$bold" "$reset"
+  elif ! sudo_works; then
+    note "Decky Loader is missing, and installing it from here needs sudo, which needs a password you have not set"
+    note "the CLI is installed on its own"
+    install_cli
+    link_cli
+    printf '\n%sDone.%s For the plugin in Steam, install Decky Loader with its own installer (https://decky.xyz),\n' \
+      "$bold" "$reset"
+    say "which handles a user without a password, then run this again."
   elif ask "Armcade's Steam plugin runs in Decky Loader, which is not installed. Install Decky Loader?"; then
     install_decky
     install_plugin

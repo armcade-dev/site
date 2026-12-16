@@ -8,16 +8,17 @@ retro games in the Steam library of ARM handhelds. [Discord](https://discord.gg/
 | [armcade.dev](https://armcade.dev) | What Armcade does and how it works: the Steam plugin and the CLI |
 | [armcade.dev/cli](https://armcade.dev/cli) | The CLI reference |
 | `curl -fsS https://armcade.dev \| sh` | The installer: the plugin (and Decky Loader, if you say so), or the CLI on its own |
+| [armcade.dev/install-armcade.desktop](https://armcade.dev/install-armcade.desktop) | The same installer for desktop mode: opened from the file manager, it runs the `curl` line in a terminal |
 | [armcade.dev/install](https://armcade.dev/install) | The installer's source, to read before running it |
 
 A static site served by a Cloudflare Worker with static assets. No build step.
 
 | Path | What |
 |---|---|
-| `public/` | The site as served: `index.html`, `cli.html`, `style.css`, `copy.js` (copy buttons), `install`, `media/` (the getting-started video and its poster) |
+| `public/` | The site as served: `index.html`, `cli.html`, `style.css`, `copy.js` (copy buttons), `install`, `install-armcade.desktop`, `media/` (the getting-started video and its poster) |
 | `src/worker.js` | At `/`, curl and wget get `install`, so `curl -fsS https://armcade.dev \| sh` works; at `/media/`, byte ranges |
 | `wrangler.jsonc` | The Worker: its code, assets directory and the `armcade.dev` custom domain |
-| `brand/` | Logo files and the style guide's source (`design-system/project/`); the page's colours and type come from it |
+| `brand/` | Logo files and the style guide's source (`design-system/project/`), and `terminal-mark.py`, which draws the installer's mark; the page's colours and type come from it |
 | `.github/workflows/ci.yml` | Checks every pushed branch; deploys `main` |
 
 ## Development
