@@ -62,7 +62,9 @@
       <h1>Your retro games, in&nbsp;Steam</h1>
       <p class="lead">Pick your games. Armcade recognises each one, sets up what it needs and adds it to the Steam library of your ARM handheld, with artwork. Then you press A. You never see an emulator.</p>
       <div class="install">
-        <p class="install-label">Install it on the handheld</p>
+        <p class="install-label">Install it on the handheld, in desktop mode</p>
+        <a class="button primary" href="/install-armcade.desktop" download>Download the installer</a>
+        <p class="install-label">Open it from Downloads in the file manager and choose Execute. Or, in a terminal:</p>
         <div class="install-cmd">
           <pre><code><span class="p" aria-hidden="true">$</span> <span class="cmd">curl -fsS https://armcade.dev | sh</span><span class="cursor" aria-hidden="true"></span></code></pre>
           <button class="copy" type="button" data-copy="curl -fsS https://armcade.dev | sh" hidden>Copy</button>
@@ -87,9 +89,9 @@
     <ol class="flow">
       <li>
         <span class="flow-step">01 · Install</span>
-        <h3>One line</h3>
-        <p class="file"><code>curl -fsS https://armcade.dev | sh</code></p>
-        <p>In desktop mode. Armcade lands in Steam's quick access menu, with Decky Loader if it is missing.</p>
+        <h3>One file</h3>
+        <p class="file"><code>install-armcade.desktop</code></p>
+        <p>Open it in desktop mode, or run <code>curl -fsS https://armcade.dev | sh</code>. Armcade lands in Steam's quick access menu, with Decky Loader if it is missing.</p>
       </li>
       <li>
         <span class="flow-step">02 · Add games</span>
@@ -226,8 +228,10 @@
 
   <section class="wrap reveal" id="start">
     <p class="label">Get started</p>
-    <h2>One line on the handheld</h2>
-    <p class="lead">In desktop mode, or over SSH, run:</p>
+    <h2>Install it on the handheld</h2>
+    <p class="lead">In desktop mode, download the installer, then open it from Downloads in the file manager and choose Execute. It opens a terminal and runs the script below.</p>
+    <p><a class="button primary" href="/install-armcade.desktop" download>Download the installer</a></p>
+    <p>Or, in a terminal or over SSH, run:</p>
     <div class="install-cmd snippet">
       <pre><code><span class="p" aria-hidden="true">$</span> <span class="cmd">curl -fsS https://armcade.dev | sh</span></code></pre>
       <button class="copy" type="button" data-copy="curl -fsS https://armcade.dev | sh" hidden>Copy</button>

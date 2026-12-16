@@ -74,6 +74,8 @@ code { font-family: var(--font-mono); font-size: .92em; }
 .armada:hover { color: var(--ink); }
 .button { display: inline-block; padding: 12px 20px; border-radius: var(--radius-md); border: 1px solid var(--muted); color: var(--ink); font-weight: 600; text-decoration: none; transition: border-color .2s, transform .2s var(--ease), filter .2s; }
 .button:hover { border-color: var(--ink); transform: translateY(-2px); }
+.button.primary { border-color: var(--accent); }
+.install .button { align-self: flex-start; }
 
 /* How it works: one step lights up after the other. */
 .flow { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
