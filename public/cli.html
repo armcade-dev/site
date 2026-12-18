@@ -247,6 +247,38 @@ render_scale = 3</code></pre>
 <span class="p">$</span> armcade ra status
 <span class="p">$</span> armcade ra logout</code></pre>
       </article>
+      <article class="cmd-ref">
+        <h3><code>armcade ra hash &lt;path&gt;…</code></h3>
+        <p>Lists games as <code>games list --long</code> does, games only, each with the hash RetroAchievements knows its dump by and its console there, without the network. A game whose system has no achievements or whose format cannot be hashed (<code>.rvz</code>) shows up with <code>ra_unsupported</code> as its problem, one that fails to hash with <code>ra_unhashable</code>, and the scan goes on. Hashing can read a whole disc, so each hash is kept until the game's file changes.</p>
+        <dl class="flags">
+          <dt><code>--recursive=false</code></dt><dd>Only the folder itself, not its subfolders.</dd>
+        </dl>
+      </article>
+      <article class="cmd-ref">
+        <h3><code>armcade ra list &lt;path&gt;…</code></h3>
+        <p>A library's view: what <code>ra hash</code> gives, plus the RetroAchievements game each hash belongs to and, signed in, your progress on it. It only reads, so you are never shown as playing, and makes one request of each kind per console. A game found by no hash has <code>ra_dump_unknown</code>. A console's games are kept for 7 days and your progress for 5 minutes; they stand in offline, with <code>download_failed</code> or <code>auth_failed</code> (the token was refused) as the problem. After a failure, no request that fails the same way is made again.</p>
+        <dl class="flags">
+          <dt><code>--recursive=false</code></dt><dd>Only the folder itself, not its subfolders.</dd>
+        </dl>
+<pre class="ex"><code><span class="p">$</span> armcade --json ra list ~/ROMs/snes
+{"path": "/home/armada/ROMs/snes/Super Mario World (USA).sfc", "system": "snes", "console": 3,
+ "hash": "cdd3c8c37322978ca8669b34bc89c804",
+ "game": {"id": 228, "title": "Super Mario World", "icon": "https://…", "achievements": 89, "points": 713},
+ "progress": {"unlocked": 20, "unlocked_hardcore": 18}, "problems": []}
+{"ok": true, "data": {"count": 1}}</code></pre>
+      </article>
+      <article class="cmd-ref">
+        <h3><code>armcade ra show &lt;path&gt;</code></h3>
+        <p>One game, as a game page shows it: the game found by the hash of its dump, as emulators compute it, and, signed in, your progress, how far the game is from beaten (<code>story</code>) and each achievement. It only reads, so you are never shown as playing. A game's achievements are kept for 7 days and stand in offline; your unlocks are always fetched, and play updates what <code>ra list</code> shows. Only a missing or unrecognised path fails; anything else is a problem of the game.</p>
+<pre class="ex"><code><span class="p">$</span> armcade --json ra show ~/ROMs/snes/"Super Mario World (USA).sfc"
+{"ok": true, "data": {"path": "/home/armada/ROMs/snes/Super Mario World (USA).sfc", "system": "snes", "console": 3,
+ "hash": "cdd3c8c37322978ca8669b34bc89c804",
+ "game": {"id": 228, "title": "Super Mario World", "achievements": 89, …},
+ "progress": {"unlocked": 20, "unlocked_hardcore": 18, "missable_locked": 2, "missable_locked_hardcore": 3},
+ "story": {"total": 2, "unlocked": 1, "beaten": false, "next": 345, …},
+ "achievements": [{"id": 341, "title": "…", "points": 5, "type": "progression", "unlocked": true, …}],
+ "problems": []}}</code></pre>
+      </article>
     </section>
 
     <section id="device">
@@ -287,7 +319,7 @@ render_scale = 3</code></pre>
       <p>Commands that download or copy print progress lines before the result, one per whole percent. Stopping one (Ctrl-C) removes what it left half done.</p>
 <pre class="ex"><code>{"type": "progress", "step": "download", "item": "eden", "progress": 0.25}
 {"ok": true, "data": {…}}</code></pre>
-      <p><code>games list</code> prints each game on a line of its own as soon as it is known, a <code>scan</code> progress line now and then while it walks a big folder, and the count last. A line with <code>ok</code> is the result, one with <code>type</code> is progress, and any other is a game.</p>
+      <p><code>games list</code>, <code>ra hash</code> and <code>ra list</code> print each game on a line of its own as soon as it is known, a <code>scan</code> progress line now and then while it walks a big folder, and the count last. A line with <code>ok</code> is the result, one with <code>type</code> is progress, and any other is a game.</p>
 <pre class="ex"><code>{"path": "/home/armada/ROMs/snes/ActRaiser (USA).zip", "title": "ActRaiser", "systems": ["snes"], "kind": "game"}
 {"ok": true, "data": {"count": 1}}</code></pre>
       <p><code>code</code> and <code>params</code> are stable: translate those, and keep <code>message</code> as an English fallback. <code>armcade version --json</code> gives <code>api</code>, which changes when they do.</p>
@@ -322,14 +354,17 @@ render_scale = 3</code></pre>
           <tr><td><code>setting_differs</code></td><td>key, values</td><td>A setting each system holds differently, read without <code>--system</code></td></tr>
           <tr><td><code>setting_unsupported</code></td><td>key, emulator</td><td>The emulator has no such setting</td></tr>
           <tr><td><code>setting_scope</code></td><td>key, scope</td><td>A setting not taken there, such as one only taken per game</td></tr>
-          <tr><td><code>download_failed</code></td><td>url, status</td><td>A network or HTTP error</td></tr>
+          <tr><td><code>download_failed</code></td><td>url, status</td><td>A network or HTTP error, or RetroAchievements not answering (a problem of <code>ra list</code> and <code>ra show</code>)</td></tr>
           <tr><td><code>cancelled</code></td><td>—</td><td>Stopped with Ctrl-C</td></tr>
           <tr><td><code>vulkan_missing</code></td><td>—</td><td>No Vulkan driver</td></tr>
           <tr><td><code>disk_low</code></td><td>path, free, needed</td><td>Not enough free space</td></tr>
           <tr><td><code>build_unavailable</code></td><td>emulator, version, arch, core</td><td>The release of an emulator or a RetroArch core has no build for this device</td></tr>
           <tr><td><code>state_corrupt</code></td><td>file</td><td>One of armcade's own files cannot be read</td></tr>
           <tr><td><code>io_failed</code></td><td>path, op</td><td>A file could not be read or written: full disk, read-only, permissions</td></tr>
-          <tr><td><code>auth_failed</code></td><td>service</td><td>RetroAchievements rejected the sign-in</td></tr>
+          <tr><td><code>auth_failed</code></td><td>service</td><td>RetroAchievements rejected the sign-in or the token: sign in again (a problem of <code>ra list</code> and <code>ra show</code>)</td></tr>
+          <tr><td><code>ra_unsupported</code></td><td>system, format</td><td>RetroAchievements cannot identify the game: its system has no achievements, or the file's format cannot be hashed, such as <code>.rvz</code> (a problem of <code>ra hash</code>, <code>ra list</code> and <code>ra show</code>)</td></tr>
+          <tr><td><code>ra_unhashable</code></td><td>path</td><td>The game could not be hashed: a disc whose executable cannot be found, a corrupt image (a problem of <code>ra hash</code>, <code>ra list</code> and <code>ra show</code>)</td></tr>
+          <tr><td><code>ra_dump_unknown</code></td><td>hash</td><td>RetroAchievements knows no game with achievements by this dump: the game has none, or another dump of it has them (a problem of <code>ra list</code> and <code>ra show</code>)</td></tr>
           <tr><td><code>exec_failed</code></td><td>emulator, errno</td><td>The emulator could not be started</td></tr>
           <tr><td><code>internal</code></td><td>—</td><td>A bug: the details are in <code>armcade logs</code></td></tr>
         </tbody>
