@@ -4,13 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Armcade: your retro games, in Steam</title>
-<meta name="description" content="Armcade puts your retro games in the Steam library of SteamOS-like ARM handhelds. Pick your games: it recognises each one, sets up what it needs and adds it to Steam with artwork. You never see an emulator.">
+<meta name="description" content="Armcade puts your retro games in the Steam library of ARM handhelds: AYN Thor, AYN Odin 3, Retroid Pocket 6, Retroid Pocket Nova and Retroid Pocket Duo, on ArmadaOS. Pick your games: it recognises each one, sets up what it needs and adds it to Steam with artwork. You never see an emulator.">
 <meta name="color-scheme" content="dark light">
 <meta property="og:title" content="Armcade: your retro games, in Steam">
 <meta property="og:description" content="Pick your games. Armcade does the rest. You never see an emulator.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://armcade.dev/">
-<meta property="og:image" content="https://armcade.dev/media/getting-started.jpg">
+<meta property="og:image" content="https://armcade.dev/media/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mario Kart 8 Deluxe's title screen, on a handheld.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,6 +24,8 @@
 <script src="/media.js" defer></script>
 </head>
 <body>
+
+<a class="skip" href="#main">Skip to the content</a>
 
 <svg class="defs" width="0" height="0" aria-hidden="true">
   <defs>
@@ -52,6 +57,7 @@
     <nav class="nav-links" aria-label="Sections">
       <a href="#features">Features</a>
       <a href="#systems">Systems</a>
+      <a href="#faq">Questions</a>
       <a href="/cli">CLI</a>
       <a href="https://discord.gg/xChZfWQVYz">Discord</a>
       <a href="https://github.com/armcade-dev/armcade">GitHub</a>
@@ -60,107 +66,189 @@
   </div>
 </header>
 
-<main class="home">
-  <section class="hero wrap">
-    <p class="label">For ARM handhelds</p>
-    <h1>Your retro games, in&nbsp;Steam.</h1>
-    <p class="lead">Pick your games. Armcade does the rest. You never see an emulator.</p>
-    <div class="actions">
-      <a class="button primary" href="/install-armcade.desktop" download><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>Download the installer</a>
-      <a class="more" href="#film">Watch it in two minutes</a>
-    </div>
-    <p class="note">Free and open source. Open the installer on the handheld, in desktop mode, <a href="#install">or use a terminal</a>.</p>
-    <figure class="hero-figure">
-      <div class="screen">
-        <video class="clip" muted loop playsinline controls preload="none" width="1280" height="720" poster="/media/play.jpg" aria-label="On the Steam home, Mario Kart 8 Deluxe sits next to other Steam games. Its page opens, Play is pressed and the game starts, full screen.">
-          <source src="/media/play.mp4" type="video/mp4">
-        </video>
+<main class="home" id="main">
+  <section class="hero">
+    <div class="wrap hero-text">
+      <p class="label">For ARM handhelds</p>
+      <h1>Your retro games. In&nbsp;Steam.</h1>
+      <p class="lead">On your ARM handheld, next to everything else you&nbsp;play.</p>
+      <div class="actions">
+        <a class="button primary" href="#install">Install Armcade</a>
+        <a class="more" href="#film">Watch it in two minutes</a>
       </div>
-      <figcaption>From the Steam home to the title screen, on an AYN Odin 3.</figcaption>
+      <p class="fits"><span>AYN Thor and Odin&nbsp;3</span> · <span>Retroid Pocket 6, Nova and Duo</span> · <span>ArmadaOS</span></p>
+      <p class="note"><a href="https://github.com/armcade-dev/armcade/blob/main/CHANGELOG.md">v0.6.0</a> · 19 Dec 2026 · Free and open source</p>
+    </div>
+    <figure class="shelf">
+      <div class="covers" role="img" aria-label="Two rows of game covers from a Steam library: Banjo-Kazooie, Super Mario World, Crash Team Racing, EarthBound, The Wind Waker, F-Zero GX, Castlevania: Symphony of the Night, Jet Set Radio Future, Donkey Kong Country, Golden Sun and more.">
+      <ul class="drift">
+        <li><img src="/media/cover-banjo-kazooie.webp" width="236" height="352" decoding="async" alt=""></li>
+        <li><img src="/media/cover-super-mario-world.webp" width="236" height="352" decoding="async" alt=""></li>
+        <li><img src="/media/cover-ctr.webp" width="236" height="352" decoding="async" alt=""></li>
+        <li><img src="/media/cover-earthbound.webp" width="236" height="352" decoding="async" alt=""></li>
+        <li><img src="/media/cover-wind-waker.webp" width="236" height="352" decoding="async" alt=""></li>
+        <li><img src="/media/cover-f-zero-gx.webp" width="236" height="352" decoding="async" alt=""></li>
+        <li><img src="/media/cover-castlevania.webp" width="236" height="352" decoding="async" alt=""></li>
+        <li><img src="/media/cover-tropical-freeze.webp" width="236" height="352" decoding="async" alt=""></li>
+        <li><img src="/media/cover-jet-set-radio.webp" width="236" height="352" decoding="async" alt=""></li>
+        <li><img src="/media/cover-link-between-worlds.webp" width="236" height="352" decoding="async" alt=""></li>
+        <li aria-hidden="true"><img src="/media/cover-banjo-kazooie.webp" width="236" height="352" decoding="async" alt=""></li>
+        <li aria-hidden="true"><img src="/media/cover-super-mario-world.webp" width="236" height="352" decoding="async" alt=""></li>
+        <li aria-hidden="true"><img src="/media/cover-ctr.webp" width="236" height="352" decoding="async" alt=""></li>
+        <li aria-hidden="true"><img src="/media/cover-earthbound.webp" width="236" height="352" decoding="async" alt=""></li>
+        <li aria-hidden="true"><img src="/media/cover-wind-waker.webp" width="236" height="352" decoding="async" alt=""></li>
+        <li aria-hidden="true"><img src="/media/cover-f-zero-gx.webp" width="236" height="352" decoding="async" alt=""></li>
+        <li aria-hidden="true"><img src="/media/cover-castlevania.webp" width="236" height="352" decoding="async" alt=""></li>
+        <li aria-hidden="true"><img src="/media/cover-tropical-freeze.webp" width="236" height="352" decoding="async" alt=""></li>
+        <li aria-hidden="true"><img src="/media/cover-jet-set-radio.webp" width="236" height="352" decoding="async" alt=""></li>
+        <li aria-hidden="true"><img src="/media/cover-link-between-worlds.webp" width="236" height="352" decoding="async" alt=""></li>
+      </ul>
+      <ul class="drift back">
+        <li><img src="/media/cover-donkey-kong-country.webp" width="236" height="352" decoding="async" alt=""></li>
+        <li><img src="/media/cover-links-awakening.webp" width="236" height="352" decoding="async" alt=""></li>
+        <li><img src="/media/cover-advance-wars.webp" width="236" height="352" decoding="async" alt=""></li>
+        <li><img src="/media/cover-double-dash.webp" width="236" height="352" decoding="async" alt=""></li>
+        <li><img src="/media/cover-golden-sun.webp" width="236" height="352" decoding="async" alt=""></li>
+        <li><img src="/media/cover-pikmin-2.webp" width="236" height="352" decoding="async" alt=""></li>
+        <li><img src="/media/cover-breath-of-the-wild.webp" width="236" height="352" decoding="async" alt=""></li>
+        <li><img src="/media/cover-all-stars.webp" width="236" height="352" decoding="async" alt=""></li>
+        <li><img src="/media/cover-jak-and-daxter.webp" width="236" height="352" decoding="async" alt=""></li>
+        <li><img src="/media/cover-echoes-of-wisdom.webp" width="236" height="352" decoding="async" alt=""></li>
+        <li aria-hidden="true"><img src="/media/cover-donkey-kong-country.webp" width="236" height="352" decoding="async" alt=""></li>
+        <li aria-hidden="true"><img src="/media/cover-links-awakening.webp" width="236" height="352" decoding="async" alt=""></li>
+        <li aria-hidden="true"><img src="/media/cover-advance-wars.webp" width="236" height="352" decoding="async" alt=""></li>
+        <li aria-hidden="true"><img src="/media/cover-double-dash.webp" width="236" height="352" decoding="async" alt=""></li>
+        <li aria-hidden="true"><img src="/media/cover-golden-sun.webp" width="236" height="352" decoding="async" alt=""></li>
+        <li aria-hidden="true"><img src="/media/cover-pikmin-2.webp" width="236" height="352" decoding="async" alt=""></li>
+        <li aria-hidden="true"><img src="/media/cover-breath-of-the-wild.webp" width="236" height="352" decoding="async" alt=""></li>
+        <li aria-hidden="true"><img src="/media/cover-all-stars.webp" width="236" height="352" decoding="async" alt=""></li>
+        <li aria-hidden="true"><img src="/media/cover-jak-and-daxter.webp" width="236" height="352" decoding="async" alt=""></li>
+        <li aria-hidden="true"><img src="/media/cover-echoes-of-wisdom.webp" width="236" height="352" decoding="async" alt=""></li>
+      </ul>
+      </div>
+      <figcaption class="wrap">Games from nine consoles, in one Steam library.</figcaption>
     </figure>
   </section>
 
-  <section class="statement wrap reveal" aria-label="What Armcade does">
-    <p>Armcade <strong>recognises each game</strong> by what is inside it, <strong>sets up what it needs</strong> to run, and <strong>adds it to your Steam library</strong> with its artwork. Then you press&nbsp;A.</p>
+  <section class="library" aria-label="What Armcade does">
+    <p class="statement wrap reveal"><strong>Recognised. Set up. Ready.</strong> Armcade reads each file, prepares what it needs and adds it to Steam with its&nbsp;artwork.</p>
   </section>
 
   <div id="features">
-    <section class="chapter wrap" id="add">
-      <div class="chapter-head reveal">
+    <section class="chapter wrap split" id="add">
+      <div class="chapter-text reveal">
         <p class="label">Add games</p>
-        <h2>Pick a game, a folder or a whole&nbsp;drive.</h2>
-        <p class="lead">Armcade reads each file and knows which console it is for, whatever its name or folder. Tick what you want, and it lands in your library with its title and artwork.</p>
+        <h2>A game. A folder. A whole&nbsp;drive.</h2>
+        <p class="lead">Armcade works out the console and title of every file, whatever it is&nbsp;called.</p>
       </div>
-      <figure class="shot reveal">
-        <img src="/media/games.webp" srcset="/media/games-960.webp 960w, /media/games.webp 1920w" sizes="(min-width: 1248px) 1152px, calc(100vw - 32px)" width="1920" height="1080" loading="lazy" decoding="async" alt="Armcade's list of games inside Steam: 90 games with their covers, filtered by tabs for Xbox, NES, SNES, N64, GameCube, Wii and Switch, some with a count of achievements.">
-        <figcaption>Ninety games, each one recognised and filed under its platform.</figcaption>
+      <figure class="crop reveal">
+        <picture>
+          <source media="(max-width: 640px)" srcset="/media/add-m.webp" width="640" height="506">
+          <img src="/media/add.webp" width="860" height="506" loading="lazy" decoding="async" alt="Three games in Armcade's list, each with its cover: Advance Wars, Game Boy Advance; Banjo-Kazooie, Nintendo 64; Burnout 3: Takedown, PlayStation 2. Under each title, the name of its file.">
+        </picture>
+        <figcaption>Each file, recognised: its console, its title, its cover.</figcaption>
       </figure>
     </section>
 
     <section class="chapter wrap" id="ready">
-      <div class="chapter-head split reveal">
-        <div>
-          <p class="label">Ready to play</p>
-          <h2>It says what is missing. Then fixes&nbsp;it.</h2>
-        </div>
-        <p class="lead">What a platform needs to run is installed the first time you add a game for it. If it still lacks a BIOS, keys or firmware, Armcade names it, and Fix takes you to where you add it from your own files.</p>
-      </div>
-      <figure class="shot reveal">
-        <img src="/media/platforms.webp" srcset="/media/platforms-960.webp 960w, /media/platforms.webp 1920w" sizes="(min-width: 1248px) 1152px, calc(100vw - 32px)" width="1920" height="1080" loading="lazy" decoding="async" alt="Armcade's list of platforms, grouped by maker: Xbox, Nintendo Entertainment System, Super Nintendo and Nintendo 64, each with its number of games and a green Ready.">
-        <figcaption>Every platform says whether it can play.</figcaption>
-      </figure>
-    </section>
-
-    <section class="chapter wrap" id="settings">
       <div class="chapter-head reveal">
-        <p class="label">Settings</p>
-        <h2>Settings, in plain&nbsp;words.</h2>
-        <p class="lead">Resolution, aspect ratio, language. Set them once for a platform, then change them for the one game that needs it, from its menu in Steam. Each choice says what it means.</p>
+        <p class="label">Ready to play</p>
+        <h2>Missing a BIOS? Armcade guides you through&nbsp;it.</h2>
+        <p class="lead">It installs the emulator, names the BIOS, keys or firmware a system still needs, and Fix takes you to where you add it from your own&nbsp;files.</p>
       </div>
-      <figure class="shot reveal">
-        <img src="/media/settings.webp" srcset="/media/settings-960.webp 960w, /media/settings.webp 1920w" sizes="(min-width: 1248px) 1152px, calc(100vw - 32px)" width="1920" height="1080" loading="lazy" decoding="async" alt="Settings for GameCube and Wii in Armcade: resolution 3x, asynchronous shaders, aspect ratio 16:9 and the language of each console, each with a line that explains it.">
-        <figcaption>GameCube and Wii: resolution 3×, in 16:9, for every game.</figcaption>
+      <ol class="fix reveal">
+        <li>
+          <picture>
+            <source media="(max-width: 640px)" srcset="/media/missing-m.webp" width="700" height="140">
+            <img src="/media/missing.webp" width="1394" height="140" loading="lazy" decoding="async" alt="A row in Armcade with a warning sign: Firmware, missing. A folder of Switch firmware NCA files, or a zip of it. At its end, an Add button.">
+          </picture>
+          <p>Something is missing: it says what, and where it goes.</p>
+        </li>
+        <li>
+          <picture>
+            <source media="(max-width: 640px)" srcset="/media/ready-m.webp" width="872" height="440">
+            <img src="/media/ready.webp" width="1434" height="440" loading="lazy" decoding="async" alt="Donkey Kong Country: Tropical Freeze in Armcade, with its cover: Nintendo Switch, 6.6 GB, a green tick and Ready to play, above a Play button.">
+          </picture>
+          <p>Added once, from your files: every game of that platform is ready.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="stage play" id="play">
+      <div class="wrap chapter-head reveal">
+        <p class="label">Play</p>
+        <h2>Press A. Play.</h2>
+        <p class="lead">Full screen, controller already set up, no emulator menu in&nbsp;between.</p>
+      </div>
+      <figure class="wrap launch reveal">
+        <div class="screen">
+          <video class="clip" muted loop playsinline controls preload="none" width="1280" height="674" poster="/media/launch.jpg" aria-label="The Wind Waker's page in Steam. Play is pressed, and the game starts full screen on its title screen.">
+            <source src="/media/launch.mp4" type="video/mp4">
+          </video>
+        </div>
+        <figcaption>The Wind Waker, started from its page in Steam on an AYN Odin&nbsp;3.</figcaption>
       </figure>
     </section>
 
-    <section class="chapter band" id="achievements">
-      <div class="wrap">
-        <div class="chapter-head split reveal">
-          <div>
-            <p class="label">RetroAchievements</p>
-            <h2>Trophies for games that never had&nbsp;them.</h2>
-          </div>
-          <p class="lead">Sign in to <a href="https://retroachievements.org/">RetroAchievements</a> once. Your progress shows on each game's page in Steam, where you would look for it, and the full list is one press away.</p>
-        </div>
-        <div class="pair reveal">
-          <figure class="shot">
-            <img src="/media/achievements.webp" srcset="/media/achievements-960.webp 960w, /media/achievements.webp 1920w" sizes="(min-width: 1248px) 900px, calc(100vw - 32px)" width="1920" height="1080" loading="lazy" decoding="async" alt="Super Mario World's page in Steam: above the Play button, a line shows story step 1 of 2 and 20 of 89 achievements, 90 points.">
-          </figure>
-          <figure class="shot">
-            <img src="/media/achievements-list.webp" srcset="/media/achievements-list-960.webp 960w, /media/achievements-list.webp 1920w" sizes="(min-width: 1248px) 620px, calc(100vw - 32px)" width="1920" height="1080" loading="lazy" decoding="async" alt="Armcade's list of Super Mario World's achievements, with tabs for all, pending, earned, story and missable, each one with its badge and points.">
-          </figure>
-        </div>
-        <p class="note pair-note">Super Mario World: its page in Steam, and the full list in Armcade. For PlayStation, PlayStation 2, PSP, GameCube, Wii and the classic consoles.</p>
+    <section class="chapter wrap split flip" id="settings">
+      <div class="chapter-text reveal">
+        <p class="label">Settings</p>
+        <h2>Settings you can read without a&nbsp;wiki.</h2>
+        <p class="lead">Resolution, aspect ratio and language, per platform or per game from its menu in Steam. Each choice says what it&nbsp;means.</p>
       </div>
+      <figure class="choice reveal">
+        <img class="setting" src="/media/setting.webp" width="900" height="138" loading="lazy" decoding="async" alt="A setting of one game in Armcade: Resolution. Internal resolution, as a multiple of the console's. Higher looks sharper but runs slower.">
+        <img class="choices" src="/media/choices.webp" width="490" height="674" loading="lazy" decoding="async" alt="Its choices, open: same as the emulator, 1×, then 2× to 7×.">
+      </figure>
     </section>
 
-    <section class="wrap also reveal" aria-labelledby="also-title">
-      <h2 id="also-title">And the details are taken care&nbsp;of.</h2>
-      <ul class="grid">
+    <section class="stage trophies" id="achievements">
+      <div class="wrap chapter-head reveal">
+        <p class="label">RetroAchievements</p>
+        <h2>RetroAchievements, directly on each game's page in&nbsp;Steam.</h2>
+        <p class="lead">Trophies for old games that never had them. Sign in to <a href="https://retroachievements.org/">RetroAchievements</a> once, and the full list is one press&nbsp;away.</p>
+      </div>
+      <figure class="page">
+        <picture>
+          <source media="(max-width: 640px)" srcset="/media/page-m.webp" width="900" height="540">
+          <img class="art" src="/media/page.webp" width="1920" height="540" loading="lazy" decoding="async" alt="Super Mario World's page in Steam, under its artwork of Mario and Yoshi: a line with story step 1 of 2 and 20 of 89 achievements, above the Play button.">
+        </picture>
+        <picture>
+          <source media="(max-width: 640px)" srcset="/media/badges-m.webp" width="660" height="376">
+          <img class="badges" src="/media/badges.webp" width="1814" height="376" loading="lazy" decoding="async" alt="The same game's achievements in Steam: story 1 of 2, next milestone Bowser Disposer, 20 of 89, 22%, and the badges of six achievements already earned.">
+        </picture>
+        <figcaption class="wrap">Super Mario World in Steam: its page, and its achievements under Your Stuff. For PlayStation, PlayStation 2, PSP, GameCube, Wii and the classic consoles.</figcaption>
+      </figure>
+    </section>
+
+    <section class="wrap also" aria-labelledby="also-title">
+      <h2 id="also-title" class="reveal">And the small&nbsp;things.</h2>
+      <ul class="bento reveal">
+        <li class="wide art">
+          <div>
+            <h3>Artwork you choose</h3>
+            <p>Covers, backgrounds and logos come from SteamGridDB. Prefer another one: pick it from the game's page.</p>
+          </div>
+          <picture>
+            <source media="(max-width: 640px)" srcset="/media/artwork-m.webp" width="700" height="590">
+            <img src="/media/artwork.webp" width="1394" height="590" loading="lazy" decoding="async" alt="Armcade's artwork picker for Banjo-Kazooie: tabs for 36 covers, 7 headers, 42 backgrounds and 43 logos, over a grid of covers to choose from.">
+          </picture>
+        </li>
         <li><h3>From a phone or a PC</h3><p>Scan the code Armcade shows and drop your games on the page that opens. They travel over your Wi-Fi, straight to the handheld.</p></li>
+        <li class="tongues"><h3>Eight languages</h3><p lang="mul">English · Español · Français · Deutsch · Português · Русский · 简体中文 · 日本語</p><p>Armcade follows Steam's.</p></li>
         <li><h3>Folders that fill themselves</h3><p>Games dropped in your ROMs folders show up in Armcade on their own, ready to add.</p></li>
         <li><h3>Updates and DLC</h3><p>For Switch games, they are found next to your games and added with them.</p></li>
-        <li><h3>A page per game</h3><p>Move it to another drive, change its artwork, hide it from your library or delete it from disk.</p></li>
-        <li><h3>Eight languages</h3><p>Armcade follows Steam's: English, Spanish, French, German, Brazilian Portuguese, Russian, Simplified Chinese or Japanese.</p></li>
+        <li><h3>A page per game</h3><p>Move it to another drive, hide it from your library or delete it from disk.</p></li>
         <li><h3>Kept up to date</h3><p>Updates for everything it installed come from one screen, and Armcade updates itself, after asking.</p></li>
       </ul>
     </section>
   </div>
 
-  <section class="wrap systems reveal" id="systems">
-    <p class="label">Systems</p>
-    <h2>33 systems. From the Atari&nbsp;2600 to the&nbsp;Switch.</h2>
-    <ul class="wall">
+  <section class="wrap systems" id="systems">
+    <p class="label reveal">Systems</p>
+    <h2 class="reveal">Five decades of consoles, one&nbsp;library.</h2>
+    <p class="lead reveal">33 systems, from the Atari 2600 to the Switch, each with its own Steam&nbsp;collection.</p>
+    <ul class="wall reveal">
         <li>Atari 2600</li>
         <li>SG-1000</li>
         <li>NES</li>
@@ -195,20 +283,33 @@
         <li>Nintendo 3DS</li>
         <li>Nintendo Switch</li>
     </ul>
-    <p class="note">Armcade picks what runs each one, in a build made for ARM, and keeps it up to date. If you already installed it yourself, Armcade finds it and uses it.</p>
+    <figure class="tiles reveal">
+      <ul>
+        <li><img src="/media/tile-snes.webp" width="324" height="288" loading="lazy" decoding="async" alt="Steam collection: Super Nintendo, 8 games."></li>
+        <li><img src="/media/tile-n64.webp" width="324" height="288" loading="lazy" decoding="async" alt="Steam collection: Nintendo 64, 7 games."></li>
+        <li><img src="/media/tile-gba.webp" width="324" height="288" loading="lazy" decoding="async" alt="Steam collection: Game Boy Advance, 7 games."></li>
+        <li><img src="/media/tile-gc.webp" width="324" height="288" loading="lazy" decoding="async" alt="Steam collection: GameCube, 9 games."></li>
+        <li><img src="/media/tile-ps2.webp" width="324" height="288" loading="lazy" decoding="async" alt="Steam collection: PlayStation 2, 6 games."></li>
+        <li><img src="/media/tile-switch.webp" width="324" height="288" loading="lazy" decoding="async" alt="Steam collection: Nintendo Switch, 18 games."></li>
+      </ul>
+      <figcaption>Each platform can have its own collection in Steam.</figcaption>
+    </figure>
+    <p class="note reveal">Armcade picks what runs each one, in a build made for ARM, and keeps it up to date. If you already installed it yourself, Armcade finds it and uses it.</p>
   </section>
 
   <section class="wrap devices reveal" id="devices">
-    <div class="chapter-head split">
+    <div class="chapter-head sides">
       <div>
         <p class="label">Devices</p>
-        <h2>Made for ARM.</h2>
+        <h2>Tested the only way that counts: by&nbsp;playing.</h2>
       </div>
-      <p class="lead">Memory page size, Vulkan driver, screens and controllers are read from the device, not assumed. Every release is played on these three handhelds before it ships.</p>
+      <p class="lead">Made for ARM. Memory page size, Vulkan driver, screens and controllers are read from the device, not assumed. Every release is played on these five handhelds before it ships.</p>
     </div>
-    <ul class="trio">
+    <ul class="handhelds">
       <li><h3>AYN Thor</h3><p>ArmadaOS. The reference device.</p></li>
       <li><h3>AYN Odin 3</h3><p>ArmadaOS. Tested.</p></li>
+      <li><h3>Retroid Pocket 6</h3><p>ArmadaOS. Tested.</p></li>
+      <li><h3>Retroid Pocket Nova</h3><p>ArmadaOS. Tested, on its 4:3 screen.</p></li>
       <li><h3>Retroid Pocket Duo</h3><p>ArmadaOS. Tested, with DS and 3DS games' bottom screen on its second panel, with touch.</p></li>
     </ul>
     <a class="armada" href="https://armadaos.dev/">
@@ -232,9 +333,10 @@
   <section class="wrap film reveal" id="film">
     <div class="chapter-head">
       <p class="label">The whole thing</p>
-      <h2>From nothing to playing, in two&nbsp;minutes.</h2>
+      <h2>Watch it go from nothing to playing in two&nbsp;minutes.</h2>
+      <p class="lead">Install, add games, press&nbsp;A.</p>
     </div>
-    <figure class="shot">
+    <figure class="reel">
       <video controls preload="none" playsinline width="1920" height="1080" poster="/media/film.jpg" aria-label="Getting started with Armcade, a two-minute video without sound">
         <source src="/media/getting-started.mp4" type="video/mp4">
       </video>
@@ -245,8 +347,8 @@
   <section class="wrap install reveal" id="install">
     <div class="chapter-head">
       <p class="label">Install</p>
-      <h2>One file. Then it is in&nbsp;Steam.</h2>
-      <p class="lead">One script installs the Armcade plugin, with the CLI inside, and Decky Loader if it is missing.</p>
+      <h2>Install it from desktop&nbsp;mode.</h2>
+      <p class="lead">One file sets up the Armcade plugin, with the CLI inside, and Decky Loader if it is missing. It asks before using sudo, and it can be&nbsp;undone.</p>
     </div>
     <div class="ways">
       <div class="way main">
@@ -256,7 +358,10 @@
           <li><strong>Open it</strong> from Downloads in the file manager and choose Execute. A terminal runs the script and closes when it is done.</li>
           <li><strong>Go back to Gaming mode.</strong> Armcade is in Steam's quick access menu.</li>
         </ol>
-        <a class="button primary" href="/install-armcade.desktop" download><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>Download the installer</a>
+        <div class="get">
+          <a class="button primary" href="/install-armcade.desktop" download><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg><span>Download the installer</span></a>
+          <a class="more" href="/install">Read the script</a>
+        </div>
       </div>
       <div class="way">
         <h3>In a terminal, or over SSH</h3>
@@ -264,49 +369,24 @@
         <div class="install-cmd">
           <pre><code><span class="p" aria-hidden="true">$</span> <span class="cmd">curl -fsS https://armcade.dev | sh</span></code></pre>
           <button class="copy" type="button" data-copy="curl -fsS https://armcade.dev | sh" hidden>Copy</button>
+          <span class="sr" role="status"></span>
         </div>
         <p class="note"><a href="/install">Read the script</a> before you run it.</p>
       </div>
     </div>
-    <ul class="grid three facts">
-      <li><h3>It asks first</h3><p>If Decky Loader is missing, the script asks before installing it, with <a href="https://decky.xyz/">Decky's own installer</a>.</p></li>
-      <li><h3>Every download checked</h3><p>Each one is checked against its release's checksums.</p></li>
-      <li><h3>Without Steam</h3><p>It installs only the <code>armcade</code> command, in <code>~/.local/bin</code>.</p></li>
-    </ul>
-  </section>
-
-  <section class="wrap cli reveal" id="cli">
-    <div class="cli-text">
-      <p class="label">armcade CLI</p>
-      <h2>The engine, also on its&nbsp;own.</h2>
-      <p class="lead">The plugin asks the CLI for everything, and you can too. One static binary with no dependencies: it recognises games, runs them, and answers in JSON for scripts and frontends.</p>
-      <a class="more" href="/cli">Command reference</a>
-    </div>
-    <div class="terminal" role="img" aria-label="A terminal session on a handheld: armcade doctor shows which systems are ready, run downloads RetroArch and its core and starts the game, config set changes a setting">
-      <div class="terminal-bar"><span></span><span></span><span></span><p>armada@thor: ~</p></div>
-      <pre><code><span class="cmd"><span class="p">$</span> armcade doctor</span>
-<span class="head">SYSTEM  EMULATOR     STATUS</span>
-switch  eden         <span class="ok">ready</span>
-gc      dolphin      <span class="ok">ready</span>
-ps2     armsx2       <span class="ok">ready</span>
-psx     duckstation  <span class="bad">DuckStation needs system files: bios</span>
-
-<span class="cmd"><span class="p">$</span> armcade run ~/ROMs/snes/&quot;ActRaiser (USA).zip&quot;</span>
-downloading RetroArch 1.22.2: 100%
-downloading RetroArch's core snes9x 2026-12-04: 100%
-<span class="head"># the game starts: fullscreen, player 1 on Steam's pad</span>
-
-<span class="cmd"><span class="p">$</span> armcade config set render_scale 3 --emulator dolphin</span>
-render_scale = 3<span class="cursor"></span></code></pre>
-    </div>
   </section>
 
   <section class="wrap faq reveal" id="faq">
-    <h2>Before you install.</h2>
+    <h2>You're right to&nbsp;ask.</h2>
+    <p class="lead">Straight answers before you install&nbsp;anything.</p>
     <div class="faq-list">
       <details>
         <summary>Will it run on my handheld?</summary>
-        <p>Armcade is designed for <a href="https://armadaos.dev/">ArmadaOS</a> on ARM handhelds. It should work on any Linux with Steam in game mode and Decky Loader, x86_64 included, but some platforms are ARM only for now: <a href="https://github.com/armcade-dev/armcade/blob/main/docs/roadmap.md">the roadmap</a> says which.</p>
+        <p>Armcade is designed for <a href="https://armadaos.dev/">ArmadaOS</a> on ARM handhelds, and tested on the AYN Thor, the AYN Odin 3, the Retroid Pocket 6, the Retroid Pocket Nova and the Retroid Pocket Duo. It should work on any Linux with Steam in game mode and Decky Loader.</p>
+      </details>
+      <details>
+        <summary>And on a Steam Deck, or another x86 handheld?</summary>
+        <p>Armcade is built for x86_64 too: the installer, the plugin and the CLI. But it has not been validated on a Steam Deck yet, and some platforms are ARM only for now: <a href="https://github.com/armcade-dev/armcade/blob/main/docs/roadmap.md">the roadmap</a> says which.</p>
       </details>
       <details>
         <summary>I already set up an emulator. Will Armcade undo it?</summary>
@@ -323,11 +403,35 @@ render_scale = 3<span class="cursor"></span></code></pre>
     </div>
   </section>
 
+  <section class="wrap cli reveal" id="cli">
+    <div class="cli-text">
+      <p class="label">armcade CLI</p>
+      <h2>Prefer a terminal? So does the&nbsp;plugin.</h2>
+      <p class="lead">Everything runs through a standalone command-line tool you can use&nbsp;directly. One static binary with no dependencies: it recognises games, runs them, and answers in JSON for scripts and frontends.</p>
+      <a class="more" href="/cli">Command reference</a>
+    </div>
+    <pre class="session" tabindex="0" aria-label="An example session with the armcade command"><code><span class="cmd"><span class="p">$</span> armcade doctor</span>
+<span class="head">SYSTEM  EMULATOR     STATUS</span>
+switch  eden         <span class="ok">ready</span>
+gc      dolphin      <span class="ok">ready</span>
+ps2     armsx2       <span class="ok">ready</span>
+psx     duckstation  <span class="bad">DuckStation needs system files: bios</span>
+
+<span class="cmd"><span class="p">$</span> armcade run ~/ROMs/snes/&quot;ActRaiser (USA).zip&quot;</span>
+downloading RetroArch 1.22.2: 100%
+downloading RetroArch's core snes9x 2026-12-04: 100%
+<span class="head"># the game starts: fullscreen, player 1 on Steam's pad</span>
+
+<span class="cmd"><span class="p">$</span> armcade config set render_scale 3 --emulator dolphin</span>
+render_scale = 3</code></pre>
+  </section>
+
   <section class="wrap closing reveal" aria-labelledby="closing-title">
     <svg width="88" height="88" aria-hidden="true"><use href="#mark"/></svg>
-    <h2 id="closing-title">Pick your games. Press&nbsp;A.</h2>
+    <h2 id="closing-title">Your retro games. One click&nbsp;away.</h2>
+    <p class="lead">Free, open source, no&nbsp;account.</p>
     <div class="actions">
-      <a class="button primary" href="/install-armcade.desktop" download><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>Download the installer</a>
+      <a class="button primary" href="#install">Install Armcade</a>
       <a class="more" href="https://discord.gg/xChZfWQVYz">Join the Discord</a>
     </div>
   </section>

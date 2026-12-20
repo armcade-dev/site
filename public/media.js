@@ -1,30 +1,39 @@
-// The clips: without this script each one is a poster with controls. Here they play, muted, while on screen, with
-// a button to pause them, unless the visitor asked for reduced motion.
-if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
-  const onScreen = new IntersectionObserver((entries) => {
-    for (const { target, isIntersecting } of entries) {
-      if (isIntersecting && !target.dataset.paused) target.play().catch(() => (target.controls = true));
-      else target.pause();
-    }
-  }, { threshold: 0.35 });
+// Without this script every video is a poster with controls, and the covers drift with no way to stop them. Here,
+// unless the visitor asked for reduced motion, what moves plays while it is on screen, each with a button to pause it:
+// the launch clip in a loop, and the covers.
+const moving = !matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window;
+
+// playing(box, play, pause): adds the button to box and calls play and pause as box comes on screen and leaves, or as
+// the button says.
+function playing(box, play, pause) {
+  let stopped = false;
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "toggle";
+  button.textContent = "Pause";
+  button.addEventListener("click", () => {
+    stopped = !stopped;
+    button.textContent = stopped ? "Play" : "Pause";
+    if (stopped) pause();
+    else play();
+  });
+  box.append(button);
+  new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting && !stopped) play();
+    else pause();
+  }, { threshold: 0.25 }).observe(box);
+}
+
+// start(video): plays it, and gives its controls back where the browser refuses to.
+const start = (video) => video.play().catch(() => (video.controls = true));
+
+if (moving) {
   for (const clip of document.querySelectorAll("video.clip")) {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "clip-toggle";
-    button.textContent = "Pause";
-    button.addEventListener("click", () => {
-      if (clip.paused) {
-        delete clip.dataset.paused;
-        clip.play();
-      } else {
-        clip.dataset.paused = "1";
-        clip.pause();
-      }
-    });
-    clip.addEventListener("play", () => { button.textContent = "Pause"; button.classList.remove("paused"); });
-    clip.addEventListener("pause", () => { button.textContent = "Play"; button.classList.toggle("paused", Boolean(clip.dataset.paused)); });
     clip.controls = false;
-    clip.after(button);
-    onScreen.observe(clip);
+    playing(clip.parentElement, () => start(clip), () => clip.pause());
+  }
+  for (const covers of document.querySelectorAll(".covers")) {
+    covers.classList.add("paused");
+    playing(covers.parentElement, () => covers.classList.remove("paused"), () => covers.classList.add("paused"));
   }
 }
