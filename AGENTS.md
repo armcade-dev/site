@@ -37,9 +37,10 @@ and the installer (`public/install`), served by a Cloudflare Worker with static 
   script and run it again rather than editing a file by hand. WebP for stills, a JPEG for posters and the social
   card (`card.jpg`).
 - Nothing to press is smaller than 44px. What a script changes on the page is said in a `role="status"`.
-- The version and date by the hero's button are written by hand, from the changelog: update them with each
-  release.
-- Facts about the CLI and the plugin (commands, output, settings) come from their repositories, not from memory.
+- The version and date by the hero's button and in Install are written by hand, from the two changelogs: update
+  them with each release.
+- Facts about the CLI, the plugin and the installer (commands, output, settings, paths, what uninstalling removes)
+  come from their repositories, not from memory.
 
 ## Installer
 

@@ -349,6 +349,7 @@
       <p class="label">Install</p>
       <h2>Install it from desktop&nbsp;mode.</h2>
       <p class="lead">One file sets up the Armcade plugin, with the CLI inside, and Decky Loader if it is missing. It asks before using sudo, and it can be&nbsp;undone.</p>
+      <p class="note">Now: plugin 0.4.0 with armcade 0.6.0, both of 19 Dec 2026. <a href="https://github.com/armcade-dev/armcade-decky/blob/main/CHANGELOG.md">What changed</a></p>
     </div>
     <div class="ways">
       <div class="way main">
@@ -374,6 +375,16 @@
         <p class="note"><a href="/install">Read the script</a> before you run it.</p>
       </div>
     </div>
+    <div class="does">
+      <h3>What the installer does</h3>
+      <dl>
+        <div><dt>Where it puts things</dt><dd>The plugin, in <code>~/homebrew/plugins/armcade</code>. The <code>armcade</code> command it brings, in <code>~/.local/share/armcade/bin</code>. A link to it, in <code>~/.local/bin</code>.</dd></div>
+        <div><dt>It asks for sudo only for Decky</dt><dd>If Decky Loader is missing, the script asks first, then runs <a href="https://decky.xyz/">Decky's own installer</a>, which needs sudo. The plugin goes in through Decky, without sudo; only if Decky refuses it is it copied in with sudo.</dd></div>
+        <div><dt>It checks every download</dt><dd>Each Armcade download is checked against its release's SHA-256 checksums before it is used.</dd></div>
+        <div><dt>It can be undone</dt><dd>In Armcade, Settings, then Remove Armcade: its games leave your library, and its emulators and settings are deleted. Saved games, emulator settings and keys are kept. Then uninstall the plugin in Decky.</dd></div>
+        <div><dt>Without Steam</dt><dd>It installs only the <code>armcade</code> command.</dd></div>
+      </dl>
+    </div>
   </section>
 
   <section class="wrap faq reveal" id="faq">
@@ -389,12 +400,24 @@
         <p>Armcade is built for x86_64 too: the installer, the plugin and the CLI. But it has not been validated on a Steam Deck yet, and some platforms are ARM only for now: <a href="https://github.com/armcade-dev/armcade/blob/main/docs/roadmap.md">the roadmap</a> says which.</p>
       </details>
       <details>
+        <summary>Where do the games come from? Is this legal?</summary>
+        <p>From you. Armcade comes with no games, BIOS, keys or firmware, and downloads none: it works with the files you add, dumped from cartridges, discs and consoles you own. Whether you may make those copies depends on the law where you live.</p>
+      </details>
+      <details>
+        <summary>The installer says I have no password. What now?</summary>
+        <p>sudo needs a password, and some systems come with a user that has none. The installer checks first: it then installs only the <code>armcade</code> command and tells you what is left. Install Decky Loader with <a href="https://decky.xyz/">its own installer</a>, which handles a user without a password, or set one with <code>passwd</code>, and run the installer again.</p>
+      </details>
+      <details>
         <summary>I already set up an emulator. Will Armcade undo it?</summary>
         <p>No. Armcade keeps no settings of its own: a setting is written into the emulator's own config when you change it, and what you change in the emulator's interface shows in Armcade. Each emulator also has an Open button, for what Armcade offers no setting for.</p>
       </details>
       <details>
         <summary>Where does the artwork come from?</summary>
         <p>From <a href="https://www.steamgriddb.com/">SteamGridDB</a>, with an API key of your own, which is free. You can pick another cover, background or logo for any game.</p>
+      </details>
+      <details>
+        <summary>How do I uninstall it?</summary>
+        <p>In Armcade, open Settings and choose Remove Armcade: it takes its games out of your library and deletes its emulators and its own settings. Your saved games, the emulators' settings and your keys are kept. Then uninstall the plugin in Decky. Two things stay: Decky Loader, and the <code>armcade</code> link in <code>~/.local/bin</code>, which you can delete.</p>
       </details>
       <details>
         <summary>What does it cost?</summary>
