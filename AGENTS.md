@@ -20,6 +20,12 @@ and the installer (`public/install`), served by a Cloudflare Worker with static 
   and how it works, not how it is built.
 - Motion is CSS only and stops with `prefers-reduced-motion`. Scroll-driven animation is an enhancement: without
   it, everything shows at once.
+- The clip (`video.clip`, 720p H.264, no sound, with a poster) is the one exception: `media.js` plays it while on
+  screen, with a Pause button, and never with `prefers-reduced-motion`. Without it, it is a poster with controls.
+  No file name of a key or a firmware in a clip: blur it.
+- One idea per section. A screenshot (`.shot`, WebP at 1920 and 960 wide, lazy) wherever a still says it; video only
+  where motion is the point: the hero clip and the getting-started video. No screenshot shows the name of a key or
+  a firmware file, or the RetroAchievements account.
 - Facts about the CLI and the plugin (commands, output, settings) come from their repositories, not from memory.
 
 ## Installer
