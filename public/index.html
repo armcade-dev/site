@@ -22,6 +22,7 @@
 <link rel="stylesheet" href="/style.css">
 <script src="/copy.js" defer></script>
 <script src="/media.js" defer></script>
+<script src="/send.js" defer></script>
 </head>
 <body>
 
@@ -360,9 +361,10 @@
           <li><strong>Go back to Gaming mode.</strong> Armcade is in Steam's quick access menu.</li>
         </ol>
         <div class="get">
-          <a class="button primary" href="/install-armcade.desktop" download><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg><span>Download the installer</span></a>
+          <a class="button primary" href="/install-armcade.desktop" download data-send><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg><span>Download the installer</span></a>
           <a class="more" href="/install">Read the script</a>
         </div>
+        <p class="note" id="send-note" role="status" hidden>The installer runs on the handheld. Send yourself this page and open it there, in desktop mode.</p>
       </div>
       <div class="way">
         <h3>In a terminal, or over SSH</h3>

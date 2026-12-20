@@ -15,7 +15,7 @@ A static site served by a Cloudflare Worker with static assets. No build step.
 
 | Path | What |
 |---|---|
-| `public/` | The site as served: `index.html`, `cli.html`, `style.css`, `copy.js` (copy buttons), `media.js` (plays the loops), `install`, `install-armcade.desktop`, `media/` (the loops and their posters, the getting-started video, covers and crops of screens) |
+| `public/` | The site as served: `index.html`, `cli.html`, `style.css`, `copy.js` (copy buttons), `media.js` (plays the loops), `send.js` (on a phone, sends the page to the handheld), `install`, `install-armcade.desktop`, `media/` (the loops and their posters, the getting-started video, covers and crops of screens) |
 | `src/worker.js` | At `/`, curl and wget get `install`, so `curl -fsS https://armcade.dev \| sh` works; at `/media/`, byte ranges |
 | `wrangler.jsonc` | The Worker: its code, assets directory and the `armcade.dev` custom domain |
 | `brand/` | Logo files and the style guide's source (`design-system/project/`), and `terminal-mark.py`, which draws the installer's mark; the page's colours and type come from it |
@@ -30,8 +30,8 @@ npm run check    # what CI runs: wrangler deploy --dry-run
 ```
 
 `_headers` sets a strict Content-Security-Policy: no inline `<style>`, `style=""` or `<script>`. Styles go in
-`public/style.css`; the two scripts, `public/copy.js` and `public/media.js`, run the copy buttons and play the loops.
-The page works without them.
+`public/style.css`; the three scripts, `public/copy.js`, `public/media.js` and `public/send.js`, run the copy buttons,
+play the loops and, on a phone, send the page to the handheld. The page works without them.
 
 Copy follows the [brand guide](brand/design-system/project/README.md): plain and short, about games rather than
 emulators. Fixes and ideas are welcome as issues or pull requests; CI does not run on a pull request from a fork, so a
