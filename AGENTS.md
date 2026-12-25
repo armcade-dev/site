@@ -25,11 +25,11 @@ and the installer (`public/install`), served by a Cloudflare Worker with static 
   `.stage`) take turns with quiet, contained sections, and no composition comes twice in a row.
 - Armcade's own screens are grey: show them only as a tight crop of one idea (`.crop`, `.fix`, `.choice`), never as
   a whole 16:9 screen. Where a phone cannot read a crop, a tighter one goes in a `<picture>` (`-m.webp`).
-- Video only where it shows Armcade at work, and little of it: one loop (`video.clip`, a game started from its page
-  in Steam), 4 to 8 seconds of H.264 without sound, under 1.5 MB, with a poster, at the size of a screen; and the
-  getting-started video. A game's own title screen says nothing about Armcade: not as a loop. `media.js` plays the
-  loop while it is on screen and stops the covers' drift, each with a Pause button that is always visible. Never
-  with `prefers-reduced-motion`; without the script, the loop is a poster with controls.
+- Video only where it shows Armcade at work, and little of it: two loops (`video.clip`, a game started from Steam: a
+  retro one and a Switch 2 one), 4 to 8 seconds of H.264 without sound, under 1.5 MB, with a poster, at the size of a
+  screen; and the getting-started video. A game's own title screen says nothing about Armcade: not as a loop.
+  `media.js` plays a loop while it is on screen and stops the covers' drift, each with a Pause button that is always
+  visible. Never with `prefers-reduced-motion`; without the script, a loop is a poster with controls.
 - No still or loop shows Steam's top bar (the account's avatar, the clock): cut below it. Nothing, the
   getting-started video included, shows the name of a key or a firmware file, or the RetroAchievements account: crop
   it out, or blur it.
