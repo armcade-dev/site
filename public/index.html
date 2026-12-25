@@ -78,7 +78,7 @@
         <a class="more" href="#film">Watch it in two minutes</a>
       </div>
       <p class="fits"><span>AYN Thor and Odin&nbsp;3</span> · <span>Retroid Pocket 6, Nova and Duo</span> · <span>ArmadaOS</span></p>
-      <p class="note"><a href="https://github.com/armcade-dev/armcade/blob/main/CHANGELOG.md">v0.6.0</a> · 19 Dec 2026 · Free and open source</p>
+      <p class="note"><a href="https://github.com/armcade-dev/armcade/blob/main/CHANGELOG.md">v0.8.0</a> · 25 Dec 2026 · <a href="#switch-2">Now with Switch 2 games</a> · Free and open source</p>
     </div>
     <figure class="shelf">
       <div class="covers" role="img" aria-label="Two rows of game covers from a Steam library: Banjo-Kazooie, Super Mario World, Crash Team Racing, EarthBound, The Wind Waker, F-Zero GX, Castlevania: Symphony of the Night, Jet Set Radio Future, Donkey Kong Country, Golden Sun and more.">
@@ -203,6 +203,24 @@
       </figure>
     </section>
 
+    <section class="chapter wrap" id="switch-2">
+      <div class="chapter-head sides reveal">
+        <div>
+          <p class="label">New: Switch 2</p>
+          <h2>Switch 2 games, running&nbsp;natively.</h2>
+        </div>
+        <p class="lead">With <a href="https://git.eden-emu.dev/Wick3dPhant0m/BananaNative">Banana Native</a>, a game's own code runs on your handheld's ARM processor. Armcade installs it, prepares each game once and adds it to Steam like the&nbsp;rest.</p>
+      </div>
+      <figure class="launch reveal">
+        <div class="screen">
+          <video class="clip" muted loop playsinline controls preload="none" width="1280" height="674" poster="/media/switch2.jpg" aria-label="Mario Kart World is picked on Steam's home and Play is pressed; then a race in the game.">
+            <source src="/media/switch2.mp4" type="video/mp4">
+          </video>
+        </div>
+        <figcaption>Mario Kart World, from Steam's home on an AYN Odin&nbsp;3, with its loading cut. Experimental: <a href="https://git.eden-emu.dev/Wick3dPhant0m/BananaNative#games">Banana Native's list</a> says which games run, and how well.</figcaption>
+      </figure>
+    </section>
+
     <section class="stage trophies" id="achievements">
       <div class="wrap chapter-head reveal">
         <p class="label">RetroAchievements</p>
@@ -238,8 +256,10 @@
         <li><h3>From a phone or a PC</h3><p>Scan the code Armcade shows and drop your games on the page that opens. They travel over your Wi-Fi, straight to the handheld.</p></li>
         <li class="tongues"><h3>Eight languages</h3><p lang="mul">English · Español · Français · Deutsch · Português · Русский · 简体中文 · 日本語</p><p>Armcade follows Steam's.</p></li>
         <li><h3>Folders that fill themselves</h3><p>Games dropped in your ROMs folders show up in Armcade on their own, ready to add.</p></li>
-        <li><h3>Updates and DLC</h3><p>For Switch games, they are found next to your games and added with them.</p></li>
-        <li><h3>A page per game</h3><p>Move it to another drive, hide it from your library or delete it from disk.</p></li>
+        <li><h3>Updates and DLC</h3><p>For Switch and 3DS games, and DLC for PSP: found next to your games and added with them.</p></li>
+        <li><h3>Multi-disc games as one</h3><p>One entry in your library for all the discs of a GameCube, PlayStation, Dreamcast or Mega-CD game.</p></li>
+        <li><h3>A reason when a game fails</h3><p>If a game does not start, Armcade says why and takes you to where you fix it.</p></li>
+        <li><h3>A page per game</h3><p>See what it takes on disk, move it to another drive, hide it from your library or delete it.</p></li>
         <li><h3>Kept up to date</h3><p>Updates for everything it installed come from one screen, and Armcade updates itself, after asking.</p></li>
       </ul>
     </section>
@@ -248,7 +268,7 @@
   <section class="wrap systems" id="systems">
     <p class="label reveal">Systems</p>
     <h2 class="reveal">Five decades of consoles, one&nbsp;library.</h2>
-    <p class="lead reveal">33 systems, from the Atari 2600 to the Switch, each with its own Steam&nbsp;collection.</p>
+    <p class="lead reveal">34 systems, from the Atari 2600 to the Switch 2, each with its own Steam&nbsp;collection.</p>
     <ul class="wall reveal">
         <li>Atari 2600</li>
         <li>SG-1000</li>
@@ -283,6 +303,7 @@
         <li>Wii</li>
         <li>Nintendo 3DS</li>
         <li>Nintendo Switch</li>
+        <li>Nintendo Switch 2</li>
     </ul>
     <figure class="tiles reveal">
       <ul>
@@ -350,7 +371,7 @@
       <p class="label">Install</p>
       <h2>Install it from desktop&nbsp;mode.</h2>
       <p class="lead">One file sets up the Armcade plugin, with the CLI inside, and Decky Loader if it is missing. It asks before using sudo, and it can be&nbsp;undone.</p>
-      <p class="note">Now: plugin 0.4.0 with armcade 0.6.0, both of 19 Dec 2026. <a href="https://github.com/armcade-dev/armcade-decky/blob/main/CHANGELOG.md">What changed</a></p>
+      <p class="note">Now: plugin 0.6.0 with armcade 0.8.0, both of 25 Dec 2026. <a href="https://github.com/armcade-dev/armcade-decky/blob/main/CHANGELOG.md">What changed</a></p>
     </div>
     <div class="ways">
       <div class="way main">
@@ -399,7 +420,11 @@
       </details>
       <details>
         <summary>And on a Steam Deck, or another x86 handheld?</summary>
-        <p>Armcade is built for x86_64 too: the installer, the plugin and the CLI. But it has not been validated on a Steam Deck yet, and some platforms are ARM only for now: <a href="https://github.com/armcade-dev/armcade/blob/main/docs/roadmap.md">the roadmap</a> says which.</p>
+        <p>Armcade is built for x86_64 too: the installer, the plugin and the CLI. But it has not been validated on a Steam Deck yet, and some platforms are ARM only, Switch 2 among them: <a href="https://github.com/armcade-dev/armcade/blob/main/docs/roadmap.md">the roadmap</a> says which.</p>
+      </details>
+      <details>
+        <summary>What do I need for Switch 2 games?</summary>
+        <p>An ARM handheld and your own dumps, as <code>.nup</code> files; Switch games in that format run the same way. Each game is prepared once, which takes minutes and needs 8 GB free, and its first start compiles shaders. It is experimental, and tested on the AYN Odin 3: some games play well, others barely start. <a href="https://git.eden-emu.dev/Wick3dPhant0m/BananaNative">Banana Native</a> is a project of its own, not part of Armcade.</p>
       </details>
       <details>
         <summary>Where do the games come from? Is this legal?</summary>
@@ -419,7 +444,7 @@
       </details>
       <details>
         <summary>How do I uninstall it?</summary>
-        <p>In Armcade, open Settings and choose Remove Armcade: it takes its games out of your library and deletes its emulators and its own settings. Your saved games, the emulators' settings and your keys are kept. Then uninstall the plugin in Decky. Two things stay: Decky Loader, and the <code>armcade</code> link in <code>~/.local/bin</code>, which you can delete.</p>
+        <p>In Armcade, open Settings and choose Remove Armcade: it takes its games out of your library and deletes its emulators and its own settings. Your saved games, the emulators' settings and your keys are kept. Then uninstall the plugin in Decky. Three things stay, which you can delete: Decky Loader, Armcade's collections in Steam, now empty, and the games prepared for Banana Native, in <code>~/Games/BananaNative</code>.</p>
       </details>
       <details>
         <summary>What does it cost?</summary>
