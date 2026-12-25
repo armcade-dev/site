@@ -108,6 +108,7 @@ device: <span class="ok">ready</span>
           <dt><code>--kind &lt;k&gt;</code></dt><dd>Only these kinds, comma-separated: <code>game</code>, <code>update</code>, <code>dlc</code>.</dd>
           <dt><code>--recursive=false</code></dt><dd>Only the folder itself, not its subfolders.</dd>
           <dt><code>--all</code></dt><dd>With <code>--long</code>, also the files that are not games, and why.</dd>
+          <dt><code>--group-discs</code></dt><dd>With <code>--long</code>, a multi-disc game as one item: a playlist (<code>.m3u</code>) next to its discs, written when the game first runs. For GameCube, PlayStation, Dreamcast and Sega CD.</dd>
         </dl>
 <pre class="ex"><code><span class="p">$</span> armcade games list ~/ROMs --long
 TITLE                SYSTEM  KIND    SIZE        PATH
@@ -117,11 +118,11 @@ Mario Kart 8 Deluxe  switch  update  1073741824  /home/armada/ROMs/switch/Mario 
       </article>
       <article class="cmd-ref">
         <h3><code>armcade games show &lt;path&gt;</code></h3>
-        <p>Everything about one game: what <code>--long</code> says, plus its updates and DLC, the emulator (and core) it runs with and why, its settings, and what is missing before it can be played. Nothing missing means ready. For a whole library, use <code>games list --long</code> and <code>doctor</code>.</p>
+        <p>Everything about one game: what <code>--long</code> says, plus its updates and DLC, the files an emulator made from it, the emulator (and core) it runs with and why, the others that can run it, its settings, and what is missing before it can be played. Nothing missing means ready. For a whole library, use <code>games list --long</code> and <code>doctor</code>.</p>
       </article>
       <article class="cmd-ref">
         <h3><code>armcade games use &lt;path&gt; &lt;emulator&gt;</code></h3>
-        <p>Play this game with another emulator, or with another RetroArch core. <code>run</code> installs it when missing.</p>
+        <p>Play this game with another emulator, or with another RetroArch core. <code>run</code> installs it when missing. It must read the game's file format.</p>
         <dl class="flags">
           <dt><code>--core &lt;c&gt;</code></dt><dd>The core RetroArch loads for this game.</dd>
           <dt><code>--default</code></dt><dd>Forget the game's choice: it runs with its system's again.</dd>
@@ -130,11 +131,19 @@ Mario Kart 8 Deluxe  switch  update  1073741824  /home/armada/ROMs/switch/Mario 
       </article>
       <article class="cmd-ref">
         <h3><code>armcade games copy|move &lt;path&gt; &lt;dir&gt;</code>, <code>games remove &lt;path&gt;</code></h3>
-        <p>Copy, move or delete a game with every file it is made of, and nothing else. A copy shows up only once complete; a move across drives removes the original only after the copy checks out; a choice made with <code>games use</code> follows the game.</p>
+        <p>Copy, move or delete a game with every file it is made of, and nothing else. A copy shows up only once complete; a move across drives removes the original only after the copy checks out; a choice made with <code>games use</code> follows the game. A 3DS update or DLC (<code>.cia</code>) is copied unpacked, as Azahar reads it. Removing a game also deletes what an emulator prepared from it.</p>
+        <dl class="flags">
+          <dt><code>--extras</code></dt><dd>With <code>remove</code>, also the game's updates and DLC.</dd>
+          <dt><code>--keep-generated</code></dt><dd>With <code>remove</code>, keep what an emulator prepared from the game.</dd>
+        </dl>
 <pre class="ex"><code><span class="p">$</span> armcade games move ~/ROMs/gc/Ikaruga.rvz /run/media/armada/SD/ROMs/gc
 copying Ikaruga: 10%
 …
 copying Ikaruga: 100%</code></pre>
+      </article>
+      <article class="cmd-ref">
+        <h3><code>armcade games prepare &lt;path&gt;</code></h3>
+        <p>Prepare a game for an emulator that needs it, once: Banana Native, which runs Switch 2 games, and Switch games in <code>.nup</code> files. It rewrites the game's code and translates its shaders, which takes minutes and needs 8 GiB free, and installs the emulator when missing. Until then the game has <code>game_not_prepared</code> as its problem, and again after an update of the game, or one of the emulator that changes its shaders. One game is prepared at a time, with none of that emulator's running.</p>
       </article>
     </section>
 
@@ -175,7 +184,7 @@ snes    retroarch  default  snes9x    default</code></pre>
           <dt><code>--default</code></dt><dd>Back to the default for the device.</dd>
         </dl>
       </article>
-      <p class="note">Systems: <code>switch</code> <code>gc</code> <code>wii</code> <code>ps2</code> <code>ps3</code> <code>psp</code> <code>psx</code> <code>nds</code> <code>n3ds</code> <code>xbox360</code> <code>nes</code> <code>snes</code> <code>gb</code> <code>gbc</code> <code>gba</code> <code>n64</code> <code>virtualboy</code> <code>megadrive</code> <code>mastersystem</code> <code>gamegear</code> <code>sg-1000</code> <code>segacd</code> <code>sega32x</code> <code>dreamcast</code> <code>xbox</code> <code>pcengine</code> <code>atari2600</code> <code>atari7800</code> <code>atarilynx</code> <code>ngp</code> <code>ngpc</code> <code>wonderswan</code> <code>wonderswancolor</code>.</p>
+      <p class="note">Systems: <code>switch</code> <code>switch2</code> <code>gc</code> <code>wii</code> <code>ps2</code> <code>ps3</code> <code>psp</code> <code>psx</code> <code>nds</code> <code>n3ds</code> <code>xbox360</code> <code>nes</code> <code>snes</code> <code>gb</code> <code>gbc</code> <code>gba</code> <code>n64</code> <code>virtualboy</code> <code>megadrive</code> <code>mastersystem</code> <code>gamegear</code> <code>sg-1000</code> <code>segacd</code> <code>sega32x</code> <code>dreamcast</code> <code>xbox</code> <code>pcengine</code> <code>atari2600</code> <code>atari7800</code> <code>atarilynx</code> <code>ngp</code> <code>ngpc</code> <code>wonderswan</code> <code>wonderswancolor</code>.</p>
     </section>
 
     <section id="emulators">
@@ -204,7 +213,7 @@ snes    retroarch  default  snes9x    default</code></pre>
       </article>
       <article class="cmd-ref">
         <h3><code>armcade emulators open &lt;name&gt;</code></h3>
-        <p>Start an emulator with no game, on its own menus, for what armcade has no setting for, such as a Wii Remote's buttons. It reads the same settings its games do, and is installed when missing.</p>
+        <p>Start an emulator with no game, on its own menus, for what armcade has no setting for, such as a Wii Remote's buttons. It reads the same settings its games do, and is installed when missing. Banana Native has no such menus.</p>
       </article>
       <article class="cmd-ref">
         <h3><code>armcade emulators files list|add &lt;name&gt;</code></h3>
@@ -227,7 +236,7 @@ firmware    yes       -          Switch firmware: a folder of NCA files, or a zi
         <p>An emulator's settings, read from and written to its own config files, without opening it. <code>specs</code> lists them with the values each takes; every emulator offers its own. <code>--emulator dolphin</code> means the build that runs its games; a build's name, such as <code>dolphin-flatpak</code>, that build's own settings.</p>
         <dl class="flags">
           <dt><code>--game &lt;path&gt;</code></dt><dd>The game's own settings, over the emulator's, in the build that runs it.</dd>
-          <dt><code>--system &lt;s&gt;</code></dt><dd>For a setting each system holds apart, such as Dolphin's GameCube and Wii languages.</dd>
+          <dt><code>--system &lt;s&gt;</code></dt><dd>For a setting each system holds apart, such as Dolphin's GameCube and Wii languages, or Banana Native's console mode for Switch and Switch 2.</dd>
           <dt><code>--core &lt;c&gt;</code></dt><dd>A RetroArch core's own settings.</dd>
         </dl>
 <pre class="ex"><code><span class="p">$</span> armcade config specs --emulator dolphin
@@ -254,6 +263,7 @@ render_scale = 3</code></pre>
         <p>Lists games as <code>games list --long</code> does, games only, each with the hash RetroAchievements knows its dump by and its console there, without the network. A game whose system has no achievements or whose format cannot be hashed (<code>.rvz</code>) shows up with <code>ra_unsupported</code> as its problem, one that fails to hash with <code>ra_unhashable</code>, and the scan goes on. Hashing can read a whole disc, so each hash is kept until the game's file changes.</p>
         <dl class="flags">
           <dt><code>--recursive=false</code></dt><dd>Only the folder itself, not its subfolders.</dd>
+          <dt><code>--group-discs</code></dt><dd>A multi-disc game as one item, as in <code>games list</code>.</dd>
         </dl>
       </article>
       <article class="cmd-ref">
@@ -261,6 +271,7 @@ render_scale = 3</code></pre>
         <p>A library's view: what <code>ra hash</code> gives, plus the RetroAchievements game each hash belongs to and, signed in, your progress on it. It only reads, so you are never shown as playing, and makes one request of each kind per console. A game found by no hash has <code>ra_dump_unknown</code>. A console's games are kept for 7 days and your progress for 5 minutes; they stand in offline, with <code>download_failed</code> or <code>auth_failed</code> (the token was refused) as the problem. After a failure, no request that fails the same way is made again.</p>
         <dl class="flags">
           <dt><code>--recursive=false</code></dt><dd>Only the folder itself, not its subfolders.</dd>
+          <dt><code>--group-discs</code></dt><dd>A multi-disc game as one item, as in <code>games list</code>.</dd>
         </dl>
 <pre class="ex"><code><span class="p">$</span> armcade --json ra list ~/ROMs/snes
 {"path": "/home/armada/ROMs/snes/Super Mario World (USA).sfc", "system": "snes", "console": 3,
@@ -347,6 +358,15 @@ render_scale = 3</code></pre>
           <tr><td><code>core_missing</code></td><td>emulator, core</td><td>A RetroArch core is not installed</td></tr>
           <tr><td><code>emulator_unmanaged</code></td><td>emulator, install</td><td>An emulator installed outside armcade, by the system or as a Flatpak: install, update or remove it there</td></tr>
           <tr><td><code>emulator_unsupported</code></td><td>emulator, system or arch</td><td>No emulator runs that system on this device</td></tr>
+          <tr><td><code>format_unsupported</code></td><td>system, format, arch or emulator</td><td>The emulator does not read games in that file format, or none on this device does</td></tr>
+          <tr><td><code>game_not_prepared</code></td><td>path, pack, emulator</td><td>The game must be prepared first: <code>games prepare</code></td></tr>
+          <tr><td><code>game_unsupported</code></td><td>path, title_id, emulator</td><td>The installed build of the emulator does not run that game</td></tr>
+          <tr><td><code>game_name_invalid</code></td><td>path, title_id, emulator</td><td>A file to prepare without its title ID in its name, as <code>[title ID]</code></td></tr>
+          <tr><td><code>game_running</code></td><td>emulator</td><td>A prepare while a game of that emulator runs: close it first</td></tr>
+          <tr><td><code>prepare_busy</code></td><td>emulator</td><td>A game is being prepared for that emulator: wait until it ends</td></tr>
+          <tr><td><code>prepare_failed</code></td><td>path, emulator, log</td><td>The emulator's own tools could not prepare the game</td></tr>
+          <tr><td><code>prepare_unsupported</code></td><td>path, emulator</td><td>A game that needs no preparing</td></tr>
+          <tr><td><code>open_unsupported</code></td><td>emulator</td><td>An emulator with no menus a controller can drive</td></tr>
           <tr><td><code>arch_mismatch</code></td><td>emulator, expected, actual</td><td>A build for another processor</td></tr>
           <tr><td><code>invalid_file</code></td><td>emulator and core, key and path, or file</td><td>A file that is not what it should be, or does not match its checksum</td></tr>
           <tr><td><code>version_invalid</code></td><td>version</td><td>A version name that cannot be a file name</td></tr>
