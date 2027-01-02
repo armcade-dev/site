@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }}</title>
+{% if description %}<meta name="description" content="{{ description }}">
+{% endif %}<meta name="color-scheme" content="dark light">
+{% if not bare %}<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ page.url | absolute }}">
+{% if image %}<meta property="og:image" content="{{ image | absolute }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ imageAlt }}">
+<meta name="twitter:card" content="summary_large_image">
+{% endif %}{% endif %}<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Pixelify+Sans:wght@500&family=Space+Grotesk:wght@700&display=swap">
+<link rel="stylesheet" href="/style.css">
+{% for name in scripts %}<script src="/{{ name }}.js" defer></script>
+{% endfor %}</head>
+<body>
+{% if not bare %}
+<a class="skip" href="#main">Skip to the content</a>
+
+{% include "mark.svg" %}
+
+{% include "nav.njk" %}
+{% endif %}
+{{ content | safe }}
+{% if not bare %}
+{% include "footer.njk" %}
+{% endif %}
+</body>
+</html>

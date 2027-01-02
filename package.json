@@ -3,11 +3,14 @@
   "private": true,
   "license": "GPL-3.0-only",
   "scripts": {
-    "dev": "wrangler dev --var LOCAL:1",
-    "check": "wrangler deploy --dry-run",
-    "deploy": "wrangler deploy"
+    "build": "eleventy",
+    "dev": "npm run build && (eleventy --watch & wrangler dev --var LOCAL:1)",
+    "check": "npm run build && wrangler deploy --dry-run",
+    "deploy": "npm run build && wrangler deploy"
   },
   "devDependencies": {
+    "@11ty/eleventy": "3.2.0",
+    "@11ty/eleventy-plugin-rss": "4.0.1",
     "wrangler": "4.170.0"
   }
 }

@@ -5,8 +5,9 @@ how to work on it.
 
 ## What this is
 
-[armcade.dev](https://armcade.dev): the landing page (`public/index.html`), the CLI reference (`public/cli.html`)
-and the installer (`public/install`), served by a Cloudflare Worker with static assets. No build step.
+[armcade.dev](https://armcade.dev): the landing page (`src/index.njk`), the CLI reference (`src/cli.njk`) and the
+installer (`public/install`). Eleventy builds `src/` and copies `public/` into `_site/`, which a Cloudflare Worker serves
+as static assets. Nothing runs at request time but `worker/index.js`.
 
 ## Page
 
@@ -57,7 +58,7 @@ and the installer (`public/install`), served by a Cloudflare Worker with static 
   that API is internal and undocumented, so any failure falls back to copying the plugin with sudo.
 - Every Armcade download is checked against its release's `SHA256SUMS`. Ask before installing anything that is not
   Armcade (Decky Loader); `-y` answers yes for runs without a terminal.
-- `src/worker.js` runs only at `/` and `/media/`. At `/`, curl and wget get the installer over https, and over plain
+- `worker/index.js` runs only at `/` and `/media/`. At `/`, curl and wget get the installer over https, and over plain
   http only a notice to use https. At `/media/` it serves byte ranges, which static assets do not, so videos seek.
   Static assets cap a file at 25 MiB.
 - Test each path before merging: with Decky, Steam without Decky (yes, no, no terminal, `-y`, no password), without
@@ -68,7 +69,7 @@ and the installer (`public/install`), served by a Cloudflare Worker with static 
 
 ```sh
 npm ci
-npm run check    # what CI runs: wrangler deploy --dry-run
+npm run check    # what CI runs: the build and wrangler deploy --dry-run
 npm run dev      # local preview
 ```
 

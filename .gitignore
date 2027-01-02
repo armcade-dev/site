@@ -1,5 +1,7 @@
 node_modules/
 .wrangler/
+_site/
+.DS_Store
 # Local secrets: never commit. CI reads its own from GitHub Actions secrets.
 .dev.vars*
 .env*
