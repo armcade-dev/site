@@ -26,6 +26,20 @@ scripts: [copy]
       <h1>Command reference</h1>
       <p class="lead">Every command, what it does and how to call it. A game is its file: armcade keeps no list of games, so every command takes the game's path. <code>armcade help &lt;command&gt;</code> says the same in the terminal.</p>
     </header>
+    <pre class="session" tabindex="0" aria-label="An example session with the armcade command"><code><span class="cmd"><span class="p">$</span> armcade doctor</span>
+<span class="head">SYSTEM  EMULATOR     STATUS</span>
+switch  eden         <span class="ok">ready</span>
+gc      dolphin      <span class="ok">ready</span>
+ps2     armsx2       <span class="ok">ready</span>
+psx     duckstation  <span class="bad">DuckStation needs system files: bios</span>
+
+<span class="cmd"><span class="p">$</span> armcade run ~/ROMs/snes/&quot;ActRaiser (USA).zip&quot;</span>
+downloading RetroArch 1.22.2: 100%
+downloading RetroArch's core snes9x 2026-12-04: 100%
+<span class="head"># the game starts: fullscreen, player 1 on Steam's pad</span>
+
+<span class="cmd"><span class="p">$</span> armcade config set render_scale 3 --emulator dolphin</span>
+render_scale = 3</code></pre>
 
     <section id="start">
       <h2>Start</h2>

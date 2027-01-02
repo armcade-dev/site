@@ -5,8 +5,10 @@ retro games in the Steam library of ARM handhelds. [Discord](https://discord.gg/
 
 | URL | What |
 |---|---|
-| [armcade.dev](https://armcade.dev) | What Armcade does and how it works: the Steam plugin and the CLI |
+| [armcade.dev](https://armcade.dev) | What Armcade is, and how to install it |
+| [armcade.dev/features](https://armcade.dev/features) | What it does, in detail |
 | [armcade.dev/systems](https://armcade.dev/systems) | Every system: what runs it, its files, what you add |
+| [armcade.dev/faq](https://armcade.dev/faq) | Every question, and what the installer does |
 | [armcade.dev/cli](https://armcade.dev/cli) | The CLI reference |
 | `curl -fsS https://armcade.dev \| sh` | The installer: the plugin (and Decky Loader, if you say so), or the CLI on its own |
 | [armcade.dev/install-armcade.desktop](https://armcade.dev/install-armcade.desktop) | The same installer for desktop mode: opened from the file manager, it runs the `curl` line in a terminal |

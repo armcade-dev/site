@@ -5,7 +5,7 @@ how to work on it.
 
 ## What this is
 
-[armcade.dev](https://armcade.dev): the landing page (`src/index.njk`), the CLI reference (`src/cli.njk`) and the
+[armcade.dev](https://armcade.dev): the landing page (`src/index.njk`) and the pages it leads to, the CLI reference (`src/cli.njk`) and the
 installer (`public/install`). Eleventy builds `src/` and copies `public/` into `_site/`, which a Cloudflare Worker serves
 as static assets. Nothing runs at request time but `worker/index.js`.
 
@@ -42,8 +42,10 @@ as static assets. Nothing runs at request time but `worker/index.js`.
 - Nothing to press is smaller than 44px. What a script changes on the page is said in a `role="status"`.
 - A phone cannot run the installer: there `send.js` turns the download into "Send to my handheld" (the share sheet,
   or the page's address copied). Without the script the download stays.
-- The version and date by the hero's button and in Install are written by hand, from the two changelogs: update
-  them with each release.
+- The landing says what Armcade is, that it can be trusted and how to install it; detail goes to `/features`, `/systems`
+  and `/faq`. Its anchors (`#features`, `#systems`, `#switch-2`, `#film`, `#install`, `#faq`) are linked from posts out
+  there: they stay. The questions it shares with `/faq` are in `src/_includes/questions.njk`.
+- `src/_data/site.js` holds the current versions and their date, from the two changelogs: update it with each release.
 - `src/_data/systems.js` holds every system, what runs it and what it needs: `/systems`, the landing's names and their
   count come from it. Update it with each release that adds or changes one; only what is released goes in.
 - Facts about the CLI, the plugin and the installer (commands, output, settings, paths, what uninstalling removes)
