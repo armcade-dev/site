@@ -10,6 +10,10 @@ export default function (config) {
   config.addFilter("readableDate", (date) =>
     new Date(date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }),
   );
+  const byRelease = (a, b) => b.data.released - a.data.released;
+  config.addCollection("posts", (pages) => pages.getFilteredByGlob("src/blog/*.md").sort(byRelease));
+  config.addFilter("lastChange", (posts) => new Date(Math.max(...posts.map((p) => p.data.updated ?? p.data.published))));
+  config.addFilter("headingOf", (posts, url) => posts.find((post) => post.url === url).data.heading);
   config.addFilter("rest", (list) => list.slice(1));
   return {
     dir: { input: "src", output: "_site" },

@@ -63,13 +63,13 @@ const makers = [
     name: "Microsoft",
     systems: [
       classic({
-        id: "xbox", name: "Xbox", year: 2001, files: "iso, chd",
+        id: "xbox", post: "/blog/xbox-and-xbox-360-games", name: "Xbox", year: 2001, files: "iso, chd",
         cores: ["hakuX-lr"],
         achievements: false,
         notes: ["Its core, hakuX-lr, comes from its own project. On x86_64 it needs KVM and has not been tested."],
       }),
       {
-        id: "xbox360", name: "Xbox 360", year: 2005, files: "iso, zar, or the folder of an extracted disc",
+        id: "xbox360", post: "/blog/xbox-360-xendroid-sega-saturn", name: "Xbox 360", year: 2005, files: "iso, zar, or the folder of an extracted disc",
         arm: [e.xendroid, e.xenia], x86: [e.xenia], needs: "Nothing", achievements: false,
         notes: [
           "Xendroid+ is made for Adreno GPUs, the ones in Snapdragon handhelds. It shares profiles and saves with Xenia Edge, but not settings.",
@@ -122,7 +122,7 @@ const makers = [
         ],
       },
       {
-        id: "switch2", name: "Nintendo Switch 2", year: 2025, files: "nup",
+        id: "switch2", post: "/blog/switch-2-games", name: "Nintendo Switch 2", year: 2025, files: "nup",
         arm: [e.banana], x86: [], x86Note: "No, ARM only", needs: "Nothing", achievements: false, experimental: true,
         notes: [
           "Only the games Banana Native supports: some play well, others barely start. Its page lists them.",
@@ -188,7 +188,7 @@ const makers = [
         cores: ["PicoDrive"],
       }),
       classic({
-        id: "saturn", name: "Saturn", year: 1994, files: "chd, cue",
+        id: "saturn", post: "/blog/xbox-360-xendroid-sega-saturn", name: "Saturn", year: 1994, files: "chd, cue",
         cores: ["Beetle Saturn", "YabaSanshiro"],
         needs: "A BIOS, of your games' region",
         notes: [DISCS, "YabaSanshiro takes a BIOS of any region, and runs the first disc alone."],

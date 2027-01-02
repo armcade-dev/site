@@ -60,6 +60,9 @@ description: "The consoles Armcade runs on ARM handhelds and x86_64: which emula
         {%- for note in system.notes %}
         <p>{{ note }}</p>
         {%- endfor %}
+        {%- if system.post %}
+        <a class="more" href="{{ system.post }}">{{ collections.posts | headingOf(system.post) }}</a>
+        {%- endif %}
       </article>
       {%- endfor %}
     </section>

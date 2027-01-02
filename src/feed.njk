@@ -1,0 +1,25 @@
+---
+layout: false
+permalink: /feed.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+  <title>Armcade</title>
+  <subtitle>What each release brings</subtitle>
+  <id>https://armcade.dev/blog</id>
+  <link href="https://armcade.dev/feed.xml" rel="self"/>
+  <link href="https://armcade.dev/blog"/>
+  <updated>{{ collections.posts | lastChange | isoDate }}T00:00:00Z</updated>
+  <author><name>Armcade</name></author>
+  {%- for post in collections.posts %}
+  <entry>
+    <title>{{ post.data.title }}</title>
+    <id>{{ post.url | absolute }}</id>
+    <link href="{{ post.url | absolute }}"/>
+    <published>{{ post.data.published | isoDate }}T00:00:00Z</published>
+    <updated>{{ (post.data.updated or post.data.published) | isoDate }}T00:00:00Z</updated>
+    <summary>{{ post.data.description }}</summary>
+  </entry>
+  {%- endfor %}
+</feed>

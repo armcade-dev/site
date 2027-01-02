@@ -35,6 +35,7 @@ function checkLink(from, href) {
 }
 
 const sitemap = readFileSync(join(ROOT, "sitemap.xml"), "utf8");
+const feed = readFileSync(join(ROOT, "feed.xml"), "utf8");
 const seen = { title: new Map(), description: new Map() };
 
 for (const [path, { html, ids, count }] of pages) {
@@ -75,6 +76,7 @@ for (const [path, { html, ids, count }] of pages) {
   if (!card) error("no og:image");
   else checkLink(path, card);
   if (!sitemap.includes(`<loc>${address}</loc>`)) error("not in sitemap.xml");
+  if (path.startsWith("/blog/") && !feed.includes(`<id>${address}</id>`)) error("not in feed.xml");
 }
 
 for (const [, address] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) checkLink("/sitemap.xml", address);

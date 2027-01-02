@@ -1,0 +1,44 @@
+---
+layout: base.njk
+---
+<main class="wrap post" id="main">
+  <article>
+    <header class="post-head">
+      <p class="label">Armcade {{ cli }}</p>
+      <h1>{{ heading }}</h1>
+      <p class="note">Published <time datetime="{{ published | isoDate }}">{{ published | readableDate }}</time>{% if updated %} · Updated <time datetime="{{ updated | isoDate }}">{{ updated | readableDate }}</time>{% endif %} · Released {{ released | readableDate }} · Plugin {{ plugin }}</p>
+    </header>
+    <div class="prose">
+{{ content | safe }}
+      <h2>Get it</h2>
+      <p>Already have Armcade? The newest version is in its quick access panel, under Updates. New here? <a href="/#install">Install it from desktop mode</a>. Then tell us on <a href="https://discord.gg/xChZfWQVYz">Discord</a> which game you tried, on what device and how it ran.</p>
+      <p>Release notes: <a href="https://github.com/armcade-dev/armcade/releases/tag/v{{ cli }}">armcade {{ cli }}</a> and <a href="https://github.com/armcade-dev/armcade-decky/releases/tag/v{{ plugin }}">plugin {{ plugin }}</a>.</p>
+      <p class="note">Armcade includes no games, BIOS, keys or firmware and downloads none: bring dumps of the games and consoles you own. It is free software, <a href="/faq#ai">built with help from an AI coding assistant</a>, and not affiliated with the console makers or the emulator projects.</p>
+    </div>
+  </article>
+  <p class="onward"><a class="more" href="/blog">All the releases</a></p>
+</main>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": {{ heading | dump | safe }},
+      "description": {{ description | dump | safe }},
+      "image": "{{ image | absolute }}",
+      "url": "{{ page.url | absolute }}",
+      "datePublished": "{{ published | isoDate }}",
+      "dateModified": "{{ (updated or published) | isoDate }}",
+      "author": { "@type": "Organization", "name": "Armcade", "url": "https://armcade.dev/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Blog", "item": "https://armcade.dev/blog" },
+        { "@type": "ListItem", "position": 2, "name": {{ heading | dump | safe }} }
+      ]
+    }
+  ]
+}
+</script>

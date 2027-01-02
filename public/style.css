@@ -261,6 +261,30 @@ footer { display: flex; flex-direction: column; gap: 24px; padding-block: 40px 4
 .devices .note { margin-top: 32px; }
 .devices .note + .armada { margin-top: 12px; }
 
+/* The blog: its list, and a post */
+.blog { padding-bottom: 96px; }
+.posts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 32px; margin-top: clamp(40px, 5vw, 72px); }
+.posts li { display: flex; flex-direction: column; gap: 10px; }
+.posts li:first-child { grid-column: 1 / -1; }
+.posts a { display: flex; flex-direction: column; gap: 10px; color: var(--ink); text-decoration: none; }
+.posts img { width: 100%; height: auto; margin-bottom: 6px; border: 1px solid var(--line); border-radius: var(--radius-lg); }
+.posts a:hover h2 { color: var(--accent); }
+.posts p { max-width: 60ch; color: var(--muted); }
+.post { padding-block: clamp(48px, 7vw, 96px); }
+.post article { max-width: 760px; margin-inline: auto; }
+.post-head { display: flex; flex-direction: column; gap: 20px; }
+.prose { margin-top: 32px; font-size: 18px; line-height: 29px; }
+.prose > * + * { margin-top: 20px; }
+.prose h2 { margin-top: 48px; }
+.prose ul { padding-left: 1.2em; list-style: disc; }
+.prose li + li { margin-top: 8px; }
+.prose li::marker { color: var(--accent); }
+.prose .note { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); }
+.prose figure { margin-block: 32px; }
+.prose .still img { width: 100%; height: auto; border-radius: var(--radius-lg); }
+.prose .still img + img { margin-top: 12px; }
+.prose figcaption { margin-top: 12px; }
+
 /* Page not found (404.html) */
 .notfound { display: flex; flex-direction: column; align-items: center; gap: 24px; padding-block: 20vh; text-align: center; }
 
@@ -346,6 +370,7 @@ th { font: 500 12px/16px var(--font-body); letter-spacing: .08em; text-transform
   .hero .actions .button, .get .button { width: 100%; }
   .chapter-head, .chapter-head.sides { align-items: flex-start; text-align: left; }
   .also h2, .yours h2, .faq h2, .faq .lead, .onward { text-align: left; }
+  .posts { grid-template-columns: minmax(0, 1fr); }
   .page-head { align-items: flex-start; text-align: left; }
   .fix p { text-align: left; }
   .choice .setting { display: none; }
