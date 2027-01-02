@@ -1,0 +1,24 @@
+---
+title: "Armcade blog: what each release brings"
+description: "Armcade's releases, told by what you can play and do with them: Xbox 360, Switch 2, RetroAchievements in Steam, Sega Saturn and more on ARM handhelds."
+---
+<main class="wrap blog" id="main">
+  <header class="page-head">
+    <p class="label">Blog</p>
+    <h1>What each release&nbsp;brings.</h1>
+    <p class="lead">New consoles to play, and better ways to play the ones you&nbsp;have.</p>
+    <p class="note"><a href="/feed.xml">Follow by RSS</a></p>
+  </header>
+  <ol class="posts" reversed>
+    {%- for post in collections.posts %}
+    <li>
+      <a href="{{ post.url }}">
+        <img src="{{ post.data.image }}" width="1200" height="630"{% if not loop.first %} loading="lazy"{% endif %} decoding="async" alt="">
+        <span class="note">Armcade {{ post.data.cli }} · Released {{ post.data.released | readableDate }}</span>
+        <h2>{{ post.data.heading }}</h2>
+      </a>
+      <p>{{ post.data.description }}</p>
+    </li>
+    {%- endfor %}
+  </ol>
+</main>

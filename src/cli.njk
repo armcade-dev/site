@@ -1,62 +1,9 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>armcade CLI reference</title>
-<meta name="description" content="Every armcade command: recognise games, run them, install emulators, change their settings, and the JSON output for scripts.">
-<meta name="color-scheme" content="dark light">
-<meta property="og:title" content="armcade CLI reference">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://armcade.dev/cli">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Pixelify+Sans:wght@500&family=Space+Grotesk:wght@700&display=swap">
-<link rel="stylesheet" href="/style.css">
-<script src="/copy.js" defer></script>
-</head>
-<body>
-
-<svg class="defs" width="0" height="0" aria-hidden="true">
-  <defs>
-    <linearGradient id="sunset" gradientUnits="userSpaceOnUse" x1="0" y1="4" x2="0" y2="62">
-      <stop offset="0" stop-color="#ffd23f"/><stop offset=".4" stop-color="#ff7a3d"/>
-      <stop offset=".72" stop-color="#ff3d7f"/><stop offset="1" stop-color="#9b3dff"/>
-    </linearGradient>
-    <mask id="horizon" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
-      <rect width="64" height="64" fill="#fff"/>
-      <g fill="none" stroke="#000">
-        <path d="M-2 31.1 Q32 38.6 66 31.1" stroke-width="1.2"/><path d="M-2 37.3 Q32 44.8 66 37.3" stroke-width="1.6"/>
-        <path d="M-2 43.5 Q32 51 66 43.5" stroke-width="2.1"/><path d="M-2 49.8 Q32 57.3 66 49.8" stroke-width="2.6"/>
-        <path d="M-2 55.6 Q32 63.1 66 55.6" stroke-width="3"/>
-      </g>
-    </mask>
-    <symbol id="mark" viewBox="0 0 64 64">
-      <path d="M8 56 L32 10 L56 56" fill="none" stroke="url(#sunset)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" mask="url(#horizon)"/>
-      <polygon points="26,38 26,56 42,47" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
-    </symbol>
-  </defs>
-</svg>
-
-<header class="nav">
-  <div class="wrap nav-row">
-    <a class="lockup" href="/" aria-label="Armcade, home">
-      <svg width="32" height="32" aria-hidden="true"><use href="#mark"/></svg>
-      <span class="wordmark">armcade</span>
-    </a>
-    <nav class="nav-links" aria-label="Site">
-      <a href="/#features">Features</a>
-      <a href="/#systems">Systems</a>
-      <a href="/cli" aria-current="page">CLI</a>
-      <a href="https://discord.gg/xChZfWQVYz">Discord</a>
-      <a href="https://github.com/armcade-dev/armcade">GitHub</a>
-      <a class="nav-cta" href="/#install">Install</a>
-    </nav>
-  </div>
-</header>
-
-<main class="wrap ref">
+---
+title: "Armcade CLI reference: every command, with examples"
+description: "Every armcade command: recognise games, run them, install emulators, change their settings, and the JSON output for scripts."
+scripts: [copy]
+---
+<main class="wrap ref" id="main">
   <aside class="ref-toc" aria-label="On this page">
     <p class="label">Reference</p>
     <ol>
@@ -79,6 +26,20 @@
       <h1>Command reference</h1>
       <p class="lead">Every command, what it does and how to call it. A game is its file: armcade keeps no list of games, so every command takes the game's path. <code>armcade help &lt;command&gt;</code> says the same in the terminal.</p>
     </header>
+    <pre class="session" tabindex="0" aria-label="An example session with the armcade command"><code><span class="cmd"><span class="p">$</span> armcade doctor</span>
+<span class="head">SYSTEM  EMULATOR     STATUS</span>
+switch  eden         <span class="ok">ready</span>
+gc      dolphin      <span class="ok">ready</span>
+ps2     armsx2       <span class="ok">ready</span>
+psx     duckstation  <span class="bad">DuckStation needs system files: bios</span>
+
+<span class="cmd"><span class="p">$</span> armcade run ~/ROMs/snes/&quot;ActRaiser (USA).zip&quot;</span>
+downloading RetroArch 1.22.2: 100%
+downloading RetroArch's core snes9x 2026-12-04: 100%
+<span class="head"># the game starts: fullscreen, player 1 on Steam's pad</span>
+
+<span class="cmd"><span class="p">$</span> armcade config set render_scale 3 --emulator dolphin</span>
+render_scale = 3</code></pre>
 
     <section id="start">
       <h2>Start</h2>
@@ -398,15 +359,3 @@ render_scale = 3</code></pre>
     </section>
   </div>
 </main>
-
-<footer class="wrap">
-  <a class="support" href="https://ko-fi.com/armcade">
-    <picture><source srcset="/kofi-on-light.png" media="(prefers-color-scheme: light)"><img src="/kofi-on-dark.png" alt="" width="73" height="48"></picture>
-    <span class="support-text"><strong>Support Armcade</strong> <span>Armcade is free and open source, built in my spare time.</span></span>
-    <span class="support-go">Support on Ko&#8209;fi</span>
-  </a>
-  <p>Free software under the <a href="https://github.com/armcade-dev/armcade/blob/main/LICENSE">GNU GPL v3</a> · <a href="https://github.com/armcade-dev">GitHub</a> · <a href="https://discord.gg/xChZfWQVYz">Discord</a> · Not affiliated with Valve, Nintendo, Sony or the emulator projects.</p>
-</footer>
-
-</body>
-</html>
