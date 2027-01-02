@@ -12,7 +12,9 @@ as static assets. Nothing runs at request time but `worker/index.js`.
 ## Page
 
 - `_headers` sets a strict Content-Security-Policy: no inline `<style>`, `style=""` or `<script>`. Styles go in
-  `public/style.css`; scripts only as files from this site, and the page must work without them.
+  `public/style.css`; scripts only as files from this site, and the page must work without them. JSON-LD is data, which
+  the policy does not block: the one `<script>` allowed inline.
+- Every page has its own title (60 characters or fewer) and description (155 or fewer): the check says when not.
 - Follow the [brand guide](brand/design-system/project/README.md):
   - Dark theme first; neutrals do the work. The sunset gradient only on the mark and at most one hero element.
   - The horizon cut once per page; no shadows or glows.
@@ -69,7 +71,7 @@ as static assets. Nothing runs at request time but `worker/index.js`.
 
 ```sh
 npm ci
-npm run check    # what CI runs: the build and wrangler deploy --dry-run
+npm run check    # what CI runs: the build, scripts/check-site.mjs (titles, links, CSP, sitemap), wrangler deploy --dry-run
 npm run dev      # local preview
 ```
 

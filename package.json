@@ -5,7 +5,7 @@
   "scripts": {
     "build": "eleventy",
     "dev": "npm run build && (eleventy --watch & wrangler dev --var LOCAL:1)",
-    "check": "npm run build && wrangler deploy --dry-run",
+    "check": "npm run build && node scripts/check-site.mjs && wrangler deploy --dry-run",
     "deploy": "npm run build && wrangler deploy"
   },
   "devDependencies": {

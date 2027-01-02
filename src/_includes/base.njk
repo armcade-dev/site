@@ -6,16 +6,18 @@
 <title>{{ title }}</title>
 {% if description %}<meta name="description" content="{{ description }}">
 {% endif %}<meta name="color-scheme" content="dark light">
-{% if not bare %}<meta property="og:title" content="{{ title }}">
+{% if not bare %}<link rel="canonical" href="{{ page.url | absolute }}">
+<meta property="og:site_name" content="Armcade">
+<meta property="og:title" content="{{ ogTitle or title }}">
 <meta property="og:description" content="{{ description }}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{{ 'article' if released else 'website' }}">
 <meta property="og:url" content="{{ page.url | absolute }}">
-{% if image %}<meta property="og:image" content="{{ image | absolute }}">
+<meta property="og:image" content="{{ image | absolute }}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{{ imageAlt }}">
 <meta name="twitter:card" content="summary_large_image">
-{% endif %}{% endif %}<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+{% endif %}<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Pixelify+Sans:wght@500&family=Space+Grotesk:wght@700&display=swap">
