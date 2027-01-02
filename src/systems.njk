@@ -1,0 +1,68 @@
+---
+title: "Armcade: supported systems and emulators on ARM handhelds"
+description: "The consoles Armcade runs on ARM handhelds and x86_64: which emulator each one uses, the files it takes, and whether it needs a BIOS, keys or firmware."
+---
+{% macro names(list, otherwise) %}{% for emulator in list %}{{ ", " if not loop.first }}{{ emulator.name }}{% else %}{{ otherwise }}{% endfor %}{% endmacro -%}
+{% macro links(list, otherwise) %}{% for emulator in list %}{{ ", or " if not loop.first }}<a href="{{ emulator.url }}">{{ emulator.name }}</a>{% else %}{{ otherwise }}{% endfor %}{% endmacro -%}
+<main class="wrap ref" id="main">
+  <aside class="ref-toc" aria-label="On this page">
+    <p class="label">Systems</p>
+    <ol>
+      <li><a href="#table">All of them</a></li>
+      {%- for maker in systems.makers %}
+      <li><a href="#{{ maker.name | slugify }}">{{ maker.name }}</a></li>
+      {%- endfor %}
+    </ol>
+  </aside>
+
+  <div class="ref-body">
+    <header class="ref-intro">
+      <p class="label">{{ systems.count }} systems</p>
+      <h1>Supported systems and emulators</h1>
+      <p class="lead">Add a game and Armcade installs what runs it, sets it up and keeps it up to date. This is what it picks for each console, and what you can pick instead, for a whole system or for one game.</p>
+      <p class="note">Armcade is made for ARM handhelds. It is built for x86_64 too, the processors of a Steam Deck or a PC, but not tested on a Steam Deck yet. Games, BIOS, keys and firmware are yours to add, from the consoles you own: Armcade includes none and downloads none.</p>
+    </header>
+
+    <section id="table">
+      <h2>Every system at a glance</h2>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Systems and emulators">
+        <table class="systems-table">
+          <thead><tr><th scope="col">System</th><th scope="col">On ARM</th><th scope="col">On x86_64</th><th scope="col">You add</th><th scope="col">RetroAchievements</th></tr></thead>
+          {%- for maker in systems.makers %}
+          <tbody>
+            <tr class="maker"><th colspan="5" scope="rowgroup">{{ maker.name }}</th></tr>
+            {%- for system in maker.systems %}
+            <tr><th scope="row"><a href="#{{ system.id }}">{{ system.name }}</a>{% if system.experimental %} <span class="alias">Experimental</span>{% endif %}</th><td>{{ names(system.arm) }}</td><td>{{ names(system.x86, system.x86Note) }}</td><td>{{ system.needs }}</td><td>{{ "Yes" if system.achievements else "No" }}</td></tr>
+            {%- endfor %}
+          </tbody>
+          {%- endfor %}
+        </table>
+      </div>
+      <p class="note">The first emulator is the one Armcade uses unless you choose another.</p>
+    </section>
+    {%- for maker in systems.makers %}
+
+    <section id="{{ maker.name | slugify }}">
+      <h2>{{ maker.name }}</h2>
+      {%- for system in maker.systems %}
+      <article class="system" id="{{ system.id }}">
+        <h3>{{ system.name }} <span class="year">{{ system.year }}</span>{% if system.experimental %} <span class="alias">Experimental</span>{% endif %}</h3>
+        <dl class="flags">
+          <dt>On ARM</dt><dd>{{ links(system.arm) }}</dd>
+          <dt>On x86_64</dt><dd>{{ links(system.x86, system.x86Note) }}</dd>
+          {%- if system.cores %}
+          <dt>RetroArch cores</dt><dd>{{ system.cores[0] }} by default{% if system.cores.length > 1 %}; also {{ system.cores | rest | join(", ") }}{% endif %}</dd>
+          {%- endif %}
+          <dt>Files</dt><dd>{{ system.files }}</dd>
+          <dt>You add</dt><dd>{{ system.needs }}</dd>
+          <dt>RetroAchievements</dt><dd>{{ "Yes" if system.achievements else "No" }}</dd>
+        </dl>
+        {%- for note in system.notes %}
+        <p>{{ note }}</p>
+        {%- endfor %}
+      </article>
+      {%- endfor %}
+    </section>
+    {%- endfor %}
+  </div>
+</main>

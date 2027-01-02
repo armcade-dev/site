@@ -44,6 +44,8 @@ as static assets. Nothing runs at request time but `worker/index.js`.
   or the page's address copied). Without the script the download stays.
 - The version and date by the hero's button and in Install are written by hand, from the two changelogs: update
   them with each release.
+- `src/_data/systems.js` holds every system, what runs it and what it needs: `/systems`, the landing's names and their
+  count come from it. Update it with each release that adds or changes one; only what is released goes in.
 - Facts about the CLI, the plugin and the installer (commands, output, settings, paths, what uninstalling removes)
   come from their repositories, not from memory.
 

@@ -286,6 +286,17 @@ th { font: 500 12px/16px var(--font-body); letter-spacing: .08em; text-transform
 .errors td:first-child { white-space: nowrap; }
 .errors td:nth-child(2) { color: var(--muted); }
 
+/* Systems (systems.njk): a table of them all, then each one's facts */
+.systems-table { min-width: 720px; font-size: 15px; line-height: 22px; }
+.systems-table tbody th { font: 600 15px/22px var(--font-body); letter-spacing: 0; text-transform: none; color: var(--ink); }
+.systems-table tbody td { color: var(--muted); }
+.systems-table .maker th { padding-top: 28px; font: 700 18px/24px var(--font-display); }
+.table-scroll + .note { margin-top: 16px; }
+.system { display: flex; flex-direction: column; gap: 10px; margin-top: 32px; }
+.system .year { margin-left: 6px; color: var(--muted); font-weight: 400; font-size: 15px; }
+.system > p { max-width: 70ch; color: var(--muted); }
+.system .flags dt { color: var(--ink); }
+
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
 @keyframes appear { from { opacity: 0; transform: translateY(32px); } }
 @keyframes drift { to { transform: translateX(-50%); } }

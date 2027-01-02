@@ -6,6 +6,7 @@ retro games in the Steam library of ARM handhelds. [Discord](https://discord.gg/
 | URL | What |
 |---|---|
 | [armcade.dev](https://armcade.dev) | What Armcade does and how it works: the Steam plugin and the CLI |
+| [armcade.dev/systems](https://armcade.dev/systems) | Every system: what runs it, its files, what you add |
 | [armcade.dev/cli](https://armcade.dev/cli) | The CLI reference |
 | `curl -fsS https://armcade.dev \| sh` | The installer: the plugin (and Decky Loader, if you say so), or the CLI on its own |
 | [armcade.dev/install-armcade.desktop](https://armcade.dev/install-armcade.desktop) | The same installer for desktop mode: opened from the file manager, it runs the `curl` line in a terminal |
@@ -15,7 +16,7 @@ A static site, built with [Eleventy](https://www.11ty.dev/) and served by a Clou
 
 | Path | What |
 |---|---|
-| `src/` | The pages, as templates: `index.njk`, `cli.njk`, `404.njk`; `_includes/`, what they share (head, navigation, mark, footer) |
+| `src/` | The pages, as templates: `index.njk`, `systems.njk`, `cli.njk`…; `_includes/`, what they share (head, navigation, mark, footer); `_data/`, what they are filled with |
 | `public/` | Files served as they are: `style.css`, `copy.js` (copy buttons), `media.js` (plays the loops), `send.js` (on a phone, sends the page to the handheld), `install`, `install-armcade.desktop`, `media/` (the loops and their posters, the getting-started video, covers and crops of screens) |
 | `_site/` | The site as served, which the build writes; not in git |
 | `worker/index.js` | At `/`, curl and wget get `install`, so `curl -fsS https://armcade.dev \| sh` works; at `/media/`, byte ranges |

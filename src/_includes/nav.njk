@@ -4,11 +4,11 @@
       <svg width="32" height="32" aria-hidden="true"><use href="#mark"/></svg>
       <span class="wordmark">armcade</span>
     </a>
-    <nav class="nav-links" aria-label="Sections">
+    <nav class="nav-links" aria-label="Site">
       <a href="/#features">Features</a>
-      <a href="/#systems">Systems</a>
+      <a href="/systems"{% if page.url == "/systems" %} aria-current="page"{% endif %}>Systems</a>
       <a href="/#faq">Questions</a>
-      <a href="/cli">CLI</a>
+      <a href="/cli"{% if page.url == "/cli" %} aria-current="page"{% endif %}>CLI</a>
       <a href="https://discord.gg/xChZfWQVYz">Discord</a>
       <a href="https://github.com/armcade-dev/armcade">GitHub</a>
       <a class="nav-cta" href="/#install">Install</a>
